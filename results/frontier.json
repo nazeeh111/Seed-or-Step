@@ -1,0 +1,101 @@
+{
+  "checks": 1599,
+  "examples": {
+    "start_limit": {
+      "three_starts": {
+        "exact": "99/100",
+        "approx": 0.99
+      },
+      "four_starts": {
+        "exact": "2493/2500",
+        "approx": 0.9972
+      },
+      "grid_size": {
+        "exact": "3/4",
+        "approx": 0.75
+      }
+    },
+    "prior_screen": {
+      "fixed": {
+        "exact": "807/1280",
+        "approx": 0.63046875
+      },
+      "uses_prior": {
+        "exact": "8091/12800",
+        "approx": 0.632109375
+      },
+      "improvement": {
+        "exact": "21/12800",
+        "approx": 0.001640625
+      }
+    },
+    "analytic": {
+      "even": {
+        "exact": "41272979/320000000",
+        "approx": 0.128978059375
+      },
+      "odd_low": {
+        "exact": "69443221223386650253801/498890471671461241760000",
+        "approx": 0.1391953247588134
+      },
+      "odd_high": {
+        "exact": "1249977982020959704553777/8980028490086302351520000",
+        "approx": 0.1391953247588134
+      },
+      "gain_low": {
+        "exact": "10194592693046333442136981/997780943342922483520000000",
+        "approx": 0.010217265383813413
+      },
+      "gain_high": {
+        "exact": "183502668474834001970456637/17960056980172604703040000000",
+        "approx": 0.010217265383813413
+      }
+    },
+    "earlier": {
+      "q": {
+        "exact": "2/5",
+        "approx": 0.4
+      },
+      "complete": {
+        "exact": "122/3125",
+        "approx": 0.03904
+      },
+      "complete_cost": {
+        "exact": "2002/625",
+        "approx": 3.2032
+      },
+      "smaller_cap_bound": {
+        "exact": "251/6250",
+        "approx": 0.04016
+      },
+      "with_earlier_screens": {
+        "exact": "1034717259/25600000000",
+        "approx": 0.0404186429296875
+      },
+      "cost": {
+        "exact": "10456948899/3200000000",
+        "approx": 3.2677965309375
+      },
+      "without_high_rejection": {
+        "exact": "251950367/6400000000",
+        "approx": 0.03936724484375
+      },
+      "max_on_boundary_grid": {
+        "exact": "79233/3200000",
+        "approx": 0.0247603125
+      },
+      "eta": {
+        "exact": "79233/3200000",
+        "approx": 0.0247603125
+      },
+      "fallback": {
+        "exact": "507/12500",
+        "approx": 0.04056
+      },
+      "fallback_work": {
+        "exact": "41073/12500",
+        "approx": 3.28584
+      }
+    }
+  }
+}

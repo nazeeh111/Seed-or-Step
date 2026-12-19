@@ -1,0 +1,4 @@
+# Direct dependencies used for the reported results on CPython 3.12.13, Apple Silicon.
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2

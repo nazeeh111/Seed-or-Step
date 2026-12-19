@@ -1,0 +1,4 @@
+# Analysis and benchmark only. The controller and standalone verifiers use the standard library.
+numpy>=2.0,<3
+scipy>=1.14,<2
+matplotlib>=3.9,<4
