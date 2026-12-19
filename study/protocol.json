@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "alpha": 0.05,
+  "equivalence": [0.35, 0.65],
+  "screen_cost": 1,
+  "extension_cost": 7,
+  "full_pairs_per_comparison": 64,
+  "development_seed": 48609,
+  "evaluation_seed": 9137013,
+  "bootstrap_seed": 79231,
+  "bootstrap_repetitions": 10000,
+  "simulation": {
+    "families": ["informative", "noisy", "reversal", "persistent", "near", "boundary"],
+    "comparisons": 2,
+    "development_questions_per_family": 24,
+    "test_questions_per_family": 160
+  },
+  "replay": {
+    "repository": "https://github.com/google-deepmind/dqn_zoo",
+    "commit": "45061f4bbbcfa87d11bbba3cfc2305a650a41c26",
+    "archive_sha256": "e583e3f937231508204f0370147aa2968b844d62e5f545d67d65cd6556004b28",
+    "comparisons": [["rainbow", "dqn"], ["double_q", "dqn"]],
+    "games": 57,
+    "streams_per_game": 12,
+    "screen": 25,
+    "end": 200,
+    "window": 5,
+    "margin": 0.05,
+    "training_frames_per_iteration": 1000000,
+    "evaluation_frames_per_iteration": 500000
+  },
+  "live": {
+    "repository": "https://github.com/renatopp/arff-datasets",
+    "commit": "c59f172882592bb58982cc54d2d3c8a2b57e9b73",
+    "development": ["ionosphere", "iris", "vowel", "balance.scale"],
+    "tasks": ["breast.w", "car", "cmc", "colic", "column3C", "credit.a", "credit.g", "dermatology", "diabetes", "ecoli", "glass", "haberman", "heart.statlog", "hepatitis", "kr.vs.kp", "lymph", "mushroom", "page.blocks", "segment", "sonar", "spambase", "splice", "tic-tac-toe", "vehicle"],
+    "comparisons": 1,
+    "roster": 160,
+    "screen": 8,
+    "end": 64,
+    "margin": 0.02,
+    "batch": 24,
+    "hidden": 12,
+    "validation_fraction": 0.25,
+    "validation_cap": 256
+  }
+}
