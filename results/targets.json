@@ -1,0 +1,41 @@
+{
+  "live": {
+    "questions": 24,
+    "comparisons": 24,
+    "ties": 0.35,
+    "superior": 11,
+    "inferior": 0,
+    "equivalent": 13,
+    "boundary": 0
+  },
+  "zoo": {
+    "questions": 57,
+    "comparisons": 114,
+    "ties": 0.14771929824561403,
+    "superior": 88,
+    "inferior": 2,
+    "equivalent": 24,
+    "boundary": 0
+  },
+  "synthetic": {
+    "questions": 960,
+    "comparisons": 1920,
+    "ties": 0.272640928596039,
+    "superior": 518,
+    "inferior": 550,
+    "equivalent": 532,
+    "boundary": 320
+  },
+  "log_and_power": {
+    "t": "13/20",
+    "q": "9/10",
+    "eta": "1/80",
+    "n": 8,
+    "two_n_log": 1.3882258789887092,
+    "two_n_plus_one_log": 1.410308992148226,
+    "power_either_cap": "688747536/4078653605",
+    "power": 0.16886639629206757,
+    "full_rate": 0.08676411743679431,
+    "minimum_price": 0.09155597908140162
+  }
+}
