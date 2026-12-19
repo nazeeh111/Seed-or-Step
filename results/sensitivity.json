@@ -1,0 +1,52 @@
+[
+  {
+    "n": 9,
+    "positive": 4,
+    "nonzero": 4,
+    "one_sided_sign": 0.0625,
+    "leave_one_out_range": [
+      0.0006468374825875846,
+      0.0014262555513324478
+    ],
+    "pilot_resamples": 5000,
+    "mean_across_pilots": 0.0008918198840625582,
+    "pilot_quantiles": [
+      -0.0004965408501267566,
+      0.0011410044410659682
+    ],
+    "adversarial_permutation": -0.0016126176519225173,
+    "learned_minus_fixed": 0.14666908134469597,
+    "learned_minus_guarded": -0.04397146257603964,
+    "raw_no_data_alt": 0.0,
+    "raw_null_decisions": 56,
+    "raw_false": 5,
+    "raw_false_no_data": 4,
+    "raw_expected_false": 1.3999999947845936,
+    "raw_false_tail": 0.012974943787785858
+  },
+  {
+    "n": 4,
+    "positive": 11,
+    "nonzero": 11,
+    "one_sided_sign": 0.00048828125,
+    "leave_one_out_range": [
+      0.0048001930655132636,
+      0.006461777100183747
+    ],
+    "pilot_resamples": 5000,
+    "mean_across_pilots": 0.004920125208753918,
+    "pilot_quantiles": [
+      0.0012694933781127163,
+      0.00661463121319811
+    ],
+    "adversarial_permutation": -0.007661491602510214,
+    "learned_minus_fixed": -0.007379003031601499,
+    "learned_minus_guarded": -0.0547844519815312,
+    "raw_no_data_alt": 0.0,
+    "raw_null_decisions": 0,
+    "raw_false": 0,
+    "raw_false_no_data": 0,
+    "raw_expected_false": 0,
+    "raw_false_tail": null
+  }
+]

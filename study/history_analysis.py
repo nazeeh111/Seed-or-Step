@@ -13,6 +13,7 @@ from . import spare_analysis as supplement
 from . import spare_archive as archive
 from .common import RESULTS, atomic
 from .deadline import law, mean, power
+from .pruning import expected as pruned
 from .score import csv_bytes
 from .terminal_analysis import value
 
@@ -129,7 +130,7 @@ def evaluate(
     p0, w0 = complete(q, B.n, B.t, B.r)
     pfit = complete(qfit, B.n, B.t, B.r)[0]
     learned = Rule.fit(B.n, B.t, B.eta, fit)
-    p1 = value(test, B, learned)[0]
+    p1 = value(test, learned)[0]
     p2 = power(test, B, plans[1]["ternary"]["policy"])
     row = {
         "suite": phase,
@@ -163,11 +164,18 @@ def evaluate(
             cost, delay = [v * 1e-9 for v in obj["clock"]]
         if q <= B.t and p > B.eta:
             raise ArithmeticError("history size above level")
+        if k is None:
+            early = w
+        else:
+            alt_power, early = pruned(pol, hf.collapse(truth))
+            if alt_power != p or early > w:
+                raise ArithmeticError("pruning changed decision")
         items = {
             "fitted": int(k is not None),
             "power": float(p),
             "gain": float(p - p0),
             "expected": float(w),
+            "pruned": float(early),
             "predicted_gain": float(lower - pfit),
             "fit_lower": float(lower),
             "fit_upper": float(ceiling) if ceiling is not None else "",
@@ -227,6 +235,8 @@ def summarize(phase, rows):
         out["paired"]["history9-" + other] = on_alt([r["b9_power"] - r[other] for r in alt])
     for metric in (
         "b8_expected",
+        "b8_pruned",
+        "b9_pruned",
         "b9_expected",
         "fast_expected",
         "b9_history_elapsed_s",
