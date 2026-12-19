@@ -1,0 +1,362 @@
+{
+  "breast.w": {
+    "recipe": [
+      [
+        0.16,
+        0.0
+      ],
+      [
+        0.025,
+        0.0
+      ]
+    ],
+    "source": "e34b01d1c3213c26d54445278879143d718770aa59f3a363668f45b8fb3b3ed4",
+    "training": 525,
+    "validation": 174
+  },
+  "car": {
+    "recipe": [
+      [
+        0.035,
+        0.85
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "source": "361952e8eadd9abebbfeaca6056228f0bdabb71a2e8cfa0b5ed49d12b6b9c6c7",
+    "training": 1472,
+    "validation": 256
+  },
+  "cmc": {
+    "recipe": [
+      [
+        0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0
+      ]
+    ],
+    "source": "92e9d1f143d9dd8b2f8df7b2d9a216cd5405f93fc21b98421ef23d4e440d6ad3",
+    "training": 1217,
+    "validation": 256
+  },
+  "colic": {
+    "recipe": [
+      [
+        0.16,
+        0.0
+      ],
+      [
+        0.025,
+        0.0
+      ]
+    ],
+    "source": "b4d703215840e9d40b93a3e3c578774f93867ff7758cbc2466e445cff0a25d98",
+    "training": 276,
+    "validation": 92
+  },
+  "column3C": {
+    "recipe": [
+      [
+        0.035,
+        0.85
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "source": "cf768854cf4cf42b3a3b792a239a81ebfd4fbfafc25fbe2a19d15b3f73249879",
+    "training": 233,
+    "validation": 77
+  },
+  "credit.a": {
+    "recipe": [
+      [
+        0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0
+      ]
+    ],
+    "source": "3c9c079d1086bf3f56d9853777117d72966221b7ce5efde4fd30359fe6669529",
+    "training": 518,
+    "validation": 172
+  },
+  "credit.g": {
+    "recipe": [
+      [
+        0.16,
+        0.0
+      ],
+      [
+        0.025,
+        0.0
+      ]
+    ],
+    "source": "177171ed80cfc816ef10a76813fa8f97695a6f7abab4d8435eb6ce0a65a37501",
+    "training": 750,
+    "validation": 250
+  },
+  "dermatology": {
+    "recipe": [
+      [
+        0.035,
+        0.85
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "source": "0d1c4236e524b90cc570c7c545c2c01d4043a3bba9ca0824b838e919771025ad",
+    "training": 275,
+    "validation": 91
+  },
+  "diabetes": {
+    "recipe": [
+      [
+        0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0
+      ]
+    ],
+    "source": "d997e67d1d3768a253160c7eccd9504e1d2755c0a5b6ed79fdaba34220317efd",
+    "training": 576,
+    "validation": 192
+  },
+  "ecoli": {
+    "recipe": [
+      [
+        0.16,
+        0.0
+      ],
+      [
+        0.025,
+        0.0
+      ]
+    ],
+    "source": "1628f2d06962f257949eb04cd0101a1ce8718d35da52122242f1778ffbaecc5f",
+    "training": 252,
+    "validation": 84
+  },
+  "glass": {
+    "recipe": [
+      [
+        0.035,
+        0.85
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "source": "7666478791baf605953d43f670c2d24b6492dd6467b86520db9a93c5fd84c3d1",
+    "training": 161,
+    "validation": 53
+  },
+  "haberman": {
+    "recipe": [
+      [
+        0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0
+      ]
+    ],
+    "source": "a4ba8455a9b3c3af9ad7beac997d42da98bd37ab86b4d835c56962bf9d6c1ce1",
+    "training": 230,
+    "validation": 76
+  },
+  "heart.statlog": {
+    "recipe": [
+      [
+        0.16,
+        0.0
+      ],
+      [
+        0.025,
+        0.0
+      ]
+    ],
+    "source": "1f850f58512d989c5309c197afd576435faef177ae1b53a12437a9eecee058c9",
+    "training": 203,
+    "validation": 67
+  },
+  "hepatitis": {
+    "recipe": [
+      [
+        0.035,
+        0.85
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "source": "4cf1419eaaf3a1b0f60aa739e4304ef92c542785205037b92dfc27000a10f16f",
+    "training": 117,
+    "validation": 38
+  },
+  "kr.vs.kp": {
+    "recipe": [
+      [
+        0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0
+      ]
+    ],
+    "source": "0788f4d5a19fe4f1e34094c629bb1ede677c826ae1d9b958313a1e2ed3459ffa",
+    "training": 2940,
+    "validation": 256
+  },
+  "lymph": {
+    "recipe": [
+      [
+        0.16,
+        0.0
+      ],
+      [
+        0.025,
+        0.0
+      ]
+    ],
+    "source": "37b279ae6ceafd224dd48c3fd8d3225b3798ea76a0f79e06b8b749af95477701",
+    "training": 111,
+    "validation": 37
+  },
+  "mushroom": {
+    "recipe": [
+      [
+        0.035,
+        0.85
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "source": "b5021e39a8a8a0fbf85b20f08308dffbfbb9bc8e5e70c39b97e5d498896e3a5f",
+    "training": 7868,
+    "validation": 256
+  },
+  "page.blocks": {
+    "recipe": [
+      [
+        0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0
+      ]
+    ],
+    "source": "73649a8d2c716a6ff4ef329586d4e3e5d7b75b8116cd2167eb24bfa542f81f3f",
+    "training": 5217,
+    "validation": 256
+  },
+  "segment": {
+    "recipe": [
+      [
+        0.16,
+        0.0
+      ],
+      [
+        0.025,
+        0.0
+      ]
+    ],
+    "source": "fc99b13f74a51f0c2f94954bd3795dd023226f7b9dd18d5fb6d5c9944dec52e4",
+    "training": 2054,
+    "validation": 256
+  },
+  "sonar": {
+    "recipe": [
+      [
+        0.035,
+        0.85
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "source": "658b3b78cde7662acef1b1f723ce7e8b3a32ec15536cb2b82272f3228cd66071",
+    "training": 156,
+    "validation": 52
+  },
+  "spambase": {
+    "recipe": [
+      [
+        0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0
+      ]
+    ],
+    "source": "de045774b02909770aa52717398b1960258d2567669c35092e1d76f3c279b937",
+    "training": 4345,
+    "validation": 256
+  },
+  "splice": {
+    "recipe": [
+      [
+        0.16,
+        0.0
+      ],
+      [
+        0.025,
+        0.0
+      ]
+    ],
+    "source": "7e9b1b59c6731059f40bf16874fcac85af43fa65504b05cc6517b1a4c70fd99a",
+    "training": 2934,
+    "validation": 256
+  },
+  "tic-tac-toe": {
+    "recipe": [
+      [
+        0.035,
+        0.85
+      ],
+      [
+        0.1,
+        0.0
+      ]
+    ],
+    "source": "1d4b50e01285eb59e1bc1c7ced29b2c4f53b90a6a55ee9386855f0c2716dcfcd",
+    "training": 719,
+    "validation": 239
+  },
+  "vehicle": {
+    "recipe": [
+      [
+        0.05,
+        0.0
+      ],
+      [
+        0.05,
+        0.0
+      ]
+    ],
+    "source": "c815585534f9e8c51c6cbe535770891744f5883081709f3a36a58bd419ce0994",
+    "training": 635,
+    "validation": 211
+  }
+}
