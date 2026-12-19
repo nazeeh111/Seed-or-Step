@@ -1,0 +1,12 @@
+{
+  "seed": 758964,
+  "arff": ["bridges.version1", "optdigits", "pendigits", "soybean", "spect", "wine"],
+  "aeon": ["ArrowHead", "BasicMotions", "GunPoint", "ItalyPowerDemand", "JapaneseVowels", "PickupGestureWiimoteZ"],
+  "aeon_source": "https://github.com/aeon-toolkit/aeon",
+  "aeon_revision": "97c8897b89af3a188b31dcc15872b3c97ae0d50e",
+  "pilot": 32, "test": 160, "streams": 8,
+  "screen": 32, "endpoint": 64, "price": "1/200",
+  "methods": ["fast", "terminal", "low", "learned", "priced", "ternary", "history"],
+  "history_at_n": 4,
+  "resamples": 10000
+}
