@@ -1,0 +1,807 @@
+{
+  "development": {
+    "agent": {
+      "options": [
+        {
+          "block": 16,
+          "kind": "agent",
+          "name": "agent",
+          "prior": 0.5,
+          "schedule": "finish",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            24,
+            0.12
+          ],
+          "warm": 4
+        },
+        {
+          "block": 16,
+          "kind": "agent",
+          "name": "agent",
+          "prior": 0.5,
+          "schedule": "finish",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            48,
+            0.03
+          ],
+          "warm": 4
+        }
+      ],
+      "scores": [
+        [
+          68,
+          0,
+          -118757,
+          -118488
+        ],
+        [
+          73,
+          0,
+          -119734,
+          -119481
+        ]
+      ],
+      "selected": 1
+    },
+    "challenge": {
+      "options": [
+        {
+          "block": 8,
+          "kind": "challenger",
+          "name": "challenge",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.9,
+            0.6
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "challenger",
+          "name": "challenge",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.7,
+            0.35
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "challenger",
+          "name": "challenge",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            1.15,
+            0.7
+          ],
+          "warm": 4
+        }
+      ],
+      "scores": [
+        [
+          72,
+          0,
+          -115222,
+          -114940
+        ],
+        [
+          73,
+          0,
+          -116856,
+          -116599
+        ],
+        [
+          69,
+          0,
+          -115483,
+          -115170
+        ]
+      ],
+      "selected": 1
+    },
+    "constant": {
+      "options": [
+        {
+          "block": 8,
+          "kind": "constant",
+          "name": "constant",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.25
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "constant",
+          "name": "constant",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.5
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "constant",
+          "name": "constant",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.75
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "constant",
+          "name": "constant",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.9
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "constant",
+          "name": "constant",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            1.0
+          ],
+          "warm": 4
+        }
+      ],
+      "scores": [
+        [
+          59,
+          -1,
+          -124728,
+          -124362
+        ],
+        [
+          66,
+          0,
+          -120367,
+          -120057
+        ],
+        [
+          64,
+          0,
+          -120922,
+          -120623
+        ],
+        [
+          64,
+          0,
+          -123889,
+          -123595
+        ],
+        [
+          62,
+          0,
+          -124248,
+          -124248
+        ]
+      ],
+      "selected": 1
+    },
+    "fixed": {
+      "options": [
+        {
+          "block": 8,
+          "kind": "fixed",
+          "name": "fixed",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.5,
+            0.5
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "fixed",
+          "name": "fixed",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.75,
+            0.75
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "fixed",
+          "name": "fixed",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            1.0,
+            1.0
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "fixed",
+          "name": "fixed",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.75,
+            1.25
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "fixed",
+          "name": "fixed",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            1.25,
+            0.75
+          ],
+          "warm": 4
+        }
+      ],
+      "scores": [
+        [
+          16,
+          0,
+          -139264,
+          -73728
+        ],
+        [
+          33,
+          0,
+          -139008,
+          -110592
+        ],
+        [
+          50,
+          0,
+          -147456,
+          -147456
+        ],
+        [
+          47,
+          0,
+          -147456,
+          -147456
+        ],
+        [
+          43,
+          0,
+          -147456,
+          -147456
+        ]
+      ],
+      "selected": 2
+    },
+    "full": {
+      "options": [
+        {
+          "block": 8,
+          "kind": "full",
+          "name": "full",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 0.5,
+          "stop": true,
+          "tuning": [],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "full",
+          "name": "full",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 0.8,
+          "stop": true,
+          "tuning": [],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "full",
+          "name": "full",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "full",
+          "name": "full",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.25,
+          "stop": true,
+          "tuning": [],
+          "warm": 4
+        },
+        {
+          "block": 1,
+          "kind": "full",
+          "name": "full",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [],
+          "warm": 4
+        },
+        {
+          "block": 4,
+          "kind": "full",
+          "name": "full",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 0.75,
+          "stop": true,
+          "tuning": [],
+          "warm": 4
+        }
+      ],
+      "scores": [
+        [
+          36,
+          0,
+          -138552,
+          -138552
+        ],
+        [
+          56,
+          0,
+          -128544,
+          -128544
+        ],
+        [
+          62,
+          0,
+          -124248,
+          -124248
+        ],
+        [
+          61,
+          0,
+          -121416,
+          -121416
+        ],
+        [
+          61,
+          0,
+          -122400,
+          -122400
+        ],
+        [
+          55,
+          0,
+          -128976,
+          -128976
+        ]
+      ],
+      "selected": 2
+    },
+    "group": {
+      "options": [
+        {
+          "block": 8,
+          "kind": "group",
+          "name": "group",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.5,
+            1.0,
+            1.5,
+            2.0
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "group",
+          "name": "group",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.375,
+            0.75,
+            1.0,
+            1.25,
+            1.625,
+            2.0
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "group",
+          "name": "group",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.75,
+            1.0,
+            1.25,
+            2.0
+          ],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "group",
+          "name": "group",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [
+            0.5,
+            1.0,
+            2.0
+          ],
+          "warm": 4
+        }
+      ],
+      "scores": [
+        [
+          42,
+          0,
+          -139264,
+          -139264
+        ],
+        [
+          39,
+          0,
+          -138112,
+          -138112
+        ],
+        [
+          38,
+          0,
+          -141568,
+          -141568
+        ],
+        [
+          38,
+          0,
+          -136704,
+          -136704
+        ]
+      ],
+      "selected": 0
+    },
+    "mixture": {
+      "options": [
+        {
+          "block": 8,
+          "kind": "mixture",
+          "name": "mixture",
+          "prior": 0.5,
+          "schedule": "cycle",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "mixture",
+          "name": "mixture",
+          "prior": 0.5,
+          "schedule": "boundary",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [],
+          "warm": 4
+        },
+        {
+          "block": 8,
+          "kind": "mixture",
+          "name": "mixture",
+          "prior": 0.5,
+          "schedule": "finish",
+          "stake": 1.0,
+          "stop": true,
+          "tuning": [],
+          "warm": 4
+        }
+      ],
+      "scores": [
+        [
+          61,
+          0,
+          -120656,
+          -120656
+        ],
+        [
+          61,
+          0,
+          -120656,
+          -120656
+        ],
+        [
+          61,
+          0,
+          -120656,
+          -120656
+        ]
+      ],
+      "selected": 0
+    }
+  },
+  "methods": [
+    {
+      "block": 8,
+      "kind": "fixed",
+      "name": "fixed",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [
+        1.0,
+        1.0
+      ],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "group",
+      "name": "group",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "full",
+      "name": "full",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "mixture",
+      "name": "mixture",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "constant",
+      "name": "constant",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [
+        0.5
+      ],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "challenger",
+      "name": "challenge",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [
+        0.7,
+        0.35
+      ],
+      "warm": 4
+    },
+    {
+      "block": 16,
+      "kind": "agent",
+      "name": "agent",
+      "prior": 0.5,
+      "schedule": "finish",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [
+        48,
+        0.03
+      ],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "full",
+      "name": "matched",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "mixture",
+      "name": "race",
+      "prior": 0.5,
+      "schedule": "boundary",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "variance",
+      "name": "variance",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "rollout",
+      "name": "rollout",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "stationary",
+      "name": "stationary",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "last",
+      "name": "last",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "finite",
+      "name": "finite",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "full",
+      "name": "full_end",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": false,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "finite",
+      "name": "finite_end",
+      "prior": 0.5,
+      "schedule": "cycle",
+      "stake": 1.0,
+      "stop": false,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "finite",
+      "name": "finite_split",
+      "prior": 0.5,
+      "schedule": "split",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    },
+    {
+      "block": 8,
+      "kind": "finite",
+      "name": "finite_block",
+      "prior": 0.5,
+      "schedule": "block",
+      "stake": 1.0,
+      "stop": true,
+      "tuning": [],
+      "warm": 4
+    }
+  ],
+  "strongest_full": "full"
+}
