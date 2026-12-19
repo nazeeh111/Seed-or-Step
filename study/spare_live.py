@@ -18,7 +18,7 @@ from .deadline import SPEC, boundaries, plan
 from .spare_policy import decide
 from .training import RECIPES, REG, Dataset, Pair, library, score_bin, timed
 
-SCRATCH = WORK / "spare"
+SCRATCH = WORK / "spare-v1"
 PUBLIC = RESULTS / "raw" / "spare"
 P = SPEC["pilot"]
 N = SPEC["test_roster"]
@@ -50,6 +50,10 @@ def dataset(name):
     nv = min(REG["validation_cap"], int(len(idx) * REG["validation_fraction"]))
     nt = len(idx) - nv
     x = x[idx]
+    # In hypothyroid the TBG feature is missing in every record. A feature
+    # with no observed training values contributes zero even at validation.
+    observed = np.isfinite(x[:nt]).any(axis=0)
+    x[:, ~observed] = 0.0
     mean = np.nanmean(x[:nt], axis=0)
     x = np.nan_to_num(x - mean)
     x = np.clip(x / np.maximum(1e-8, x[:nt].std(axis=0)), -5, 5)
