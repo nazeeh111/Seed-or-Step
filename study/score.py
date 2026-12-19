@@ -40,7 +40,7 @@ def metrics(record, ctrl):
         raise ValueError("invalid clock")
     if suite == "synthetic":
         device = float(r["used"])  # Logical units only.
-        elapsed = device + awall
+        elapsed = overall  # Simulator wall time. Do not add seconds to logical units.
     elif suite == "zoo":
         device = record["serial_seconds"]  # Modeled occupancy from recorded frame rates.
         elapsed = device + awall
@@ -98,7 +98,7 @@ def metrics(record, ctrl):
         "executor_elapsed": ewall,
         "runner_elapsed": overall,
         "elapsed": elapsed,
-        "total": device + acpu,
+        "total": (ecpu if suite == "synthetic" else device) + acpu,
         "tie_rate": sum(ties) / k,
         "truth": "|".join(measures["truths"]),
         "answers": "|".join(answers),

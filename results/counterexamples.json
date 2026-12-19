@@ -1,0 +1,64 @@
+{
+  "earlier": {
+    "q": {
+      "exact": "2/5",
+      "approx": 0.4
+    },
+    "complete": {
+      "exact": "122/3125",
+      "approx": 0.03904
+    },
+    "complete_cost": {
+      "exact": "2002/625",
+      "approx": 3.2032
+    },
+    "smaller_cap_bound": {
+      "exact": "251/6250",
+      "approx": 0.04016
+    },
+    "with_earlier_screens": {
+      "exact": "1034717259/25600000000",
+      "approx": 0.0404186429296875
+    },
+    "cost": {
+      "exact": "10456948899/3200000000",
+      "approx": 3.2677965309375
+    },
+    "without_high_rejection": {
+      "exact": "251950367/6400000000",
+      "approx": 0.03936724484375
+    },
+    "max_on_boundary_grid": {
+      "exact": "79233/3200000",
+      "approx": 0.0247603125
+    },
+    "eta": {
+      "exact": "79233/3200000",
+      "approx": 0.0247603125
+    }
+  },
+  "fresh_screen": {
+    "terminal": {
+      "exact": "6863967/64000000",
+      "approx": 0.107249484375
+    },
+    "with_replacement_screen": {
+      "exact": "429913/4000000",
+      "approx": 0.10747825
+    },
+    "gain": {
+      "exact": "14641/64000000",
+      "approx": 0.000228765625
+    }
+  },
+  "coarsening": {
+    "complete_binary": {
+      "exact": "27/320",
+      "approx": 0.084375
+    },
+    "all_at_least_tie": {
+      "exact": "33/320",
+      "approx": 0.103125
+    }
+  }
+}

@@ -49,6 +49,13 @@ COSTS = (
     "start_surcharge",
     "fast_path",
     "relative_total",
+    "before_exhaustion",
+    "correct_at_cap",
+    "failed_exhaustion",
+    "joint_deadline",
+    "joint_deadline75",
+    "start_deadline",
+    "switch_deadline",
 )
 ALL = METRICS + COSTS
 
@@ -98,6 +105,24 @@ def adjust(rows, suite):
         if suite == "live" and r["method"] in ("fixed", "group", "race", "mixture"):
             n = int(r["extends"])
             r["fast_path"] = bypass[r["task"]][n - 1] + float(r["controller_cpu"])
+        # Additional diagnostics. The controller never sees another method's
+        # time, actual hardware speed or the realized budget benchmark.
+        ok = int(r["correct"])
+        end = int(r["exhausted"])
+        r["before_exhaustion"] = ok * (1 - end)
+        r["correct_at_cap"] = ok * end
+        r["failed_exhaustion"] = (1 - ok) * end
+        r["start_deadline"] = ok * int(r["start_surcharge"] <= budget)
+        r["switch_deadline"] = ok * int(r["switch_surcharge"] <= budget)
+        if suite == "synthetic":
+            direct, used = budget, int(r["actual"])
+        elif suite == "zoo":
+            direct, used = float(b["total"]), r["fast_path"]
+        else:
+            direct = bypass[r["task"]][-1] + float(b["controller_cpu"])
+            used = r["fast_path"]
+        r["joint_deadline"] = ok * int(used <= direct)
+        r["joint_deadline75"] = ok * int(used <= 0.75 * direct)
         if int(r["actual"]) > budget or int(r["charged"]) > budget:
             raise ArithmeticError("overdraft")
 
@@ -237,6 +262,7 @@ def measured_transfer():
             "predicted_long",
             "observed_long",
             "with_calibration",
+            "equal_calibration",
             "minus_stationary",
             "minus_variance",
             "positive",
@@ -252,6 +278,11 @@ def measured_transfer():
             "pred_rate_15",
         ]
         for r in relevant:
+            # Under the fixed full rule, expected log value is linear in
+            # the number of paid pairs. Charge both for the same pilot here.
+            r["equal_calibration"] = (
+                float(r["with_calibration"]) + float(r["long_full"]) * int(r["n_fit"]) / 64
+            )
             r["positive"] = float(r["observed"]) > 1e-9
             r["negative"] = float(r["observed"]) < -1e-9
             r["predicted_positive"] = float(r["predicted"]) > 1e-9
