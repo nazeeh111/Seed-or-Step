@@ -1,0 +1,521 @@
+{
+  "live": {
+    "max_error": 4.440892098500626e-16,
+    "methods": {
+      "agent": {
+        "blocks": 109,
+        "claims": 11,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 1273,
+        "sha256": "6de6dcd1f4f51ffe32fd4ead5911787b323e5f3f1adf054e8c224348151fc79c"
+      },
+      "challenge": {
+        "blocks": 176,
+        "claims": 11,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 1235,
+        "sha256": "9adefc072a4edd1785f0a2873120a48519cdde692a7ea2eeb0dcaeb5a2cfcd27"
+      },
+      "constant": {
+        "blocks": 285,
+        "claims": 10,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 2.220446049250313e-16,
+        "observations": 2098,
+        "sha256": "5327b4f8fc6dd7356e1038cac553f7dce8adc0c12d01f8f86c931f0c71849b95"
+      },
+      "finite": {
+        "blocks": 195,
+        "claims": 10,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 1363,
+        "sha256": "2d78376793b0b0c968b0e5edf2d4194341e25fbbee7433c3e24057ea7c26e8d1"
+      },
+      "finite_block": {
+        "blocks": 195,
+        "claims": 10,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 1363,
+        "sha256": "674450ad8a26cfd9b52bd07e566a8c42a9a0fe58779952b246616f9288dc9249"
+      },
+      "finite_end": {
+        "blocks": 242,
+        "claims": 10,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 1710,
+        "sha256": "172061ab84b568e1e88a05f5ede08f2c8b8949ccbae5ba85b33aa0da6f0d73d0"
+      },
+      "finite_split": {
+        "blocks": 195,
+        "claims": 10,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 1363,
+        "sha256": "38519c039ab5214486941e8f0f0527b564b178aa4e1abdf6bf79625108e335b7"
+      },
+      "fixed": {
+        "blocks": 216,
+        "claims": 11,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 1536,
+        "sha256": "d69dfcc76e69c92f8a50b49ad25afee31c0f1af90a5159a3628f0b7ea700b3fb"
+      },
+      "full": {
+        "blocks": 179,
+        "claims": 8,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 1251,
+        "sha256": "c3e6d0285e4f7ef817c56986f4debdcd25d0f146bddf5693463a6c0e518b4e3a"
+      },
+      "full_end": {
+        "blocks": 216,
+        "claims": 8,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 1536,
+        "sha256": "9e7e6df50abc9a00a15f75430f5bb6dab2f63ad79fb4541b34f8390b7570c4c0"
+      },
+      "group": {
+        "blocks": 200,
+        "claims": 9,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 1408,
+        "sha256": "7232b80a3562a80a89687127bc1303ee479e4e714740f20f07a48c47a8e51979"
+      },
+      "last": {
+        "blocks": 196,
+        "claims": 9,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 1347,
+        "sha256": "b910ce76d6371f777c423e665c8fd9c1cde2d691c5f028122dc28b50ffc90702"
+      },
+      "matched": {
+        "blocks": 179,
+        "claims": 8,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 1251,
+        "sha256": "db013e2ab306062b8c3ff32b324ee922271fa7ee3b70d55a1d17df5247466ddb"
+      },
+      "mixture": {
+        "blocks": 177,
+        "claims": 9,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 1230,
+        "sha256": "9e53052eed0804ad083850f9314a63f8a782bf7555216abd549c102df90d3bca"
+      },
+      "race": {
+        "blocks": 177,
+        "claims": 9,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 1230,
+        "sha256": "6a8233be81d70dc8a1851529d6b0677fae1505924d00fa3a8f77af318b337840"
+      },
+      "rollout": {
+        "blocks": 179,
+        "claims": 8,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 1251,
+        "sha256": "3ee8df9b228a788fe7cf46e4ca9cc68b2c4dd5e2c5c7804bdc34d753043464f3"
+      },
+      "stationary": {
+        "blocks": 196,
+        "claims": 9,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 1347,
+        "sha256": "27bba4c0337a65d40f708e3939854b2b91fce91510b6c86abe2b5ccd9c4fb94f"
+      },
+      "variance": {
+        "blocks": 189,
+        "claims": 9,
+        "count": 24,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 1347,
+        "sha256": "924de916d8b166d9b69df7ccea69fcba2b0922bfc13a01d97174b63a10aa1513"
+      }
+    },
+    "totals": {
+      "blocks": 3501,
+      "claims": 169,
+      "count": 432,
+      "observations": 25139
+    }
+  },
+  "synthetic": {
+    "max_error": 4.440892098500626e-16,
+    "methods": {
+      "agent": {
+        "blocks": 11364,
+        "claims": 1119,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 150315,
+        "sha256": "d192060b8460ff207f9236b49b671f85beca6d6ccf77802e95864aa790024ac1"
+      },
+      "challenge": {
+        "blocks": 15373,
+        "claims": 1200,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 109187,
+        "sha256": "2b1e785fdfbf50b75d1e7b280f08efa20f24f314a0fb935ab3537724e70d1d80"
+      },
+      "constant": {
+        "blocks": 23869,
+        "claims": 1074,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 2.220446049250313e-16,
+        "observations": 170810,
+        "sha256": "aa98927e975a7029970ae9990bdd59aa4b53809facfbb8ea5aa965ca92f80663"
+      },
+      "finite": {
+        "blocks": 25350,
+        "claims": 1128,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 185014,
+        "sha256": "d7b949802993f7970faa8b6461364d1ee360d3bfdcc588b409268be6cd4c4e53"
+      },
+      "finite_block": {
+        "blocks": 27093,
+        "claims": 1128,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 202438,
+        "sha256": "e4a7016197b61daf7381e43f09ff2d55843aa5920367e72f86ce1e72e0cd0223"
+      },
+      "finite_end": {
+        "blocks": 29226,
+        "claims": 974,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 210429,
+        "sha256": "650cfc6ebfafcbdc10f74b22a16fd202145528787e21ad99e29079c5a0e32847"
+      },
+      "finite_split": {
+        "blocks": 23480,
+        "claims": 1024,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 171095,
+        "sha256": "5e59658d312e16cadc93964c4132c7a8df6eb85cba09a219bdd1a6977cf5b6e4"
+      },
+      "fixed": {
+        "blocks": 17280,
+        "claims": 890,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 122880,
+        "sha256": "6ab83f10bf36ef3b30facee7163f5798b2570c16ffaff32f462698ea2c8e8735"
+      },
+      "full": {
+        "blocks": 14622,
+        "claims": 1001,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 102227,
+        "sha256": "fd8c8618aadbbca68f47c8d488b695ff75e3d53bb76d590ea349f86291849da7"
+      },
+      "full_end": {
+        "blocks": 17280,
+        "claims": 908,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 122880,
+        "sha256": "4ffde2c0449e93a648b0fb3b6b079a568f9d7ac21495a174a68d5b9fb12b5381"
+      },
+      "group": {
+        "blocks": 16316,
+        "claims": 763,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 115168,
+        "sha256": "45ea96a1926cab6bf9646f41481be4ee5107e57dd95a71722d07943f1d6906e8"
+      },
+      "last": {
+        "blocks": 25234,
+        "claims": 1137,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 184017,
+        "sha256": "eb0cc3a920d217b70386bde405e7e15e6537c36f57fd68aee82d1d3529ba10ce"
+      },
+      "matched": {
+        "blocks": 14622,
+        "claims": 1001,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 102227,
+        "sha256": "39dea41c6ee5970898347cd06ba8b483f0ced9a85a182d0d4b0436ce28f11025"
+      },
+      "mixture": {
+        "blocks": 14443,
+        "claims": 1007,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 100358,
+        "sha256": "31cdad33a7a26eb55b6cac30dd17a775af2067f0ba082176a075e72250602cb3"
+      },
+      "race": {
+        "blocks": 14401,
+        "claims": 917,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 100358,
+        "sha256": "e13e1c7823d8c5fb98ef78cf2342005a5caae03c90e98f21ac995062efca4f41"
+      },
+      "rollout": {
+        "blocks": 21567,
+        "claims": 1095,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 155411,
+        "sha256": "0ee183e94d8daf94832be8b153b4e751f658127cf28a7fd7b7082948f72a7077"
+      },
+      "stationary": {
+        "blocks": 25862,
+        "claims": 1136,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 184645,
+        "sha256": "2485033a913dca68b8e06754db6546bb472b083ba798590d291698f0a0f8eb9a"
+      },
+      "variance": {
+        "blocks": 27935,
+        "claims": 1121,
+        "count": 960,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 201203,
+        "sha256": "a3157455b44fbc238ad7faf05a91c6370b9bab01c8945603112e75273dc39fe6"
+      }
+    },
+    "totals": {
+      "blocks": 365317,
+      "claims": 18623,
+      "count": 17280,
+      "observations": 2690662
+    }
+  },
+  "zoo": {
+    "max_error": 4.440892098500626e-16,
+    "methods": {
+      "agent": {
+        "blocks": 4821,
+        "claims": 1160,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 52148,
+        "sha256": "da48b753974cac8687f101a5532b628919dc8555f60081c7d6f48c87abc8fe65"
+      },
+      "challenge": {
+        "blocks": 7032,
+        "claims": 1199,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 47272,
+        "sha256": "bbc0142cf1b1e8c624b73c8459f847da29253772beeee41b85cfa528d6152ba1"
+      },
+      "constant": {
+        "blocks": 11180,
+        "claims": 1140,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 2.220446049250313e-16,
+        "observations": 78179,
+        "sha256": "86d473e518f5d2222b5102591d3e59fc8929d19956ef20c926c501963c90227f"
+      },
+      "finite": {
+        "blocks": 7642,
+        "claims": 1151,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 51405,
+        "sha256": "a03ea3f8ba250361be464f7ed2cd5cff9983b507047699998848673d8a57b862"
+      },
+      "finite_block": {
+        "blocks": 7470,
+        "claims": 1138,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 50704,
+        "sha256": "e675bd57ffc26e881f42a2dce9a7f2efe9d85c2c40ad3d9033aaf1d1612d2135"
+      },
+      "finite_end": {
+        "blocks": 14303,
+        "claims": 1109,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 98450,
+        "sha256": "ed2cb041c91ae67d4a1fba41047efbab5edea870c780d7726b1736b636f7414b"
+      },
+      "finite_split": {
+        "blocks": 6436,
+        "claims": 1115,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 42057,
+        "sha256": "9dc10cd9e374db76be1b18d912610139fe4e04806bf4c38ce30f1888072fd6e9"
+      },
+      "fixed": {
+        "blocks": 12312,
+        "claims": 1066,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 87552,
+        "sha256": "4ad241d3d42fcbeecc807ce3c32ce2d07e4e39608289a381a5a9b5e1df92f09e"
+      },
+      "full": {
+        "blocks": 7018,
+        "claims": 1161,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 46389,
+        "sha256": "84906cf8bae883afb60d6e59a48fa2ce3a0a6f97d70d14ff19f590949c50e558"
+      },
+      "full_end": {
+        "blocks": 12312,
+        "claims": 1111,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 87552,
+        "sha256": "a0207ccd7b5a572e7efd6ae072f10dd5cac05c6fd3017570d394a34e676e4037"
+      },
+      "group": {
+        "blocks": 9372,
+        "claims": 998,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 64032,
+        "sha256": "91273a0c32a6a50ab73b510b13fea63ca0f046fd3f8eab100dff1bde56e7b98a"
+      },
+      "last": {
+        "blocks": 7417,
+        "claims": 1160,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 49830,
+        "sha256": "d262a0933ecdadc8d605b8211f0f5c3771500c72bcc6ef40d1985f4312043fe0"
+      },
+      "matched": {
+        "blocks": 7018,
+        "claims": 1161,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 46389,
+        "sha256": "b84fe2d24c355817036c1eb8e409dc6e8d278c0d9d339a0ad39ecb2db69f4193"
+      },
+      "mixture": {
+        "blocks": 7000,
+        "claims": 1158,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 43629,
+        "sha256": "e5e1aab7825ecc09e24099514bbe14242945498ab04ef4b6a50427a19879e9cb"
+      },
+      "race": {
+        "blocks": 6984,
+        "claims": 1088,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 0.0,
+        "observations": 43629,
+        "sha256": "db4b07d963c5fe4a95c22ad61422d9ed7d8477cc8b43c0eb7f469515d00242e2"
+      },
+      "rollout": {
+        "blocks": 8442,
+        "claims": 1145,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 57613,
+        "sha256": "d4b83fff2f2654e4376a5f0e6453bd604efdb5bfd50419fedb30b3cf4dc371a9"
+      },
+      "stationary": {
+        "blocks": 7419,
+        "claims": 1160,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 49833,
+        "sha256": "48d1ac9759f175f72fa6401366a530f819ee529445183184b03a855714cde257"
+      },
+      "variance": {
+        "blocks": 7694,
+        "claims": 1162,
+        "count": 684,
+        "exact_plans": true,
+        "max_identity_error": 4.440892098500626e-16,
+        "observations": 51677,
+        "sha256": "0091d6019b380da26d25c305bc137dac7565ba292182bd4e8b82d5fd20d47bd7"
+      }
+    },
+    "totals": {
+      "blocks": 151872,
+      "claims": 20382,
+      "count": 12312,
+      "observations": 1048340
+    }
+  }
+}

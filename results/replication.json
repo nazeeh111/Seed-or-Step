@@ -1,0 +1,3304 @@
+{
+  "original": [
+    {
+      "t": 0.65,
+      "n": 9,
+      "alt": 5,
+      "null": 7,
+      "replications": 1,
+      "raw_size_bound": "65177560469679463/2684354560000000000",
+      "methods": {
+        "fast": {
+          "power": {
+            "mean": 0.5223552933694652,
+            "lo": 0.3269034788753197,
+            "hi": 0.7766351509288477,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 7.942148275561579,
+            "lo": 5.540150662173934,
+            "hi": 10.634855195401679,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 7.942148275561579,
+            "lo": 5.540150662173934,
+            "hi": 10.634855195401679,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": 0.013231832505239075
+        },
+        "learned": {
+          "power": {
+            "mean": 0.5234962978105312,
+            "lo": 0.3279306847354114,
+            "hi": 0.7778822198388395,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 8.051313104085777,
+            "lo": 5.579288275966628,
+            "hi": 10.804921238931364,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 72.05131310408578,
+            "lo": 69.57928827596662,
+            "hi": 74.80492123893136,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": 0.013231832505239075
+        },
+        "priced": {
+          "power": {
+            "mean": 0.5234276566605598,
+            "lo": 0.32786204358543997,
+            "hi": 0.7778822198388395,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 7.985330280578736,
+            "lo": 5.564128966620408,
+            "hi": 10.69114593403118,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 71.98533028057874,
+            "lo": 69.56412896662042,
+            "hi": 74.69114593403118,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": 0.013231832505239075
+        },
+        "nonwin": {
+          "power": {
+            "mean": 0.5238306287214449,
+            "lo": 0.3279463134088235,
+            "hi": 0.7785196243138428,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 8.048649553723658,
+            "lo": 5.5818071367598,
+            "hi": 10.818951551597486,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 8.048649553723658,
+            "lo": 5.5818071367598,
+            "hi": 10.818951551597486,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": 0.013200184833898135
+        },
+        "mixture": {
+          "power": {
+            "mean": 0.5249020431392895,
+            "lo": 0.3238184237155418,
+            "hi": 0.7793165058931828,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 8.04815898708427,
+            "lo": 5.611352488384104,
+            "hi": 10.778725214743007,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 8.04815898708427,
+            "lo": 5.611352488384104,
+            "hi": 10.778725214743007,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": 0.011252126845345108
+        }
+      },
+      "paired": {
+        "learned-fast": {
+          "power": {
+            "mean": 0.0011410044410659682,
+            "lo": 0.0003235090869822488,
+            "hi": 0.0021941124519699153,
+            "positive_tasks": 4,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 0.1091648285241984,
+            "lo": 0.014351581912102803,
+            "hi": 0.2525134838652976,
+            "positive_tasks": 4,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 64.10916482852419,
+            "lo": 64.0143515819121,
+            "hi": 64.2525134838653,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "learned-nonwin": {
+          "power": {
+            "mean": -0.0003343309109137049,
+            "lo": -0.0010961373950680643,
+            "hi": 0.0002745645998857071,
+            "positive_tasks": 1,
+            "negative_tasks": 2,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": 0.0026635503621186274,
+            "lo": -0.10355900827523133,
+            "hi": 0.12617545198495594,
+            "positive_tasks": 1,
+            "negative_tasks": 10,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 64.00266355036212,
+            "lo": 63.896440991724766,
+            "hi": 64.12617545198496,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "learned-mixture": {
+          "power": {
+            "mean": -0.00140574532875834,
+            "lo": -0.007109078380292622,
+            "hi": 0.005767008927841139,
+            "positive_tasks": 1,
+            "negative_tasks": 3,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": 0.003154117001508953,
+            "lo": -0.05743304126291035,
+            "hi": 0.10008873509672965,
+            "positive_tasks": 3,
+            "negative_tasks": 9,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 64.00315411700151,
+            "lo": 63.94256695873708,
+            "hi": 64.10008873509672,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "priced-fast": {
+          "power": {
+            "mean": 0.0010723632910945413,
+            "lo": 0.00019396089908783055,
+            "hi": 0.002125471301998488,
+            "positive_tasks": 3,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 0.043182005017156744,
+            "lo": 0.0,
+            "hi": 0.09020076590360156,
+            "positive_tasks": 3,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 64.04318200501716,
+            "lo": 64.0,
+            "hi": 64.0902007659036,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "nonwin-fast": {
+          "power": {
+            "mean": 0.001475335351979673,
+            "lo": 0.00011758563706796843,
+            "hi": 0.003173581949935278,
+            "positive_tasks": 3,
+            "negative_tasks": 1,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 0.10650127816207977,
+            "lo": 0.039694011031701955,
+            "hi": 0.1840360384007835,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 0.10650127816207977,
+            "lo": 0.039694011031701955,
+            "hi": 0.1840360384007835,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "mixture-fast": {
+          "power": {
+            "mean": 0.002546749769824308,
+            "lo": -0.004358027812191656,
+            "hi": 0.008111654334669493,
+            "positive_tasks": 3,
+            "negative_tasks": 1,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 0.10601071152268944,
+            "lo": 0.060817356600822534,
+            "hi": 0.15827071074270027,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 0.10601071152268944,
+            "lo": 0.060817356600822534,
+            "hi": 0.15827071074270027,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 1
+          }
+        }
+      }
+    },
+    {
+      "t": 0.35,
+      "n": 4,
+      "alt": 12,
+      "null": 0,
+      "replications": 1,
+      "raw_size_bound": "1966419/81920000",
+      "methods": {
+        "fast": {
+          "power": {
+            "mean": 0.37580396934946375,
+            "lo": 0.2022714491096139,
+            "hi": 0.5625010426892141,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 4.99309253209432,
+            "lo": 4.244541060422262,
+            "hi": 5.788398346627552,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 4.99309253209432,
+            "lo": 4.244541060422262,
+            "hi": 5.788398346627552,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": null
+        },
+        "learned": {
+          "power": {
+            "mean": 0.3817272650246322,
+            "lo": 0.20776791972197714,
+            "hi": 0.5682220525193277,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 5.289237276173433,
+            "lo": 4.463387206401645,
+            "hi": 6.198480060132444,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 69.28923727617344,
+            "lo": 68.46338720640165,
+            "hi": 70.19848006013244,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": null
+        },
+        "priced": {
+          "power": {
+            "mean": 0.3814439585920672,
+            "lo": 0.20743218794711182,
+            "hi": 0.5681394434337915,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 5.16042223319451,
+            "lo": 4.412011896107157,
+            "hi": 5.9513243828965425,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 69.16042223319451,
+            "lo": 68.41201189610716,
+            "hi": 69.95132438289654,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": null
+        },
+        "nonwin": {
+          "power": {
+            "mean": 0.38333942260280257,
+            "lo": 0.20929840840669842,
+            "hi": 0.5704371714053464,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 5.254194398430983,
+            "lo": 4.46131573708274,
+            "hi": 6.0947922136151,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 5.254194398430983,
+            "lo": 4.46131573708274,
+            "hi": 6.0947922136151,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": null
+        },
+        "mixture": {
+          "power": {
+            "mean": 0.38316122501363353,
+            "lo": 0.20692177916262997,
+            "hi": 0.5725261596980741,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 5.131713149350484,
+            "lo": 4.372180328282357,
+            "hi": 5.944597168237369,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 5.131713149350484,
+            "lo": 4.372180328282357,
+            "hi": 5.944597168237369,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "max_null": null
+        }
+      },
+      "paired": {
+        "learned-fast": {
+          "power": {
+            "mean": 0.0059232956751684405,
+            "lo": 0.0033975748520928112,
+            "hi": 0.00894958976265044,
+            "positive_tasks": 11,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 0.2961447440791131,
+            "lo": 0.1569707422142429,
+            "hi": 0.5130440721679133,
+            "positive_tasks": 11,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 64.29614474407911,
+            "lo": 64.15697074221424,
+            "hi": 64.51304407216792,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "learned-nonwin": {
+          "power": {
+            "mean": -0.0016121575781702982,
+            "lo": -0.003840708224475372,
+            "hi": 0.0002502174752950631,
+            "positive_tasks": 1,
+            "negative_tasks": 4,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": 0.03504287774244944,
+            "lo": -0.10151917839209253,
+            "hi": 0.24136497969627393,
+            "positive_tasks": 1,
+            "negative_tasks": 5,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 64.03504287774244,
+            "lo": 63.89848082160791,
+            "hi": 64.24136497969629,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "learned-mixture": {
+          "power": {
+            "mean": -0.0014339599890013574,
+            "lo": -0.0076825528142631175,
+            "hi": 0.0039052593466214996,
+            "positive_tasks": 7,
+            "negative_tasks": 4,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": 0.15752412682294847,
+            "lo": 0.025886104628900664,
+            "hi": 0.36426922718026244,
+            "positive_tasks": 10,
+            "negative_tasks": 2,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 64.15752412682296,
+            "lo": 64.0258861046289,
+            "hi": 64.36426922718027,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "priced-fast": {
+          "power": {
+            "mean": 0.005639989242603387,
+            "lo": 0.0029465926643448626,
+            "hi": 0.008804673932708817,
+            "positive_tasks": 9,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 0.1673297011001905,
+            "lo": 0.10204580709964037,
+            "hi": 0.22991429522895812,
+            "positive_tasks": 9,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 64.1673297011002,
+            "lo": 64.10204580709963,
+            "hi": 64.22991429522897,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "nonwin-fast": {
+          "power": {
+            "mean": 0.007535453253338739,
+            "lo": 0.003792311368643002,
+            "hi": 0.012117262078891206,
+            "positive_tasks": 10,
+            "negative_tasks": 1,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 0.26110186633666366,
+            "lo": 0.2144295440750917,
+            "hi": 0.31044044083656863,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 0.26110186633666366,
+            "lo": 0.2144295440750917,
+            "hi": 0.31044044083656863,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        },
+        "mixture-fast": {
+          "power": {
+            "mean": 0.007357255664169798,
+            "lo": 0.0018601261209830761,
+            "hi": 0.014281575327256319,
+            "positive_tasks": 10,
+            "negative_tasks": 1,
+            "positive_blocks": 1
+          },
+          "units": {
+            "mean": 0.13862061725616462,
+            "lo": 0.1061962116241457,
+            "hi": 0.1768051340389252,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          },
+          "charged": {
+            "mean": 0.13862061725616462,
+            "lo": 0.1061962116241457,
+            "hi": 0.1768051340389252,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 1
+          }
+        }
+      }
+    }
+  ],
+  "perturbation": {
+    "original": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        28
+      ]
+    ],
+    "changed": [
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        28
+      ]
+    ],
+    "changed_low": [
+      2
+    ],
+    "changed_mean_gain": -0.00042476670642742077
+  },
+  "new_pilots_original": [
+    {
+      "t": 0.65,
+      "n": 9,
+      "alt": 5,
+      "null": 7,
+      "replications": 16,
+      "raw_size_bound": "65177560469679463/2684354560000000000",
+      "methods": {
+        "fast": {
+          "power": {
+            "mean": 0.5223552933694652,
+            "lo": 0.3269034788753197,
+            "hi": 0.7766351509288477,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 7.942148275561579,
+            "lo": 5.540150662173934,
+            "hi": 10.634855195401679,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 7.942148275561579,
+            "lo": 5.540150662173934,
+            "hi": 10.634855195401679,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": 0.013231832505239075
+        },
+        "learned": {
+          "power": {
+            "mean": 0.5232347273062011,
+            "lo": 0.3276855656159233,
+            "hi": 0.7778493170691554,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 8.02001722300429,
+            "lo": 5.575295063055541,
+            "hi": 10.743103412308836,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 72.02001722300427,
+            "lo": 69.57529506305553,
+            "hi": 74.74310341230886,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": 0.013231832505239075
+        },
+        "priced": {
+          "power": {
+            "mean": 0.5233346295677586,
+            "lo": 0.32766286109994713,
+            "hi": 0.7779670966557177,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 7.986683849789574,
+            "lo": 5.561665825078792,
+            "hi": 10.693230807696526,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 71.98668384978957,
+            "lo": 69.56166582507879,
+            "hi": 74.69323080769652,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": 0.013231832505239075
+        },
+        "nonwin": {
+          "power": {
+            "mean": 0.5238306287214449,
+            "lo": 0.3279463134088235,
+            "hi": 0.7785196243138428,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 8.048649553723658,
+            "lo": 5.5818071367598,
+            "hi": 10.818951551597486,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 8.048649553723658,
+            "lo": 5.5818071367598,
+            "hi": 10.818951551597486,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": 0.013200184833898135
+        },
+        "mixture": {
+          "power": {
+            "mean": 0.5249020431392895,
+            "lo": 0.3238184237155418,
+            "hi": 0.7793165058931828,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 8.04815898708427,
+            "lo": 5.611352488384104,
+            "hi": 10.778725214743007,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 8.04815898708427,
+            "lo": 5.611352488384104,
+            "hi": 10.778725214743007,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": 0.011252126845345108
+        }
+      },
+      "paired": {
+        "learned-fast": {
+          "power": {
+            "mean": 0.0008794339367358961,
+            "lo": -3.9674297948676105e-06,
+            "hi": 0.0020546667881063637,
+            "positive_tasks": 3,
+            "negative_tasks": 1,
+            "positive_blocks": 15
+          },
+          "units": {
+            "mean": 0.07786894744271147,
+            "lo": 0.020235662765492674,
+            "hi": 0.14881983731203394,
+            "positive_tasks": 8,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.07786894744271,
+            "lo": 64.02023566276549,
+            "hi": 64.14881983731202,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "learned-nonwin": {
+          "power": {
+            "mean": -0.0005959014152437769,
+            "lo": -0.0013133994505363914,
+            "hi": 9.438158121071183e-05,
+            "positive_tasks": 1,
+            "negative_tasks": 2,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": -0.028632330719368288,
+            "lo": -0.0995352777170411,
+            "hi": 0.015249845314135847,
+            "positive_tasks": 2,
+            "negative_tasks": 9,
+            "positive_blocks": 3
+          },
+          "charged": {
+            "mean": 63.97136766928063,
+            "lo": 63.900464722282955,
+            "hi": 64.01524984531413,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "learned-mixture": {
+          "power": {
+            "mean": -0.001667315833088412,
+            "lo": -0.007534380518455672,
+            "hi": 0.005734106158157103,
+            "positive_tasks": 1,
+            "negative_tasks": 3,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": -0.028141764079977965,
+            "lo": -0.05550723999737703,
+            "hi": 0.0013547750072380146,
+            "positive_tasks": 4,
+            "negative_tasks": 8,
+            "positive_blocks": 3
+          },
+          "charged": {
+            "mean": 63.971858235920024,
+            "lo": 63.944492760002625,
+            "hi": 64.00135477500724,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "priced-fast": {
+          "power": {
+            "mean": 0.0009793361982934324,
+            "lo": 6.461345873471359e-05,
+            "hi": 0.002195187603950078,
+            "positive_tasks": 3,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.04453557422799359,
+            "lo": 0.009524584195247016,
+            "hi": 0.08688831768088855,
+            "positive_tasks": 6,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.044535574228,
+            "lo": 64.00952458419525,
+            "hi": 64.08688831768087,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "nonwin-fast": {
+          "power": {
+            "mean": 0.001475335351979673,
+            "lo": 0.00011758563706796843,
+            "hi": 0.003173581949935278,
+            "positive_tasks": 3,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.10650127816207977,
+            "lo": 0.039694011031701955,
+            "hi": 0.1840360384007835,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 0.10650127816207977,
+            "lo": 0.039694011031701955,
+            "hi": 0.1840360384007835,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "mixture-fast": {
+          "power": {
+            "mean": 0.002546749769824308,
+            "lo": -0.004358027812191656,
+            "hi": 0.008111654334669493,
+            "positive_tasks": 3,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.10601071152268944,
+            "lo": 0.060817356600822534,
+            "hi": 0.15827071074270027,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 0.10601071152268944,
+            "lo": 0.060817356600822534,
+            "hi": 0.15827071074270027,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          }
+        }
+      }
+    },
+    {
+      "t": 0.35,
+      "n": 4,
+      "alt": 12,
+      "null": 0,
+      "replications": 16,
+      "raw_size_bound": "1966419/81920000",
+      "methods": {
+        "fast": {
+          "power": {
+            "mean": 0.37580396934946375,
+            "lo": 0.2022714491096139,
+            "hi": 0.5625010426892141,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 4.99309253209432,
+            "lo": 4.244541060422262,
+            "hi": 5.788398346627552,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 4.99309253209432,
+            "lo": 4.244541060422262,
+            "hi": 5.788398346627552,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": null
+        },
+        "learned": {
+          "power": {
+            "mean": 0.3815197366899066,
+            "lo": 0.20808986501322507,
+            "hi": 0.5674354155371872,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 5.230266078631979,
+            "lo": 4.441164951947268,
+            "hi": 6.063581500051668,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 69.23026607863197,
+            "lo": 68.44116495194726,
+            "hi": 70.06358150005167,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": null
+        },
+        "priced": {
+          "power": {
+            "mean": 0.38179784328524957,
+            "lo": 0.20813571380508697,
+            "hi": 0.5680676170955904,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 5.173128906257898,
+            "lo": 4.415192980620134,
+            "hi": 5.978643131458369,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 69.17312890625789,
+            "lo": 68.41519298062013,
+            "hi": 69.97864313145837,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": null
+        },
+        "nonwin": {
+          "power": {
+            "mean": 0.38333942260280257,
+            "lo": 0.20929840840669842,
+            "hi": 0.5704371714053464,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 5.254194398430983,
+            "lo": 4.46131573708274,
+            "hi": 6.0947922136151,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 5.254194398430983,
+            "lo": 4.46131573708274,
+            "hi": 6.0947922136151,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": null
+        },
+        "mixture": {
+          "power": {
+            "mean": 0.38316122501363353,
+            "lo": 0.20692177916262997,
+            "hi": 0.5725261596980741,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 5.131713149350484,
+            "lo": 4.372180328282357,
+            "hi": 5.944597168237369,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 5.131713149350484,
+            "lo": 4.372180328282357,
+            "hi": 5.944597168237369,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": null
+        }
+      },
+      "paired": {
+        "learned-fast": {
+          "power": {
+            "mean": 0.005715767340442792,
+            "lo": 0.0029657342621132285,
+            "hi": 0.008822475582973489,
+            "positive_tasks": 10,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.23717354653765763,
+            "lo": 0.15807402665782602,
+            "hi": 0.32081864669893667,
+            "positive_tasks": 11,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.23717354653765,
+            "lo": 64.15807402665783,
+            "hi": 64.32081864669895,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "learned-nonwin": {
+          "power": {
+            "mean": -0.0018196859128959476,
+            "lo": -0.004269770933535492,
+            "hi": -6.412599683009952e-05,
+            "positive_tasks": 1,
+            "negative_tasks": 9,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": -0.02392831979900607,
+            "lo": -0.09712273038401102,
+            "hi": 0.033914217056495465,
+            "positive_tasks": 2,
+            "negative_tasks": 9,
+            "positive_blocks": 6
+          },
+          "charged": {
+            "mean": 63.976071680200995,
+            "lo": 63.902877269615985,
+            "hi": 64.03391421705649,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "learned-mixture": {
+          "power": {
+            "mean": -0.0016414883237270068,
+            "lo": -0.008305540619788217,
+            "hi": 0.003953245028149865,
+            "positive_tasks": 8,
+            "negative_tasks": 3,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": 0.09855292928149295,
+            "lo": 0.02611405850619066,
+            "hi": 0.17766918720328792,
+            "positive_tasks": 10,
+            "negative_tasks": 2,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.0985529292815,
+            "lo": 64.0261140585062,
+            "hi": 64.1776691872033,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "priced-fast": {
+          "power": {
+            "mean": 0.005993873935785769,
+            "lo": 0.0031583556170511717,
+            "hi": 0.009271384195338475,
+            "positive_tasks": 10,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.1800363741635779,
+            "lo": 0.13269098817171407,
+            "hi": 0.22856474158426374,
+            "positive_tasks": 11,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.18003637416358,
+            "lo": 64.13269098817172,
+            "hi": 64.22856474158425,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "nonwin-fast": {
+          "power": {
+            "mean": 0.007535453253338739,
+            "lo": 0.003792311368643002,
+            "hi": 0.012117262078891206,
+            "positive_tasks": 10,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.26110186633666366,
+            "lo": 0.2144295440750917,
+            "hi": 0.31044044083656863,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 0.26110186633666366,
+            "lo": 0.2144295440750917,
+            "hi": 0.31044044083656863,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "mixture-fast": {
+          "power": {
+            "mean": 0.007357255664169798,
+            "lo": 0.0018601261209830761,
+            "hi": 0.014281575327256319,
+            "positive_tasks": 10,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.13862061725616462,
+            "lo": 0.1061962116241457,
+            "hi": 0.1768051340389252,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 0.13862061725616462,
+            "lo": 0.1061962116241457,
+            "hi": 0.1768051340389252,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        }
+      }
+    }
+  ],
+  "new_pilots_fresh": [
+    {
+      "t": 0.65,
+      "n": 9,
+      "alt": 5,
+      "null": 7,
+      "replications": 16,
+      "raw_size_bound": "65177560469679463/2684354560000000000",
+      "methods": {
+        "fast": {
+          "power": {
+            "mean": 0.5941256416231886,
+            "lo": 0.3527787484076774,
+            "hi": 0.8259581858958972,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 8.13338544508844,
+            "lo": 5.517729600903391,
+            "hi": 11.056189766551217,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 8.13338544508844,
+            "lo": 5.517729600903391,
+            "hi": 11.056189766551217,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 7.75,
+            "lo": 5.21875,
+            "hi": 10.520833333333334,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.012501706588541668,
+            "lo": 0.006937920225651043,
+            "hi": 0.01908646867109375,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.011906422145833333,
+            "lo": 0.006497031211458334,
+            "hi": 0.018349967537890623,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.0005952844427083334,
+            "lo": 0.00041234118710937513,
+            "hi": 0.0007895605779947916,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.5787337749895834,
+            "lo": 0.32781980432109376,
+            "hi": 0.8684673752316405,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.012501706588541668,
+            "lo": 0.006937920225651043,
+            "hi": 0.01908646867109375,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "max_null": 0.012111894637991418,
+          "observed_true": 46,
+          "observed_false": 0,
+          "exhausted": 23
+        },
+        "learned": {
+          "power": {
+            "mean": 0.5951254354450486,
+            "lo": 0.3532494727958215,
+            "hi": 0.8266745451451605,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 8.225382169374997,
+            "lo": 5.549950493225506,
+            "hi": 11.192837088216429,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 72.22538216937498,
+            "lo": 69.54995049322551,
+            "hi": 75.19283708821644,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 7.838541666666667,
+            "lo": 5.239583333333333,
+            "hi": 10.666666666666666,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.013581488286458337,
+            "lo": 0.007830367983333334,
+            "hi": 0.020349443084505207,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.012932821140625,
+            "lo": 0.007347664784244792,
+            "hi": 0.01950675915611979,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.0006486671458333333,
+            "lo": 0.00043233526236979164,
+            "hi": 0.0008754488489583335,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.6122688298958334,
+            "lo": 0.35389362533177093,
+            "hi": 0.9101998963613284,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.12481633207291666,
+            "lo": 0.07890170307408856,
+            "hi": 0.18484233841367184,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.0691821558389323,
+            "hi": 0.16578120608606767,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009882558177083337,
+            "hi": 0.0014975158904947914,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": 0.012111894637991418,
+          "observed_true": 47,
+          "observed_false": 0,
+          "exhausted": 25
+        },
+        "priced": {
+          "power": {
+            "mean": 0.5953024645571696,
+            "lo": 0.3534920377251627,
+            "hi": 0.8268362948816742,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 8.185613621269097,
+            "lo": 5.534155363468665,
+            "hi": 11.120176805174072,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 72.1856136212691,
+            "lo": 69.53415536346867,
+            "hi": 75.12017680517407,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 7.807291666666667,
+            "lo": 5.239583333333333,
+            "hi": 10.609375,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.012762023031250002,
+            "lo": 0.007025446038151042,
+            "hi": 0.019514109279296872,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.012136062093749999,
+            "lo": 0.006543964855729166,
+            "hi": 0.018746585205208336,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.0006259609375,
+            "lo": 0.0004227263752604167,
+            "hi": 0.0008418446794270834,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.5755404170520834,
+            "lo": 0.31714635199778646,
+            "hi": 0.8648745157878904,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.12399686681770834,
+            "lo": 0.0779652910014323,
+            "hi": 0.18421879576549477,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.0691821558389323,
+            "hi": 0.16578120608606767,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009882558177083337,
+            "hi": 0.0014975158904947914,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": 0.012111894637991418,
+          "observed_true": 47,
+          "observed_false": 0,
+          "exhausted": 23
+        },
+        "nonwin": {
+          "power": {
+            "mean": 0.5961733059214782,
+            "lo": 0.3547298463177976,
+            "hi": 0.8274451001535239,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 8.250921750127898,
+            "lo": 5.55814886294382,
+            "hi": 11.257951074546344,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 8.250921750127898,
+            "lo": 5.55814886294382,
+            "hi": 11.257951074546344,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 7.90625,
+            "lo": 5.270833333333333,
+            "hi": 10.828125,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.01355354379166667,
+            "lo": 0.007577081956510419,
+            "hi": 0.020605444891796876,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.012811204468750004,
+            "lo": 0.007017911863802084,
+            "hi": 0.01969587207630208,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.0007423393229166667,
+            "lo": 0.0005329525149739584,
+            "hi": 0.0009726132622395833,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.6313597896770834,
+            "lo": 0.37333299886497406,
+            "hi": 0.9231034946579427,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.01355354379166667,
+            "lo": 0.007577081956510419,
+            "hi": 0.020605444891796876,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "max_null": 0.012078682071881244,
+          "observed_true": 46,
+          "observed_false": 0,
+          "exhausted": 24
+        },
+        "mixture": {
+          "power": {
+            "mean": 0.5976766068783146,
+            "lo": 0.35342971940327705,
+            "hi": 0.8303420980327767,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 8.234826739457201,
+            "lo": 5.581581488282689,
+            "hi": 11.196951275705613,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 8.234826739457201,
+            "lo": 5.581581488282689,
+            "hi": 11.196951275705613,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 7.760416666666667,
+            "lo": 5.197916666666667,
+            "hi": 10.59375,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.013018397781250003,
+            "lo": 0.007068569088020834,
+            "hi": 0.02024999547356771,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.012388527562500001,
+            "lo": 0.006618953735937502,
+            "hi": 0.01944398067643229,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.00062987021875,
+            "lo": 0.0004350927690104166,
+            "hi": 0.0008420337946614582,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.6258321686041667,
+            "lo": 0.33967578583229174,
+            "hi": 0.9569940688307292,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.013018397781250003,
+            "lo": 0.007068569088020834,
+            "hi": 0.02024999547356771,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "max_null": 0.011265127344817813,
+          "observed_true": 44,
+          "observed_false": 0,
+          "exhausted": 32
+        }
+      },
+      "paired": {
+        "learned-fast": {
+          "power": {
+            "mean": 0.000999793821859965,
+            "lo": 6.509567844220354e-05,
+            "hi": 0.0023625528419681267,
+            "positive_tasks": 4,
+            "negative_tasks": 0,
+            "positive_blocks": 15
+          },
+          "units": {
+            "mean": 0.09199672428655725,
+            "lo": 0.018698765368133495,
+            "hi": 0.1784140293009051,
+            "positive_tasks": 8,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.09199672428656,
+            "lo": 64.01869876536813,
+            "hi": 64.17841402930091,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.08854166666666667,
+            "lo": 0.015625,
+            "hi": 0.17708333333333334,
+            "positive_tasks": 4,
+            "negative_tasks": 0,
+            "positive_blocks": 11
+          },
+          "cpu": {
+            "mean": 0.0010797816979166667,
+            "lo": 0.00031882943619791646,
+            "hi": 0.0019924424503906255,
+            "positive_tasks": 9,
+            "negative_tasks": 3,
+            "positive_blocks": 12
+          },
+          "device": {
+            "mean": 0.0010263989947916668,
+            "lo": 0.00028558013567708324,
+            "hi": 0.0019196907299479163,
+            "positive_tasks": 9,
+            "negative_tasks": 3,
+            "positive_blocks": 11
+          },
+          "controller": {
+            "mean": 5.3382703125000014e-05,
+            "lo": 1.2157296875000021e-06,
+            "hi": 0.00010783342695312498,
+            "positive_tasks": 7,
+            "negative_tasks": 5,
+            "positive_blocks": 12
+          },
+          "elapsed": {
+            "mean": 0.03353505490625001,
+            "lo": -0.02157146620286458,
+            "hi": 0.08853743363372395,
+            "positive_tasks": 7,
+            "negative_tasks": 5,
+            "positive_blocks": 10
+          },
+          "single": {
+            "mean": 0.112314625484375,
+            "lo": 0.0713452711217448,
+            "hi": 0.1682334200059896,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.0691821558389323,
+            "hi": 0.16578120608606767,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009882558177083337,
+            "hi": 0.0014975158904947914,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "learned-nonwin": {
+          "power": {
+            "mean": -0.0010478704764295937,
+            "lo": -0.0018110685011120092,
+            "hi": -0.00028467245174717827,
+            "positive_tasks": 0,
+            "negative_tasks": 4,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": -0.025539580752900127,
+            "lo": -0.09688008229973158,
+            "hi": 0.0190374583870013,
+            "positive_tasks": 2,
+            "negative_tasks": 10,
+            "positive_blocks": 5
+          },
+          "charged": {
+            "mean": 63.974460419247094,
+            "lo": 63.903119917700266,
+            "hi": 64.019037458387,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": -0.06770833333333333,
+            "lo": -0.20833333333333334,
+            "hi": 0.010416666666666666,
+            "positive_tasks": 1,
+            "negative_tasks": 2,
+            "positive_blocks": 1
+          },
+          "cpu": {
+            "mean": 2.7944494791666784e-05,
+            "lo": -0.0008468963380208333,
+            "hi": 0.0011474190222656245,
+            "positive_tasks": 2,
+            "negative_tasks": 10,
+            "positive_blocks": 6
+          },
+          "device": {
+            "mean": 0.00012161667187500025,
+            "lo": -0.0007225069713541664,
+            "hi": 0.0012142698705729165,
+            "positive_tasks": 2,
+            "negative_tasks": 10,
+            "positive_blocks": 6
+          },
+          "controller": {
+            "mean": -9.367217708333334e-05,
+            "lo": -0.00015359265468750002,
+            "hi": -3.548853398437504e-05,
+            "positive_tasks": 3,
+            "negative_tasks": 9,
+            "positive_blocks": 2
+          },
+          "elapsed": {
+            "mean": -0.019090959781249986,
+            "lo": -0.06237701757539061,
+            "hi": 0.03109747333958335,
+            "positive_tasks": 4,
+            "negative_tasks": 8,
+            "positive_blocks": 7
+          },
+          "single": {
+            "mean": 0.11126278828125002,
+            "lo": 0.07060607842252604,
+            "hi": 0.16679683917604168,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.0691821558389323,
+            "hi": 0.16578120608606767,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009882558177083337,
+            "hi": 0.0014975158904947914,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "learned-mixture": {
+          "power": {
+            "mean": -0.0025511714332660277,
+            "lo": -0.009474655757200023,
+            "hi": 0.005848303870388785,
+            "positive_tasks": 1,
+            "negative_tasks": 3,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": -0.009444570082203315,
+            "lo": -0.05019739026082935,
+            "hi": 0.037244631781314284,
+            "positive_tasks": 4,
+            "negative_tasks": 8,
+            "positive_blocks": 6
+          },
+          "charged": {
+            "mean": 63.990555429917805,
+            "lo": 63.94980260973915,
+            "hi": 64.03724463178132,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.078125,
+            "lo": -0.18229166666666666,
+            "hi": 0.328125,
+            "positive_tasks": 5,
+            "negative_tasks": 2,
+            "positive_blocks": 8
+          },
+          "cpu": {
+            "mean": 0.0005630905052083333,
+            "lo": -0.0009738951166666669,
+            "hi": 0.0018945941704427084,
+            "positive_tasks": 9,
+            "negative_tasks": 3,
+            "positive_blocks": 7
+          },
+          "device": {
+            "mean": 0.0005442935781250002,
+            "lo": -0.0009701265296875,
+            "hi": 0.001865013829166666,
+            "positive_tasks": 9,
+            "negative_tasks": 3,
+            "positive_blocks": 8
+          },
+          "controller": {
+            "mean": 1.8796927083333334e-05,
+            "lo": -2.651101705729167e-05,
+            "hi": 7.129245247395833e-05,
+            "positive_tasks": 6,
+            "negative_tasks": 6,
+            "positive_blocks": 6
+          },
+          "elapsed": {
+            "mean": -0.013563338708333324,
+            "lo": -0.07699475299609373,
+            "hi": 0.046890845486848985,
+            "positive_tasks": 7,
+            "negative_tasks": 5,
+            "positive_blocks": 6
+          },
+          "single": {
+            "mean": 0.11179793429166668,
+            "lo": 0.07083255730820313,
+            "hi": 0.16796131069934891,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.0691821558389323,
+            "hi": 0.16578120608606767,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009882558177083337,
+            "hi": 0.0014975158904947914,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "priced-fast": {
+          "power": {
+            "mean": 0.001176822933981022,
+            "lo": 0.00029871394820404283,
+            "hi": 0.002529807000389575,
+            "positive_tasks": 4,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.05222817618065654,
+            "lo": 0.008883491972471054,
+            "hi": 0.10612643409861473,
+            "positive_tasks": 6,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.05222817618065,
+            "lo": 64.00888349197247,
+            "hi": 64.10612643409861,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.057291666666666664,
+            "lo": 0.010416666666666666,
+            "hi": 0.11979166666666667,
+            "positive_tasks": 4,
+            "negative_tasks": 0,
+            "positive_blocks": 8
+          },
+          "cpu": {
+            "mean": 0.0002603164427083333,
+            "lo": -3.475227760416675e-05,
+            "hi": 0.0005769086279947916,
+            "positive_tasks": 7,
+            "negative_tasks": 5,
+            "positive_blocks": 12
+          },
+          "device": {
+            "mean": 0.0002296399479166666,
+            "lo": -4.8585002734375006e-05,
+            "hi": 0.0005349215165364582,
+            "positive_tasks": 6,
+            "negative_tasks": 6,
+            "positive_blocks": 12
+          },
+          "controller": {
+            "mean": 3.067649479166666e-05,
+            "lo": -4.0370924479166685e-06,
+            "hi": 6.735012643229166e-05,
+            "positive_tasks": 8,
+            "negative_tasks": 4,
+            "positive_blocks": 12
+          },
+          "elapsed": {
+            "mean": -0.003193357937499997,
+            "lo": -0.08050206584726563,
+            "hi": 0.0716213115518229,
+            "positive_tasks": 7,
+            "negative_tasks": 5,
+            "positive_blocks": 7
+          },
+          "single": {
+            "mean": 0.11149516022916668,
+            "lo": 0.07031648114661458,
+            "hi": 0.16777160791276038,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.0691821558389323,
+            "hi": 0.16578120608606767,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009882558177083337,
+            "hi": 0.0014975158904947914,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "nonwin-fast": {
+          "power": {
+            "mean": 0.0020476642982895587,
+            "lo": 0.00072884046263611,
+            "hi": 0.0036311449440856736,
+            "positive_tasks": 4,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.11753630503945738,
+            "lo": 0.04188698431086043,
+            "hi": 0.2028919522681954,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 0.11753630503945738,
+            "lo": 0.04188698431086043,
+            "hi": 0.2028919522681954,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.15625,
+            "lo": 0.036458333333333336,
+            "hi": 0.3125,
+            "positive_tasks": 5,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.0010518372031249998,
+            "lo": 0.0006138263415364582,
+            "hi": 0.0015560140483072914,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.0009047823229166664,
+            "lo": 0.00048759484960937503,
+            "hi": 0.001381940938932291,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.00014705488020833334,
+            "lo": 0.00010377423776041667,
+            "hi": 0.00020039269856770835,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 15
+          },
+          "elapsed": {
+            "mean": 0.0526260146875,
+            "lo": -0.0004986691488281492,
+            "hi": 0.11080095845260417,
+            "positive_tasks": 9,
+            "negative_tasks": 3,
+            "positive_blocks": 10
+          },
+          "single": {
+            "mean": 0.0010518372031249998,
+            "lo": 0.0006138263415364582,
+            "hi": 0.0015560140483072914,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          }
+        },
+        "mixture-fast": {
+          "power": {
+            "mean": 0.003550965255125993,
+            "lo": -0.004608197931391689,
+            "hi": 0.010238976357701324,
+            "positive_tasks": 3,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.10144129436876055,
+            "lo": 0.059485487920037106,
+            "hi": 0.1481198924404919,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 0.10144129436876055,
+            "lo": 0.059485487920037106,
+            "hi": 0.1481198924404919,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.010416666666666666,
+            "lo": -0.17708333333333334,
+            "hi": 0.22916666666666666,
+            "positive_tasks": 3,
+            "negative_tasks": 3,
+            "positive_blocks": 6
+          },
+          "cpu": {
+            "mean": 0.0005166911927083332,
+            "lo": -0.00022648866979166693,
+            "hi": 0.0017787425791666665,
+            "positive_tasks": 5,
+            "negative_tasks": 7,
+            "positive_blocks": 11
+          },
+          "device": {
+            "mean": 0.00048210541666666664,
+            "lo": -0.00024311697382812514,
+            "hi": 0.0017312172761718742,
+            "positive_tasks": 4,
+            "negative_tasks": 8,
+            "positive_blocks": 10
+          },
+          "controller": {
+            "mean": 3.458577604166667e-05,
+            "lo": 1.4955139322916722e-06,
+            "hi": 7.202886145833333e-05,
+            "positive_tasks": 7,
+            "negative_tasks": 5,
+            "positive_blocks": 12
+          },
+          "elapsed": {
+            "mean": 0.04709839361458334,
+            "lo": -0.02163365133854166,
+            "hi": 0.13086739738098957,
+            "positive_tasks": 7,
+            "negative_tasks": 5,
+            "positive_blocks": 11
+          },
+          "single": {
+            "mean": 0.0005166911927083332,
+            "lo": -0.00022648866979166693,
+            "hi": 0.0017787425791666665,
+            "positive_tasks": 5,
+            "negative_tasks": 7,
+            "positive_blocks": 11
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          }
+        }
+      }
+    },
+    {
+      "t": 0.35,
+      "n": 4,
+      "alt": 12,
+      "null": 0,
+      "replications": 16,
+      "raw_size_bound": "1966419/81920000",
+      "methods": {
+        "fast": {
+          "power": {
+            "mean": 0.38595997601111737,
+            "lo": 0.19663083380105098,
+            "hi": 0.5896494742586214,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 4.991904406738281,
+            "lo": 4.1835867288589474,
+            "hi": 5.850858209991455,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 4.991904406738281,
+            "lo": 4.1835867288589474,
+            "hi": 5.850858209991455,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 4.9375,
+            "lo": 4.135416666666667,
+            "hi": 5.802083333333333,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.007983649739583333,
+            "lo": 0.004999326334505208,
+            "hi": 0.01157497082578125,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.007580050994791667,
+            "lo": 0.004640827120572918,
+            "hi": 0.011107661386067707,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.0004035987447916667,
+            "lo": 0.0003314974044270834,
+            "hi": 0.0004800300591145833,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.3493766113385417,
+            "lo": 0.20524662733671875,
+            "hi": 0.5208618407183594,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.007983649739583333,
+            "lo": 0.004999326334505208,
+            "hi": 0.01157497082578125,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "max_null": null,
+          "observed_true": 73,
+          "observed_false": 0,
+          "exhausted": 49
+        },
+        "learned": {
+          "power": {
+            "mean": 0.39131030163972946,
+            "lo": 0.20174886126705097,
+            "hi": 0.5959168386048325,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 5.232434922641217,
+            "lo": 4.369886767909367,
+            "hi": 6.145676815442501,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 69.23243492264122,
+            "lo": 68.36988676790936,
+            "hi": 70.14567681544249,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 5.208333333333333,
+            "lo": 4.385416666666667,
+            "hi": 6.0834635416666645,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.009229326817708333,
+            "lo": 0.005977029486328125,
+            "hi": 0.013122594652213541,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.008669395984375002,
+            "lo": 0.005468274120052084,
+            "hi": 0.01249763093671875,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.0005599308333333334,
+            "lo": 0.0004777556227864583,
+            "hi": 0.0006480868748697917,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.45653481750520836,
+            "lo": 0.3086018002632812,
+            "hi": 0.634063744440104,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.12046417060416666,
+            "lo": 0.07672900522994791,
+            "hi": 0.17962858351653646,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.06947094399726564,
+            "hi": 0.16551217864114576,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009878261610677085,
+            "hi": 0.0014895565686197918,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": null,
+          "observed_true": 71,
+          "observed_false": 0,
+          "exhausted": 61
+        },
+        "priced": {
+          "power": {
+            "mean": 0.3917629787275195,
+            "lo": 0.20182559790415758,
+            "hi": 0.5966135670316697,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 5.171998834162454,
+            "lo": 4.345329841232379,
+            "hi": 6.042786972410716,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 69.17199883416247,
+            "lo": 68.34532984123238,
+            "hi": 70.04278697241071,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 5.135416666666667,
+            "lo": 4.354166666666667,
+            "hi": 5.973958333333333,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.008743903182291667,
+            "lo": 0.005586821708072918,
+            "hi": 0.012516014820182294,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.00822625675,
+            "lo": 0.0051184652510416675,
+            "hi": 0.011947998525911458,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.0005176464322916667,
+            "lo": 0.0004500999649739584,
+            "hi": 0.0005944700549479167,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.386132891953125,
+            "lo": 0.23419666111940107,
+            "hi": 0.575227305015104,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.11997874696875001,
+            "lo": 0.07625135238841148,
+            "hi": 0.1793281830936198,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.06947094399726564,
+            "hi": 0.16551217864114576,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009878261610677085,
+            "hi": 0.0014895565686197918,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "max_null": null,
+          "observed_true": 71,
+          "observed_false": 0,
+          "exhausted": 58
+        },
+        "nonwin": {
+          "power": {
+            "mean": 0.3935637818251054,
+            "lo": 0.202948898851756,
+            "hi": 0.5991535215108592,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 5.251483428645134,
+            "lo": 4.390899350148598,
+            "hi": 6.1624550454368,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 5.251483428645134,
+            "lo": 4.390899350148598,
+            "hi": 6.1624550454368,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 5.21875,
+            "lo": 4.390625,
+            "hi": 6.109375,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.009033576791666668,
+            "lo": 0.005783425345703125,
+            "hi": 0.01290255038997396,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.008464457354166666,
+            "lo": 0.0053043215809895836,
+            "hi": 0.012217790406380208,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.0005691194375000001,
+            "lo": 0.0004607233555989584,
+            "hi": 0.0006857860388020834,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.40599175713020835,
+            "lo": 0.25791542162018233,
+            "hi": 0.5763310195139323,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.009033576791666668,
+            "lo": 0.005783425345703125,
+            "hi": 0.01290255038997396,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "max_null": null,
+          "observed_true": 71,
+          "observed_false": 0,
+          "exhausted": 59
+        },
+        "mixture": {
+          "power": {
+            "mean": 0.39210348863120886,
+            "lo": 0.20066220619241054,
+            "hi": 0.5980894683292199,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 5.129396147460937,
+            "lo": 4.313226077100754,
+            "hi": 5.993292822113037,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 5.129396147460937,
+            "lo": 4.313226077100754,
+            "hi": 5.993292822113037,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 5.052083333333333,
+            "lo": 4.239583333333333,
+            "hi": 5.90625,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "cpu": {
+            "mean": 0.008112802984375,
+            "lo": 0.005193445542057292,
+            "hi": 0.011575479675260417,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.007679971854166665,
+            "lo": 0.004802009194140626,
+            "hi": 0.011096233601822911,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.0004328311302083333,
+            "lo": 0.0003702222256510417,
+            "hi": 0.0004946666950520833,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.369998863,
+            "lo": 0.24458908077851566,
+            "hi": 0.5147402579727864,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "single": {
+            "mean": 0.008112802984375,
+            "lo": 0.005193445542057292,
+            "hi": 0.011575479675260417,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "max_null": null,
+          "observed_true": 73,
+          "observed_false": 0,
+          "exhausted": 56
+        }
+      },
+      "paired": {
+        "learned-fast": {
+          "power": {
+            "mean": 0.005350325628612177,
+            "lo": 0.002732283359657882,
+            "hi": 0.008333938986938749,
+            "positive_tasks": 11,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.24053051590293642,
+            "lo": 0.15484967710116868,
+            "hi": 0.3323750997577234,
+            "positive_tasks": 11,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.24053051590295,
+            "lo": 64.15484967710117,
+            "hi": 64.33237509975771,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.2708333333333333,
+            "lo": 0.16145833333333334,
+            "hi": 0.390625,
+            "positive_tasks": 10,
+            "negative_tasks": 0,
+            "positive_blocks": 13
+          },
+          "cpu": {
+            "mean": 0.001245677078125,
+            "lo": 0.000794794821484375,
+            "hi": 0.0017089963986979169,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.0010893449895833334,
+            "lo": 0.0006610537687499998,
+            "hi": 0.0015333055342447916,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.00015633208854166672,
+            "lo": 0.00012394772291666667,
+            "hi": 0.0001821375850260417,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.10715820616666667,
+            "lo": 0.05210596528684897,
+            "hi": 0.17048716046289064,
+            "positive_tasks": 10,
+            "negative_tasks": 2,
+            "positive_blocks": 14
+          },
+          "single": {
+            "mean": 0.11248052086458334,
+            "lo": 0.0714051890373698,
+            "hi": 0.16860574347239585,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.06947094399726564,
+            "hi": 0.16551217864114576,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009878261610677085,
+            "hi": 0.0014895565686197918,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "learned-nonwin": {
+          "power": {
+            "mean": -0.0022534801853758635,
+            "lo": -0.004879017689401986,
+            "hi": -0.00023253368734646487,
+            "positive_tasks": 2,
+            "negative_tasks": 9,
+            "positive_blocks": 0
+          },
+          "units": {
+            "mean": -0.019048506003916308,
+            "lo": -0.09250857094728583,
+            "hi": 0.03995434523123494,
+            "positive_tasks": 3,
+            "negative_tasks": 9,
+            "positive_blocks": 6
+          },
+          "charged": {
+            "mean": 63.98095149399609,
+            "lo": 63.90749142905272,
+            "hi": 64.03995434523124,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": -0.010416666666666666,
+            "lo": -0.10416666666666667,
+            "hi": 0.0625,
+            "positive_tasks": 3,
+            "negative_tasks": 2,
+            "positive_blocks": 3
+          },
+          "cpu": {
+            "mean": 0.0001957500260416666,
+            "lo": -0.00020642143867187506,
+            "hi": 0.00048092376250000006,
+            "positive_tasks": 10,
+            "negative_tasks": 2,
+            "positive_blocks": 11
+          },
+          "device": {
+            "mean": 0.0002049386302083333,
+            "lo": -0.0001769660712239584,
+            "hi": 0.0004957563578125,
+            "positive_tasks": 10,
+            "negative_tasks": 2,
+            "positive_blocks": 12
+          },
+          "controller": {
+            "mean": -9.188604166666663e-06,
+            "lo": -5.684724179687499e-05,
+            "hi": 3.441500117187499e-05,
+            "positive_tasks": 8,
+            "negative_tasks": 4,
+            "positive_blocks": 10
+          },
+          "elapsed": {
+            "mean": 0.050543060375,
+            "lo": 0.0007109125292968708,
+            "hi": 0.09430219984765624,
+            "positive_tasks": 10,
+            "negative_tasks": 2,
+            "positive_blocks": 12
+          },
+          "single": {
+            "mean": 0.11143059381250002,
+            "lo": 0.07066243107734375,
+            "hi": 0.1674229495667969,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.06947094399726564,
+            "hi": 0.16551217864114576,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009878261610677085,
+            "hi": 0.0014895565686197918,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "learned-mixture": {
+          "power": {
+            "mean": -0.0007931869914792566,
+            "lo": -0.0059960567874052274,
+            "hi": 0.003815562003365033,
+            "positive_tasks": 8,
+            "negative_tasks": 3,
+            "positive_blocks": 5
+          },
+          "units": {
+            "mean": 0.1030387751802802,
+            "lo": 0.023137531407431945,
+            "hi": 0.19204698697910466,
+            "positive_tasks": 10,
+            "negative_tasks": 2,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.10303877518028,
+            "lo": 64.02313753140743,
+            "hi": 64.19204698697911,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.15625,
+            "lo": 0.0,
+            "hi": 0.2916666666666667,
+            "positive_tasks": 10,
+            "negative_tasks": 2,
+            "positive_blocks": 9
+          },
+          "cpu": {
+            "mean": 0.0011165238333333335,
+            "lo": 0.0005928035266927084,
+            "hi": 0.0016919438550781244,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.000989424130208333,
+            "lo": 0.0004960122815104169,
+            "hi": 0.0015345429368489583,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.00012709970312500002,
+            "lo": 9.155462473958336e-05,
+            "hi": 0.00017116595598958335,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.08653595450520835,
+            "lo": 0.039907959116015634,
+            "hi": 0.13734767467955727,
+            "positive_tasks": 10,
+            "negative_tasks": 2,
+            "positive_blocks": 11
+          },
+          "single": {
+            "mean": 0.11235136761979168,
+            "lo": 0.07122702243867189,
+            "hi": 0.16859710563802083,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.06947094399726564,
+            "hi": 0.16551217864114576,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009878261610677085,
+            "hi": 0.0014895565686197918,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "priced-fast": {
+          "power": {
+            "mean": 0.005803002716402202,
+            "lo": 0.0032605176258963336,
+            "hi": 0.008783455913394356,
+            "positive_tasks": 11,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.1800944274241726,
+            "lo": 0.12899474367987115,
+            "hi": 0.23115489616270735,
+            "positive_tasks": 11,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 64.18009442742415,
+            "lo": 64.12899474367988,
+            "hi": 64.23115489616269,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.19791666666666666,
+            "lo": 0.09375,
+            "hi": 0.3177083333333333,
+            "positive_tasks": 9,
+            "negative_tasks": 0,
+            "positive_blocks": 13
+          },
+          "cpu": {
+            "mean": 0.0007602534427083333,
+            "lo": 0.00037588689309895837,
+            "hi": 0.0012217969546874999,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.0006462057552083334,
+            "lo": 0.00028457144674479167,
+            "hi": 0.0010936871749999998,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.00011404768749999996,
+            "lo": 8.309140130208334e-05,
+            "hi": 0.0001413272700520833,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.03675628061458333,
+            "lo": -0.03635571909427084,
+            "hi": 0.11618528637460931,
+            "positive_tasks": 7,
+            "negative_tasks": 5,
+            "positive_blocks": 10
+          },
+          "single": {
+            "mean": 0.11199509722916667,
+            "lo": 0.07103683773645836,
+            "hi": 0.1682677401407552,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.11001238438020834,
+            "lo": 0.06947094399726564,
+            "hi": 0.16551217864114576,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "fit": {
+            "mean": 0.00122245940625,
+            "lo": 0.0009878261610677085,
+            "hi": 0.0014895565686197918,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          }
+        },
+        "nonwin-fast": {
+          "power": {
+            "mean": 0.007603805813988041,
+            "lo": 0.004445552842937401,
+            "hi": 0.011233533767486599,
+            "positive_tasks": 11,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.2595790219068528,
+            "lo": 0.20721763091671463,
+            "hi": 0.31448565033060305,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 0.2595790219068528,
+            "lo": 0.20721763091671463,
+            "hi": 0.31448565033060305,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.28125,
+            "lo": 0.19270833333333334,
+            "hi": 0.3802083333333333,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 15
+          },
+          "cpu": {
+            "mean": 0.0010499270520833333,
+            "lo": 0.000681443938671875,
+            "hi": 0.0014023715535156252,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "device": {
+            "mean": 0.000884406359375,
+            "lo": 0.0005614555842447917,
+            "hi": 0.0011960883817708334,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "controller": {
+            "mean": 0.00016552069270833338,
+            "lo": 0.00011456403854166671,
+            "hi": 0.00021835476419270833,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "elapsed": {
+            "mean": 0.056615145791666655,
+            "lo": -0.0008437053665364665,
+            "hi": 0.112853224382552,
+            "positive_tasks": 9,
+            "negative_tasks": 3,
+            "positive_blocks": 9
+          },
+          "single": {
+            "mean": 0.0010499270520833333,
+            "lo": 0.000681443938671875,
+            "hi": 0.0014023715535156252,
+            "positive_tasks": 11,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          }
+        },
+        "mixture-fast": {
+          "power": {
+            "mean": 0.006143512620091433,
+            "lo": 0.0014911285963237293,
+            "hi": 0.0121248902191028,
+            "positive_tasks": 10,
+            "negative_tasks": 1,
+            "positive_blocks": 16
+          },
+          "units": {
+            "mean": 0.13749174072265624,
+            "lo": 0.107794525325775,
+            "hi": 0.17460992659091945,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "charged": {
+            "mean": 0.13749174072265624,
+            "lo": 0.107794525325775,
+            "hi": 0.17460992659091945,
+            "positive_tasks": 12,
+            "negative_tasks": 0,
+            "positive_blocks": 16
+          },
+          "observed": {
+            "mean": 0.11458333333333333,
+            "lo": -0.03125,
+            "hi": 0.2708333333333333,
+            "positive_tasks": 6,
+            "negative_tasks": 5,
+            "positive_blocks": 9
+          },
+          "cpu": {
+            "mean": 0.0001291532447916667,
+            "lo": -0.00010000738450520836,
+            "hi": 0.00035290201809895836,
+            "positive_tasks": 6,
+            "negative_tasks": 6,
+            "positive_blocks": 9
+          },
+          "device": {
+            "mean": 9.992085937499996e-05,
+            "lo": -0.00010946313710937502,
+            "hi": 0.0003118930925781249,
+            "positive_tasks": 6,
+            "negative_tasks": 6,
+            "positive_blocks": 9
+          },
+          "controller": {
+            "mean": 2.923238541666666e-05,
+            "lo": -6.238744270833336e-06,
+            "hi": 5.880791145833332e-05,
+            "positive_tasks": 9,
+            "negative_tasks": 3,
+            "positive_blocks": 9
+          },
+          "elapsed": {
+            "mean": 0.02062225166145833,
+            "lo": -0.029234544246614584,
+            "hi": 0.07265001334166665,
+            "positive_tasks": 6,
+            "negative_tasks": 6,
+            "positive_blocks": 9
+          },
+          "single": {
+            "mean": 0.0001291532447916667,
+            "lo": -0.00010000738450520836,
+            "hi": 0.00035290201809895836,
+            "positive_tasks": 6,
+            "negative_tasks": 6,
+            "positive_blocks": 9
+          },
+          "pilot": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          },
+          "fit": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "positive_tasks": 0,
+            "negative_tasks": 0,
+            "positive_blocks": 0
+          }
+        }
+      }
+    }
+  ]
+}
