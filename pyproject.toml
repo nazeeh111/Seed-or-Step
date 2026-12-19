@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seed-or-step"
+version = "0.1.0"
+description = "Finite-budget continuation and anytime-valid evidence for paired training experiments"
+requires-python = ">=3.11"
+
+[project.scripts]
+seedstep = "seedstep.cli:main"
+
+[tool.setuptools]
+packages = ["seedstep"]
+
+[tool.ruff]
+line-length = 100
