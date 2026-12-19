@@ -86,6 +86,25 @@ class HistoryTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verify({**out, "factor": "3/2"})
 
+    def test_numpy_integer_boundaries(self):
+        import warnings
+
+        import numpy as np
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            rows = [55, 5, 5, 35]
+            reference = solve(rows, 9, F(7, 20), F(79233, 3200000), rounds=1)
+            converted = solve(
+                np.array(rows),
+                9,
+                F(np.int64(7), np.int64(20)),
+                F(np.int64(79233), np.int64(3200000)),
+                rounds=1,
+            )
+            self.assertEqual(verify(reference), verify(converted))
+            self.assertEqual(converted, reference)
+
     def test_no_information_control(self):
         eta = F(1, 2) ** 2 * F(3, 2)
         data = solve([1, 3, 1, 3], 5, F(1, 2), eta)

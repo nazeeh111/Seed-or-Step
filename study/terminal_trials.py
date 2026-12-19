@@ -10,6 +10,7 @@ from seedstep.terminal import Rule
 
 from . import spare_archive as archive
 from . import spare_live as live
+from .code_check import accepted
 from .common import DATA, ROOT, WORK, digest, seed
 from .deadline import SPEC, boundaries
 from .training import RECIPES, library, score_bin, timed
@@ -202,7 +203,7 @@ def collect(output):
 def verify(output=live.PUBLIC):
     data = live.read(output / RECEIPT)
     lock = json.loads(PILOTS.read_text())
-    if data["code"] != revision():
+    if not accepted("terminal", data["code"], revision()):
         raise ValueError("terminal policy revision mismatch")
     prior = live.read(output / "live.json.gz")["cases"]
     traces = archive.load()

@@ -1,0 +1,28 @@
+{
+  "history": {
+    "acquired": {
+      "history.py": "4da0d353bf095256ca17b810f53b7aa6b2a4110a8e5bff042ee08f65f31508cc",
+      "history_fit.py": "0ec46db2157b6f9742d6fffaab09c2b4430aac69741a67eb518c739d36094815",
+      "optimize.py": "0767dda835b888839a3b5540074ba24485ea9d631b18151e8e5632d93d709e8a",
+      "spare-pilots.json": "d9537bf5f42ddb51defa0ddced44955a139015855a09e0f59dc97c9ce2999684"
+    },
+    "checked": {
+      "history.py": "971f10d1eda5047f8cc367158e416f090d1e80ea86ae3556833d2c7e8bd36f0e",
+      "history_fit.py": "85235af1f165e7d5dbac998f3c6f60dc33ccf43ab48b3426e958247f7960e4ee",
+      "optimize.py": "218d036b8edd163208e238c1934f693bd6b1fc2efb373d29a2786448e55a6047",
+      "spare-pilots.json": "d9537bf5f42ddb51defa0ddced44955a139015855a09e0f59dc97c9ce2999684"
+    }
+  },
+  "terminal": {
+    "acquired": {
+      "__init__.py": "7bc509b3341c02beb13e37714fd8eaf807898cc49e99dbe47c8570d3698b1767",
+      "spare-pilots.json": "d9537bf5f42ddb51defa0ddced44955a139015855a09e0f59dc97c9ce2999684",
+      "terminal_trials.py": "17606d2141f9960df5dd6547b685d8f05e177a0f433aa3192f68f9fe34c9bed7"
+    },
+    "checked": {
+      "__init__.py": "8cbf631abd15c2bb45c45833620807a252eb161268bd01764696644c222f5f9b",
+      "spare-pilots.json": "d9537bf5f42ddb51defa0ddced44955a139015855a09e0f59dc97c9ce2999684",
+      "terminal_trials.py": "11050fa13f9faa20f71b6fab4f4ed5ae42eb69b82fca9d0460d5b4a23431c861"
+    }
+  }
+}

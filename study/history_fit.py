@@ -11,6 +11,7 @@ from time import perf_counter_ns, thread_time_ns
 from seedstep.terminal import history, optimize
 
 from .benchmark import payload
+from .code_check import accepted
 from .common import DATA, RESULTS, WORK, digest
 from .deadline import boundaries
 from .spare_live import matrix, read, save_new
@@ -82,7 +83,7 @@ def check(block, k, definition, full):
     counts, cap, reserve = definition
     if (
         block["key"] != k
-        or block["version"] != version()
+        or not accepted("history", block["version"], version())
         or min(block["clock"]) < 0
         or block["hash"] != hashlib.sha256(payload(block["rule"])).hexdigest()
     ):

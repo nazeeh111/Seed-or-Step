@@ -18,6 +18,12 @@ ROOT = (0,) * 6
 CORNERS = tuple(product((0, 1), repeat=3))
 
 
+def native(value):
+    """Convert even NumPy-backed fractions to unbounded Python integers."""
+    v = F(value)
+    return F(int(v.numerator), int(v.denominator))
+
+
 def inc(state, i):
     return state[:i] + (state[i] + 1,) + state[i + 1 :]
 
@@ -75,11 +81,12 @@ def space(budget, reserve=True):
 
 def joint(m, a, b):
     """m is success probability, a and b are high-screen rates on hits and misses."""
+    m, a, b = map(native, (m, a, b))
     return ((1 - m) * (1 - b), m * (1 - a), (1 - m) * b, m * a)
 
 
 def law(values):
-    counts = tuple(F(z) for z in values)
+    counts = tuple(map(native, values))
     if len(counts) != 4 or min(counts) < 0 or sum(counts) <= 0:
         raise ValueError("expected four nonnegative cell counts")
     return tuple(z / sum(counts) for z in counts)
@@ -113,6 +120,7 @@ def realization(g, coins):
 def evaluated(g, coins, factor, distribution):
     """Exact power, training units, starts and completions under a specified law."""
     validate(g, coins)
+    factor = native(factor)
     if not 0 <= factor <= 1:
         raise ValueError("invalid thinning")
     p = law(distribution)
@@ -145,6 +153,7 @@ def test(g, coins, factor, buy, uniform=None):
     validate(g, coins)
     if not isinstance(factor, F) or not 0 <= factor <= 1:
         raise ValueError("invalid scaling")
+    factor = native(factor)
     if uniform is None:
         uniform = SystemRandom().randrange
     i = 0
@@ -165,6 +174,7 @@ def test(g, coins, factor, buy, uniform=None):
 
 def likelihood(g, prob):
     """All terminal history likelihoods with a common integer denominator."""
+    prob = tuple(map(native, prob))
     den = lcm(*(z.denominator for z in prob))
     nums = [int(den * z) for z in prob] + [
         int(den * (prob[0] + prob[1])),
@@ -183,9 +193,12 @@ def likelihood(g, prob):
 
 def upper(g, q, t, eta, dual):
     """Any nonnegative mixture on the null gives a rigorous dual upper bound."""
+    t, eta = map(native, (t, eta))
+    q = law(q)
     mixture = [F(0)] * len(g.leaves)
     weight = F(0)
-    for u, a, b, z in dual:
+    for row in dual:
+        u, a, b, z = map(native, row)
         if z < 0 or min(u, a, b) < 0 or max(u, a, b) > 1:
             raise ValueError("invalid null")
         weight += z
@@ -213,6 +226,9 @@ def basis(budget, reserve, t):
     """
     g = space(budget, reserve)
     n = g.degree
+    t = native(t)
+    if not 0 < t < 1:
+        raise ValueError("invalid boundary")
     d = t.denominator
     bins = [comb(n, i) for i in range(n + 1)]
     big = lcm(*bins)
@@ -266,6 +282,9 @@ def bound_size(g, t, coins, eta, splits=96, slack=F(1, 10**7)):
     """Adaptive Bernstein hull. Return an upper bound and violating null witnesses."""
     import heapq
 
+    t, eta, slack = map(native, (t, eta, slack))
+    if slack < 0:
+        raise ValueError("negative slack")
     table, den = tensor(g, t, coins)
     boxes = []
     seen = {}

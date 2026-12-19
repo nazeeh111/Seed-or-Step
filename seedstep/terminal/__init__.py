@@ -28,6 +28,9 @@ class Rule:
             raise ValueError("n must be a positive endpoint cap")
         if not isinstance(self.t, Fraction) or not isinstance(self.r, Fraction):
             raise TypeError("use fractions for the boundary and mixing probability")
+        for key in ("t", "r"):
+            v = getattr(self, key)
+            object.__setattr__(self, key, Fraction(int(v.numerator), int(v.denominator)))
         if not 0 < self.t < 1 or not 0 < self.r <= 1:
             raise ValueError("outside the one-screen band")
         if not isinstance(self.replace, frozenset) or any(
@@ -47,6 +50,8 @@ class Rule:
         """
         if not isinstance(boundary, Fraction) or not isinstance(level, Fraction):
             raise TypeError("use exact rational arguments")
+        boundary = Fraction(int(boundary.numerator), int(boundary.denominator))
+        level = Fraction(int(level.numerator), int(level.denominator))
         if type(n) is not int or n < 1 or not 0 < boundary < 1:
             raise ValueError("invalid cap or boundary")
         r = (level / boundary**n - 1) / (1 - boundary)

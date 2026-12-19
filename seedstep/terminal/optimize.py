@@ -9,7 +9,7 @@ import numpy as np
 from scipy import sparse
 from scipy.optimize import OptimizeWarning, linprog
 
-from .history import DEN, bound_size, evaluated, joint, law, space, upper
+from .history import DEN, bound_size, evaluated, joint, law, native, space, upper
 
 
 @cache
@@ -119,6 +119,7 @@ def solve(counts, budget, t, eta, reserve=True, rounds=10, steps=6, splits=96):
     if not (isinstance(t, F) and isinstance(eta, F) and 0 < t < 1 and 0 < eta < 1):
         raise ValueError("exact level and boundary required")
     g = space(budget, reserve)
+    t, eta = map(native, (t, eta))
     q = law(counts)
     grid = list(mesh(steps))
     best = None
