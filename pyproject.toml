@@ -12,7 +12,7 @@ requires-python = ">=3.11"
 seedstep = "seedstep.cli:main"
 
 [tool.setuptools]
-packages = ["seedstep"]
+packages = ["seedstep", "seedstep.terminal"]
 
 [tool.ruff]
 line-length = 100
