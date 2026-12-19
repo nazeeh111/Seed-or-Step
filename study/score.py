@@ -13,6 +13,7 @@ from time import perf_counter, thread_time
 from .audit import inspect_inputs
 from .benchmark import SUITES, archive_path, keys, revision, stream
 from .common import DATA, RESULTS, WORK, atomic, digest
+from .controller import unpack
 from .trial import replay, score
 from .tune import lineup
 
@@ -106,11 +107,46 @@ def metrics(record, ctrl):
     }
 
 
+def check_revision(locked, actual):
+    """Only the exact reviewed source transition may replay the archived trials."""
+    if locked == actual:
+        return
+    if set(locked) != set(actual):
+        raise ValueError("acquisition file set changed")
+    delta = {k: [v, actual[k]] for k, v in locked.items() if actual[k] != v}
+    known = json.loads((DATA / "reviewed-replay.json").read_text())
+    if delta != known["source_digests_before_and_after"]:
+        raise ValueError("unreviewed change to acquisition sources")
+
+
+def verify_support(record):
+    """Check every bin and possible terminal label, including unvisited branches."""
+    error = 0.0
+    for _, _, *raw in record["plans"]:
+        if any(type(u) is not int or not 1 <= u <= 65536 for u in raw[:3]):
+            raise ValueError("propensity is not on the exact coin grid")
+        decision = unpack(raw)
+        for x, p in enumerate(decision.propensity):
+            skip = decision.observe(x, None) if p < 1 else (0.0, 0.0)
+            for y in (0.0, 0.5, 1.0):
+                measured = decision.observe(x, y)
+                for bet, a, b, g in zip((decision.up, decision.down), (y, 1 - y), measured, skip):
+                    if not (
+                        b > 0 and math.isfinite(b) and (p == 1 or (g > 0 and math.isfinite(g)))
+                    ):
+                        raise ValueError("lost branch support")
+                    error = max(
+                        error, abs(p * b + (1 - p) * g - (1 + bet.stake * (a - bet.target)))
+                    )
+    if error > 1e-11:
+        raise ValueError("betting identity changed")
+    return error
+
+
 def reduce(suite, strict=False, subset=None):
     contract = json.loads((RESULTS / "raw" / suite / "contract.json").read_text())
-    if contract["sources"] != revision() or (
-        suite == "zoo" and contract["archive"] != digest(DATA / "zoo.csv")
-    ):
+    check_revision(contract["sources"], revision())
+    if suite == "zoo" and contract["archive"] != digest(DATA / "zoo.csv"):
         raise ValueError("acquisition drift")
     panel = keys(suite)
     rows = []
@@ -120,11 +156,15 @@ def reduce(suite, strict=False, subset=None):
         start = perf_counter()
         cpu = thread_time()
         records = []
+        worst = 0.0
+        blocks = 0
         for key, r in zip(panel, stream(suite, m), strict=True):
             if list(key) != r["key"]:
                 raise ValueError("unexpected or missing question")
             ctrl = replay(r, m, verify_plans=strict)
             inspect_inputs(r)
+            worst = max(worst, verify_support(r))
+            blocks += len(r["plans"])
             records.append(metrics(r, ctrl))
         print(
             suite,
@@ -145,6 +185,8 @@ def reduce(suite, strict=False, subset=None):
                         "sha256": digest(archive_path(suite, m)),
                         "count": len(records),
                         "exact_plans": True,
+                        "blocks": blocks,
+                        "max_identity_error": worst,
                         "observations": sum(r["starts"] for r in records),
                         "claims": sum(r["n_claimed"] for r in records),
                     },

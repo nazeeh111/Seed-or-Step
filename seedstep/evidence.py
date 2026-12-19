@@ -22,6 +22,8 @@ class Bet:
         for p, z in zip(propensity, self.reserve):
             # p=0 is only allowed for cash. Make even the least favorable
             # completion strictly positive for a nontrivial bet.
+            if p == 0 and self.stake == 0 and z == 1:
+                continue
             if not 0 < p <= 1:
                 raise ValueError("need extension support in every bin")
             if p == 1:
@@ -59,7 +61,7 @@ class Decision:
         if type(x) is not int or not 0 <= x < len(self.propensity):
             raise ValueError("invalid checkpoint")
         p = self.propensity[x]
-        if (y is None and p == 1) or (y is not None and y not in YS):
+        if (y is None and p == 1) or (y is not None and (y not in YS or p == 0 or type(y) is bool)):
             raise ValueError("invalid or missing endpoint")
         return self.up.factor(x, p, y), self.down.factor(x, p, None if y is None else 1 - y)
 
@@ -120,12 +122,36 @@ class Evidence:
         self.status = "unresolved"
 
     def interval(self):
+        if self.status == "conflict":
+            return None
         return self.up.lower(self.cut), 1 - self.down.lower(self.cut)
 
     def covered(self, m: float) -> bool:
         if not 0 <= m <= 1:
             raise ValueError("mean lies outside the support")
         return self.up.maximum(m) < self.cut and self.down.maximum(1 - m) < self.cut
+
+    def witness(self, region: str) -> float | None:
+        """Exhibit a retained point. Outward interval rounding can hide an empty set."""
+        low, high = self.targets
+        left, right = {"superior": (high, 1.0), "inferior": (0.0, low), "equivalent": (low, high)}[
+            region
+        ]
+        for _ in range(55):
+            mid = (left + right) / 2
+            if not left < mid < right:
+                return None
+            up = self.up.maximum(mid) >= self.cut
+            down = self.down.maximum(1 - mid) >= self.cut
+            if not up and not down:
+                return mid
+            if up and down:
+                return None
+            if up:
+                left = mid
+            else:
+                right = mid
+        return None
 
     def add(self, decision: Decision, x: int, y: float | None) -> tuple[float, float]:
         u, d = decision.observe(x, y)
@@ -139,9 +165,7 @@ class Evidence:
             candidate = "inferior"
         elif min(above[0], below[0]) >= self.cut:
             candidate = "equivalent"
-        if candidate != "unresolved":
-            lo, hi = self.interval()
-            if lo > hi or self.up.maximum(1.0) >= self.cut or self.down.maximum(1.0) >= self.cut:
-                candidate = "conflict"
+        if candidate != "unresolved" and self.witness(candidate) is None:
+            candidate = "conflict"
         self.status = candidate
         return u, d

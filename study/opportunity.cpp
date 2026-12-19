@@ -125,7 +125,20 @@ struct Problem {
       } else {
         sol.z[x]=a-bet*u[x];
         sol.p[x]=bet*(u[x]+v[x])/(a+bet*v[x]);
-        sol.growth+=r.weight*(std::log(a+bet*v[x])+h*sol.p[x]);
+        // Very small conditional residuals may disappear in a - bet*u.
+        // Price the implementable split, preserving positive outcome support.
+        if(sol.z[x]>=a || sol.p[x]<0x1p-52) {
+          sol.z[x]=std::min(sol.z[x],std::nextafter(a,0.));
+          double z=sol.z[x], m=r.logmean(a-z,bet);
+          double labeled=std::exp(m-h);
+          double p=sol.p[x]=std::max(0x1p-52,labeled/(z+labeled));
+          sol.growth+=r.weight*((1-p)*std::log(z/(1-p))+p*(m-std::log(p)));
+        } else if(sol.p[x]>=1. || sol.z[x]<=0.) {
+          sol.p[x]=1.; sol.z[x]=0.;
+          sol.growth+=r.weight*r.logmean(a,bet);
+        } else {
+          sol.growth+=r.weight*(std::log(a+bet*v[x])+h*sol.p[x]);
+        }
       }
       sol.prob+=r.weight*sol.p[x];
     }

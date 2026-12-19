@@ -91,6 +91,12 @@ def _derivative(row: Row, a: float, bet: float, t: float) -> float:
     return -row[0] * t / a + row[1] * (0.5 - t) / (a + bet / 2) + row[2] * (1 - t) / (a + bet)
 
 
+def _growth(row: Row, t: float, stake: float, p: float, z: float) -> float:
+    """Evaluate the stored branch factors, including the actual rounding of z."""
+    measured = math.fsum(q * math.log((1 + stake * (y - t) - z) / p) for y, q in zip(YS, row))
+    return measured if p == 1 else p * measured + (1 - p) * math.log(z / (1 - p))
+
+
 @lru_cache(maxsize=16384)
 def stage(law: Law, t: float, price: float) -> Plan:
     """Maximize E log W - price * P(extend), allowing cash."""
@@ -121,11 +127,21 @@ def stage(law: Law, t: float, price: float) -> Plan:
     for w, r, (u, v) in cells:
         if bet * u >= a:
             p, z = 1.0, 0.0
-            value = _mean_log(r, a, bet)
         else:
             z = a - bet * u
             p = bet * (u + v) / (a + bet * v)
-            value = math.log(a + bet * v) + p * price
+            # When bet*u is below half an ulp, subtraction can erase the
+            # entire reserve left for an observed loss. Re-solve p at the
+            # nearest admissible reserve and price the implemented branches.
+            if z >= a:
+                z = math.nextafter(a, 0.0)
+                labeled = math.exp(_mean_log(r, a - z, bet) - price)
+                p = labeled / (z + labeled)
+            if z <= 0 or p >= 1:
+                p, z = 1.0, 0.0
+            else:
+                p = max(p, 2.0**-52)
+        value = _growth(r, t, bet, p, z)
         probs.append(p)
         reserves.append(z)
         growth += w * value
@@ -151,7 +167,7 @@ def split(row: Row, t: float, stake: float, p: float) -> float:
             lo = z
         else:
             hi = z
-    return (lo + hi) / 2
+    return min((lo + hi) / 2, math.nextafter(a, 0.0))
 
 
 @lru_cache(maxsize=16384)
@@ -182,9 +198,7 @@ def fixed(law: Law, t: float, probs: tuple[float, ...]) -> Plan:
     for w, r, p in cells:
         z = split(r, t, bet, p)
         reserves.append(z)
-        value += w * p * (_mean_log(r, 1 - bet * t - z, bet) - math.log(p))
-        if p < 1:
-            value += w * (1 - p) * math.log(z / (1 - p))
+        value += w * _growth(r, t, bet, p, z)
     return Plan(bet, probs, tuple(reserves), value, 0.0)
 
 
@@ -205,7 +219,9 @@ def program(
         gain = plan.growth - h * sum(w * p for w, p in zip(law.mass, plan.probability))
         if skip + max(0.0, gain) < values[b - 1] - 1e-9:
             raise ArithmeticError("nonmonotone Bellman value")
-        plans[b], values[b] = plan, max(values[b - 1], skip + max(0.0, gain))
+        if gain < 0:
+            plan, gain = cash._replace(price=h), 0.0
+        plans[b], values[b] = plan, skip + gain
     return values, plans
 
 

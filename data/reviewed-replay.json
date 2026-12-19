@@ -1,0 +1,21 @@
+{
+  "acquisition_commit": "ee12910117aef07303a8af37b0e64db9148be3cd",
+  "source_digests_before_and_after": {
+    "seedstep/evidence.py": [
+      "c8192bfd6fba3e807d4f4ba0d06e46cc3a81f669e4bba31f9d40268298b3918a",
+      "52e6875fc24dc404e87cfb01cc8c1e41a1cdd2b7f29c93c2e5df3b01b7f5fe20"
+    ],
+    "seedstep/session.py": [
+      "1d9a90c4cbb2257cf60aaa48582218cad52506773eb3f7bfb76cc95d8946f95d",
+      "ee3423a72e5e6efa903f7cae06c828e1ea63e5c18e547fdb68f70200cff9823c"
+    ],
+    "seedstep/solver.py": [
+      "e39044b5416a71fd7d23ec98c373d97637feeee963d1b64a3ca0e7915ac3bb22",
+      "91fe0550cf3df1dcdd0815b74f6cf9cabf030ff71618af0d17eb2ba9e6fd93f4"
+    ],
+    "study/opportunity.cpp": [
+      "a4af9b40a851acbdde592894c384cc28f5fbb52f355cd6650fda5c4522ba4fb4",
+      "adba45dec5c3509057cc94bdfe605ce08f61b7c422a680212a937e61a39fc7f2"
+    ]
+  }
+}

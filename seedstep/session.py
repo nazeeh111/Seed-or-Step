@@ -115,7 +115,9 @@ class Controller:
             raise RuntimeError("cannot decide on an unsettled seed")
         return {
             "spent": self.design.budget - self.remaining,
-            "reason": "budget" if self.available() else "settled",
+            "reason": "budget"
+            if self.available()
+            else ("conflict" if any(e.status == "conflict" for e in self.evidence) else "settled"),
             "answers": [
                 {
                     "status": e.status,

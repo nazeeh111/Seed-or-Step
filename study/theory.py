@@ -6,6 +6,7 @@ import json
 import math
 import random
 
+from seedstep.evidence import Bet
 from seedstep.solver import YS, Law, Plan, fixed, program, stage, stationary, threshold
 
 from .common import RESULTS, atomic
@@ -159,15 +160,19 @@ def examples():
         "p_common": alt.x,
         "probabilities": p[-1].probability,
     }
-    # Same mean under weak and strong changes to information content.
-    weak = Law((0.5, 0.5), ((0.085, 0.02, 0.895), (0.095, 0.02, 0.885)))
-    base = stage(weak, t, 0.0)
-    vals, _ = program(weak, t, 1, 1, 18)
-    out["slack"] = {
-        "full_growth": base.growth,
-        "values": vals,
-        "thresholds": [threshold(row, base.stake, t) for row in weak.conditional],
-    }
+    for name, row0, row1 in (
+        ("slack", (0.04, 0.02, 0.94), (0.14, 0.02, 0.84)),
+        ("weaker_signal", (0.085, 0.02, 0.895), (0.095, 0.02, 0.885)),
+    ):
+        weak = Law((0.5, 0.5), (row0, row1))
+        base = stage(weak, t, 0.0)
+        vals, _ = program(weak, t, 1, 1, 18)
+        out[name] = {
+            "rows": weak.conditional,
+            "full_growth": base.growth,
+            "values": vals,
+            "thresholds": [threshold(row, base.stake, t) for row in weak.conditional],
+        }
     # Two deadline counterexamples supplied in the independent design review.
     law = Law((0.5, 0.5), ((0.05, 0.005, 0.945), (0.068, 0.005, 0.927)))
     vals, policies = program(law, t, 1, 1, 21)
@@ -198,6 +203,7 @@ def verify():
     residuals = []
     checks = 0
     largest = 0.0
+    max_error = 0.0
     for _ in range(250):
 
         def vector():
@@ -222,6 +228,13 @@ def verify():
             raise ArithmeticError("one-pair ceiling failed")
         largest = max(largest, (v[-1] - estimate) / (rho * (c + d)))
         for b in range(c + d, len(v)):
+            plan = ps[b]
+            Bet(target, plan.stake, plan.reserve).validate(plan.probability)
+            realized = sum(
+                q * (math.log(f) + v[b - c - d * paid])
+                for q, f, paid in branches(law, target, plan)
+            )
+            max_error = max(max_error, abs(realized - v[b]))
             status = min(threshold(row, full.stake, target) for row in law.conditional)
             h = v[b - c] - v[b - c - d]
             if abs(h - status) > 1e-8 and ((h > status) != (min(ps[b].probability) < 1)):
@@ -229,11 +242,12 @@ def verify():
             checks += 1
     result["checks"] = {
         "max_dual_error": max(residuals),
+        "max_value_error": max_error,
         "null_reconstructions": len(residuals),
         "threshold_checks": checks,
         "largest_fraction_of_ceiling": largest,
     }
-    if max(residuals) > 1e-6:
+    if max(residuals) > 1e-6 or max_error > 1e-10:
         raise ArithmeticError(result["checks"])
     return result
 
