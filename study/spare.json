@@ -1,0 +1,17 @@
+{
+  "seed": 891721,
+  "budget_grid": [{"t": "13/20", "n": 9, "eta": "1/40"}, {"t": "7/20", "n": 4, "eta": "max_split"}],
+  "live_datasets": ["anneal", "arrhythmia", "audiology", "autos", "breast.cancer", "cylinder.bands", "heart.h", "hypothyroid", "labor", "letter", "nursery", "postoperative.patient.data", "primary.tumor", "tae", "vote", "zoo"],
+  "pilot": 32,
+  "test_roster": 160,
+  "paired_streams": 8,
+  "screen_step": 32,
+  "end_step": 64,
+  "archive_pairs": [["c51", "prioritized"], ["iqn", "qrdqn"]],
+  "archive_pilot_ids": [1, 2],
+  "archive_test_ids": [3, 4, 5],
+  "archive_screen": 100,
+  "archive_endpoint": 200,
+  "methods": ["complete", "screen", "calibrated", "ternary"],
+  "bootstrap": 10000
+}
