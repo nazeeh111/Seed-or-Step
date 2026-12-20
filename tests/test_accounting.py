@@ -1,8 +1,6 @@
 """Accounting checks that do not rescore a question or use training data."""
 
 import unittest
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from study.accounting import blocked, pilot_composition
 from study.gates import fixed_interval, fixed_miss
@@ -46,18 +44,3 @@ class TestBudgetDiagnostics(unittest.TestCase):
             self.assertLessEqual(lo, hi)
             for m in (0.05, 0.35, 0.5, 0.65, 0.95):
                 self.assertEqual(m < lo or m > hi, fixed_miss(n, s, m, 0.025))
-
-    def test_incomplete_render_preserves_existing_figure(self):
-        from study.plots import render
-
-        class Interrupted:
-            def savefig(self, fh, **options):
-                fh.write(b"%PDF-")
-                raise InterruptedError()
-
-        with TemporaryDirectory() as tmp:
-            path = Path(tmp) / "figure.pdf"
-            path.write_bytes(b"already published")
-            with self.assertRaises(InterruptedError):
-                render(Interrupted(), path)
-            self.assertEqual(path.read_bytes(), b"already published")

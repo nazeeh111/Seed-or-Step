@@ -11,6 +11,8 @@ from io import BytesIO
 from .common import RESULTS, ROOT, WORK, atomic
 
 os.environ.setdefault("MPLCONFIGDIR", str(WORK / "mpl"))
+# Use the bundled fonts even on hosts where system font discovery is unavailable.
+os.environ["MPL_IGNORE_SYSTEM_FONTS"] = "1"
 import matplotlib as mpl
 
 mpl.use("Agg")

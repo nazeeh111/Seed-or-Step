@@ -31,7 +31,7 @@ export MPLCONFIGDIR="$PWD/work/mpl"
 python -B -m unittest discover -s tests -v
 ```
 
-[Study versions](../requirements-study.txt) pin the direct packages used for analysis. [Compatible ranges](../requirements.txt) allow other machines to try the benchmark. Numerical solvers may choose different optimal points. The released decisions, random tickets and rational power certificates stay available independently of the solver.
+[Study versions](../requirements-study.txt) pin the direct packages used for analysis. The plotting command uses Matplotlib’s bundled DejaVu fonts so that the pinned build can start with an empty font cache, even if system fonts are inaccessible. [Compatible ranges](../requirements.txt) allow other machines to try the benchmark. Numerical solvers may choose different optimal points. The released decisions, random tickets and rational power certificates stay available independently of the solver.
 
 ## Recompute from the published observations
 
