@@ -1,0 +1,34 @@
+\subsection{Removing the last-screen restriction}
+
+After the counterexample in Section~\ref{sec:history}, we \href{https://github.com/nazeeh111/Seed-or-Step/blob/653d28f5c7be002b6f221fd66756176b1ce573f6/docs/history-check.md}{specified an exploratory comparison} on the same tasks. The preceding scores had been computed and had not yet been inspected. Use $t=.35$, a binary screen indicating an early win, and caps eight and nine. Fit the four-cell joint law from the pilot by dividing ties equally and adding half a count per cell. When its estimated mean is at or below $t$, use fast completion at both caps. Otherwise solve both history problems on the pilot law.
+
+We verified 92 pairs of lower and upper power bounds, including both final-screen conventions on four control laws. The largest numerical gap was below $.000875$ in probability. This is an optimization gap under the fitted law, with no allowance for estimation error. On the independent-screen control the exact answer is the complete-only power $.1177103125$. The rounded nine-unit search with reservation attains $.117556$ and certifies an upper bound within $10^{-10}$ of the exact answer. Switching to complete sampling whenever its model power exceeds the numerical lower bound does not change the empirical conclusion.
+
+In the example of Section~\ref{sec:history}, optimal power lies in $[.039846,.039852]$ with eight units and in $[.041279,.041284]$ with nine. Even an unreserved final screen at eight steps leaves its upper bound below $.039850$. This gain is specific to the law. In Figure~\ref{fig:frontier}, reversing $5\%$ of a perfect screen reduces the frozen nine-step policy from $.13919$ to $.11432$, below full sampling at $.11771$. Complete reversal brings power to zero. Refitting on the reversed law recovers the original optimum by relabeling screens.
+
+\begin{table}[!htb]
+\centering
+\caption{History-dependent purchasing at the lower boundary. Power averages use only alternatives. Expected work averages use all questions. Pruning removes purchases that cannot change a pre-randomized verdict. It leaves power fixed.}
+\label{tab:history}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Power (\%)} & \multicolumn{2}{c}{Units} &
+\multicolumn{2}{c}{Units with pruning}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Method & Live & Atari & Live & Atari & Live & Atari\\
+\midrule
+Fast complete & 39.57 & 53.03 & 4.97 & 4.74 & 4.97 & 4.74\\
+History, eight & 39.58 & 52.66 & 7.17 & 6.35 & 5.35 & 5.01\\
+History, nine  & 40.03 & 52.64 & 8.05 & 6.96 & 6.72 & 5.62\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The nine-step policy gains $.457$ percentage points ($[.151,.846]$) over fast completion on the live alternatives. The gain over eight steps is $.451$ points ($[.213,.740]$), with 13 improvements, two losses and one tie. Retaining the raw tie category eliminates the apparent advantage. The ternary comparator wins by 3.25 points ($[.86,6.12]$). On Atari the difference from fast completion is $-.394$ points ($[-.675,-.125]$) and the difference from eight steps is $-.027$ points ($[-.259,.194]$). In 55 of 86 archival alternatives the reoptimized policy with the larger budget lost power.
+
+\paragraph{Futility and planning.}
+The optimization permits padding. To avoid charging the method unnecessarily, we also consider a single presampled uniform ticket for final rejection. At any node find the minimum and maximum rejection probabilities over possible descendants, including outcomes absent from the pilot. A purchase is unnecessary when the ticket fixes the answer. The ranges are nested. Weighting each purchase by the width of its range gives its expected work contribution under this coupling. Even with this saving, the extra work in Table~\ref{tab:history} persists. This check uses analytic work with no extrapolation to elapsed time.
+
+Across the live part of 4,160 interleaved executions and replays, the nine-step rule used $14.13$ ms mean CPU versus $8.51$ ms for fast completion. The paired increase was $5.62$ ms ($[2.50,10.15]$). For a single application, pilot and planning push the average to $1.69$ s. Planning alone averaged $1.56$ CPU seconds, with identical pilot tables sharing a stored solution but charged individually. The procedure is useful for a small-budget benchmark. These measurements give little reason to fit it per inexpensive job.

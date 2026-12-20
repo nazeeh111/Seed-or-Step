@@ -1,0 +1,30 @@
+\subsection{Can better screening recover the cost of hiding ties?}
+\label{sec:channel-results}
+
+A post hoc calculation asks whether \emph{any} binary policy could catch a complete test retaining ties. We preserve each alternative hit rate but let the binary side change the whole joint law, even beyond what is possible with an independent hidden tie coin. In particular, it can choose a perfect signal under its alternative. We give it the law for free. Its optimal power in this relaxation is~\eqref{eq:channel}. At fixed raw law the ceiling may be loose. On twelve all-tie Atari alternatives at $t=.35$ the independent tie coin makes all legitimate early signals uninformative. The optimum is then $B=.084375$, below $A=.09375$ and $U=.097421$. The opponent gets exactly the ternary test fitted before the corresponding assessment. Subtract its minimum rejection probability from every outcome, turning all unconditional rejections into abstentions. We also try the raw branch of the reviewer's mixture alone. This latter test requires no pilot. Both use at most $n$ complete pairs. All comparisons require the same error guarantee conditional on any pilot output. On Atari, we first average within eligible games ($43$ games with $60$ contrasts and $53$ with $86$), then across games.
+
+\begin{table}[!htb]
+\centering
+\caption{Can the endpoint alphabet matter more than the acquisition policy? Mean power in percent over alternatives. $B$ is optimal binary completion. $A$ is the best possible with one additional start over arbitrary screen laws. $U$ bounds binary power allowing as many starts as fit. Both complete tests on the right retain ties. Frozen uses the pilot. Plain needs no pilot. The last column is frozen minus the binary upper bound in percentage points, with paired 95\% intervals.}
+\label{tab:channel}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Cohort & $t$ & $B$ & $A$ & $U$ & Frozen & Plain & Frozen $-U$ \\
+\midrule
+Additional live & .65 & 64.94 & 65.24 & 65.81 & 67.62 & 66.93 & $1.81\,[-1.90,4.83]$\\
+& .35 & 39.57 & 41.04 & 41.95 & 43.13 & 42.61 & $1.17\,[-.93,3.32]$\\
+Atari & .65 & 58.05 & 58.18 & 58.40 & 42.15 & 57.55 & $-16.25\,[-26.08,-7.95]$\\
+& .35 & 53.03 & 54.63 & 55.61 & 53.41 & 53.77 & $-2.20\,[-4.27,-.33]$\\
+Final & .65 & 52.24 & 52.71 & 53.55 & 56.75 & 53.93 & $3.20\,[1.33,5.41]$\\
+& .35 & 37.58 & 39.74 & 41.14 & 43.65 & 42.49 & $2.51\,[.01,5.90]$\\
+Fresh seeds & .65 & 59.41 & 59.85 & 60.65 & 64.48 & 61.78 & $3.82\,[1.24,6.52]$\\
+& .35 & 38.60 & 40.45 & 41.64 & 43.79 & 42.69 & $2.15\,[.31,4.81]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The frozen test exceeded $U$ on four of five and eight of twelve final alternatives. The $2.51$ point mean at $.35$ is sensitive to two tasks. Omitting ItalyPowerDemand and optdigits reduces it to $.216$ points. Counting all ordered paired bootstrap resamples exactly gives $2.232\%$ mass at or below zero. Under a symmetric sign model, at least eight positive signs out of eleven nonzero differences has one-sided probability $.113$. The intervals in Table~\ref{tab:channel} describe resampling of the selected tasks conditional on pilots and rosters. Thus, on the specified empirical laws in aggregate, even changing the screen and optimizer together cannot recover what binary coarsening costs. This is a statement about a conditional power envelope. It excludes neither better controllers that retain ties nor different results on new datasets. On Atari the comparison goes the other way against the \emph{bound}. At $.65$ the attainable complete binary test itself beats the frozen raw test by $15.89$ points. At $.35$ the complete binary test trails by $.38$ points, and the relaxed optimum need not be achievable with actual checkpoints.
+
+We transported the original frozen policies to the second roster without refitting. This and the standalone raw branch are integrations with no new timing claims. For the latter, the gains over $U$ on fresh seeds were $1.13$ and $1.05$ points, with wide intervals $[-3.87,5.05]$ and $[-1.30,3.81]$. Its operating work rose to $8.81$ and $5.91$ units over all tasks, versus $8.23$ and $5.23$ for learned replacement before the pilot charge. We used rational endpoint probabilities. For the ceiling we retained exact rational square roots and rounded irrational ones upward to a multiple of $2^{-96}$. We constructed feasible rational policies within $10^{-25}$ of this ceiling for all 203 alternative rows, counting reused datasets separately only for verification. Independent code checked both the Bernstein size bounds from an expansion in powers of the tie rate and the power intervals using integer square roots.

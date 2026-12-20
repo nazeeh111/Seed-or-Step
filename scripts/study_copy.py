@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXED = (
+    "docs/replication.md",
     "data/selection.json",
     "data/live_manifest.json",
     "data/reviewed-replay.json",
@@ -19,6 +20,7 @@ FIXED = (
     "data/DQN-Zoo-LICENSE",
     "data/zoo.csv",
     "verify.py",
+    "verify_choice.py",
     "verify_power.py",
     "pyproject.toml",
     "requirements-study.txt",

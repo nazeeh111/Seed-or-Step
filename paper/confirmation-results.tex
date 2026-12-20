@@ -1,0 +1,44 @@
+\subsection{A final transfer test on untouched tasks}
+\label{sec:confirmation}
+
+The fallback in Theorem~\ref{th:fallback} was developed after the last-screen results. We then \href{https://github.com/nazeeh111/Seed-or-Step/blob/f65b47d47daaee042a8f2d03d6aa3ddb66a453e6/docs/confirmation.md}{registered a final test} on six further LIAC classification problems and six time-series classification problems from aeon~\cite{aeon}. For time series we kept the supplied splits and interpolated each channel to 16 values at equal intervals. All 12 tasks used the same paired networks, 32-step screen, 64-step endpoint and raw tolerance as the previous follow-up. We \href{https://github.com/nazeeh111/Seed-or-Step/blob/8798a7a1c2f70b23570f72c9884b84717625f786/data/confirmation-pilots.json.gz}{froze 156 plans} after 32 pilot pairs per dataset. Eight streams per plan gave 1,248 new live decisions, followed by a census of 1,920 different potential pairs. For each fixed plan we integrated over its 160-pair roster, avoiding Monte Carlo error in task-level power.
+
+\begin{table}[!htb]
+\centering
+\caption{Final cohort. Power in percent uses the five upper and twelve lower alternatives. Training and CPU averages include all 12 tasks at each boundary. CPU per use excludes the pilot and planning. Single includes both, with no amortization. The history solver ran only at the lower boundary.}
+\label{tab:last}
+\small
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{$t=.65$, $n=9$} & \multicolumn{4}{c}{$t=.35$, $n=4$}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& Power & Units & CPU ms & Single ms & Power & Units & CPU ms & Single ms\\
+\midrule
+Fast complete & 52.24 & 7.94 & 11.78 & 11.79 & 37.58 & 4.99 & 7.43 & 7.44\\
+Last screen & 52.30 & 7.98 & 11.91 & 125.38 & 37.88 & 5.12 & 7.65 & 120.91\\
+Fixed low & 52.31 & 8.04 & 12.66 & 12.67 & 38.05 & 5.19 & 8.39 & 8.40\\
+Learned & 52.35 & 8.05 & 12.58 & 125.88 & 38.17 & 5.29 & 8.56 & 121.90\\
+Priced & 52.34 & 7.99 & 12.01 & 125.27 & 38.14 & 5.16 & 8.01 & 121.31\\
+Ternary & 56.75 & 6.00 & 8.25 & 182.53 & 43.65 & 5.91 & 8.65 & 132.06\\
+History & & & & & 38.74 & 8.59 & 14.88 & 4106.56\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The main contrast uses pilot frequencies to select $L$ and falls back to fast completion when the pilot mean does not exceed $t$. It improved power over complete binary sampling by $.114$ percentage points at the higher boundary and $.592$ at the lower. The two prespecified paired $97.5\%$ bootstrap intervals were $[.025,.232]$ and $[.315,.943]$ points. Four of the five eligible datasets improved at the higher boundary and eleven of twelve at the lower. These were exactly the four and eleven gains predicted from the pilot. The other cases tied. The observed numbers of rejections on alternatives were 24 versus 25 for fast completion among 40 upper streams and 35 versus 33 among 96 lower streams. The registered criterion used the integrated probabilities, and this narrow comparison passed it. It measures the effect of a rule after fitting on a specific pilot, conditional on a finite seed distribution.
+
+\paragraph{A decision to replace an early winner.}
+On optdigits, the pilot had 30 early wins, of which 28 were terminal wins and two ties. Both other pairs ended in wins. The fitted conditional hit rate $29/30$ for an early winner was below the overall $31/32$. On stream zero at $t=.35$, three hits cost six units. After the next checkpoint showed $194$ versus $164$ correct out of 256, the controller discarded it. Its replacement had $220$ versus $203$ at completion. This last hit at cost nine triggered rejection of $m\le .35$. The discarded endpoint played no role. Just two atypical pilot cases decided which screen bin to replace.
+
+\paragraph{Why this evidence is fragile.}
+Only four upper-boundary differences were nonzero. Under a symmetric sign model, four positive signs have one-sided probability $.0625$. The corresponding lower-boundary probability is $2^{-11}$. A post hoc check resampled each pilot 5,000 times, refitting without access to assessment data. The central 95\% of the resulting mean power differences ran from $-.050$ to $.114$ points at the higher boundary and $.127$ to $.661$ at the lower. These are sensitivity ranges over empirical pilots. Permuting bin names adversarially after fitting, separately by task, lowered the average gains to $-.161$ and $-.766$ points. No new observations or independent tasks were created by these checks.
+
+\paragraph{Stronger comparators.}
+Using the known held-out law could gain only $.161$ and $.789$ points in the fallback family. Keeping the raw tie indicator in the complete test beat learned replacement by $4.40$ points at the higher cutoff ($95\%$ interval $[1.69,6.98]$) and $5.48$ points at the lower ($[2.07,9.77]$). A pilot-free fallback replacing early losses alone was within $.118$ points of learned replacement at the lower boundary, with an interval for the difference spanning zero. The history policy improved on learned replacement by $.566$ points there, at a large computational cost.
+
+\paragraph{Observed errors and the cost of randomization.}
+There were no lower-boundary nulls. Among the seven higher-boundary nulls, the learned rule made zero false rejections in 56 streams. The ternary challenger made five. Four occurred before buying even one assessment label. The fitted randomized test can assign positive probability to rejection even on all losses. A ticket below this minimum fixes rejection at the start. Under the fitted rules the expected count was $1.40$, with probability $.013$ of at least five under independent stream randomization. This diagnostic was selected after seeing the counts. Every integrated null probability was at most $.025$. Suppressing the entire unconditional rejection component only reduces size and leaves the reported alternative powers of the ternary rule unchanged. We would not treat a lottery as scientific evidence. These decisions are logged as stress tests. No joint scientific claims were made from them.
+
+\paragraph{Operating price.}
+With $\kappa=.005$ in~\eqref{eq:surplus}, the priced rule retained $.107$ and $.564$ points of gain. On the alternatives it reduced the extra work of the learned rule from $.262$ to $.104$ units and from $.296$ to $.167$ units, respectively. Mean power gain less the work charge was $.055$ and $.480$ points. A fresh 32-pair calibration costs 64 units, more than either decision cap. Its charge alone subtracts 32 percentage points at this price. The positive comparison presupposes an existing pilot or amortization. It does not establish a faster or cheaper single study.

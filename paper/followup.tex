@@ -1,0 +1,43 @@
+\section{Do the decision gains survive estimation?}
+\label{sec:deployment}
+
+The direct power analysis was developed after inspecting the primary live results, as independent adversarial checks challenged the log objective. We report its evaluations separately. A registration fixes the inputs and score before use. A later analysis using the same outcomes does not add independent questions.
+
+\subsection{Additional tasks and algorithms}
+
+The \href{https://github.com/nazeeh111/Seed-or-Step/blob/54b873a60dcdfdfccca94266dba32756dca77167/docs/spare-protocol.md}{follow-up} reserved 16 new classification datasets, and C51 versus prioritized replay and implicit quantile networks versus quantile regression DQN on the same games~\cite{c51,prioritized,iqn,qrdqn}. These four algorithms contributed 1,140 additional curves. We split archive IDs 1--2 for the pilot and 3--5 for evaluation, taking Cartesian products within each set. For live tasks we trained 32 pilot pairs, then sampled with replacement from 160 new pairs and checked the results against a post-decision census. The new screens are at half training, giving $c=d=1$. We used eight matched streams per comparison per boundary. All policies observed only requested stages. We retained exact rejection probabilities by summing over each held-out empirical law as well as realized actions and times.
+
+Both tests are directional and separate. The higher one takes $t=.65$, $n=9$, $\eta=.025$. The lower takes $t=.35$, $n=4$, $r=1$, $\eta=.0247603125$. Rejecting the lower null excludes the low boundary and does not establish equivalence. For power use the cases with $q>t$, including all neutral actions. Average eligible contrasts within each game before bootstrapping games. For size keep all remaining cases. All reported upper bounds concern a prespecified test for each pilot output.
+
+\paragraph{First challenge.}
+The \href{https://github.com/nazeeh111/Seed-or-Step/blob/f3acce3879ef4124eddb47e57cfc5dbf5d8f18ff/data/spare-pilots.json}{initial plans} compare the complete binary test with a replacement rule that always requires $n$ hits. After $n-1$ hits it keeps early wins, replacing other screens with probability $r$. For a fixed keep set $A$ its rejection probability is $q^{n-1}[q+r\operatorname{Cov}(\ind_{\{X\in A\}},Y)]$. Size follows from the bound $m(1-m)$ on the covariance. It beats complete binary sampling only if the covariance exceeds $t(1-q)$. The calibrated variant estimates both the set of above-average bins and this inequality from the pilot. A stronger full-data test optimizes directly over the three outcome categories, with a certified size constraint (Appendix~\ref{app:checks}).
+
+\paragraph{Second challenge.}
+Before inspecting the new trial outcomes, an \href{https://github.com/nazeeh111/Seed-or-Step/blob/d5d973086825d501c20d01b04a5b252c4857db6a/docs/last-slot-addendum.md}{addendum} specified the faster complete test and the conditional last-screen rule~\eqref{eq:initial} without the later fallback. We interleaved these two designs in additional executions, retaining common potential draws. The conditional rule estimates each $u_x$ and $q$ by unsmoothed pilot frequencies. An unobserved bin never triggers replacement. We do not compare their clocks to earlier executions as if they were contemporaneous.
+
+\begin{table}[!htb]
+\centering
+\caption{Exact mean power in percent among alternatives in the first follow-up. Counts are eligible datasets or games and eligible contrasts. Complete includes its faster implementation. Conditional uses the addendum. The ternary opponent can distinguish ties.}
+\label{tab:slot}
+\small
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Panel & $t$ & Counts & Complete & Screen & Calibrated & Conditional & Ternary\\
+\midrule
+Live & .65 & 7/7 & 64.94 & 64.33 & 64.94 & 64.94 & 67.98\\
+Live & .35 & 16/16 & 39.57 & 38.55 & 39.54 & 39.64 & 43.28\\
+Atari & .65 & 43/60 & 58.05 & 57.61 & 58.05 & 58.05 & 42.79\\
+Atari & .35 & 53/86 & 53.03 & 51.76 & 52.72 & 52.89 & 53.62\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the upper alternatives the conditional rule chose fast completion throughout. On the lower alternatives its eight predicted gains among the 16 live tasks split evenly between improvements and losses. Of ten predicted gains on the archive one improved, five declined and four tied. Mean gains over fast completion were $+.063$ percentage points ($[-.033,.217]$) live and $-.140$ ($[-.313,-.016]$) in replay. Knowing the test law could have gained $.149$ and $.291$ points in that family. These are ceilings for that rule, unavailable for planning. The ternary opponent removed the live advantage at the lower boundary and exceeded the conditional rule by 3.64 points ($[1.09,6.68]$). At the upper boundary its small archival pilot was poor enough to lose substantially to complete binary sampling.
+
+On the 16 live lower-boundary questions the conditional and fast rules averaged $5.05$ and $4.97$ units. Even before charging the pilot their CPU means were $10.07$ and $9.85$ milliseconds. Including calibration and fitting, a single conditional decision cost $133.88$ milliseconds. There were no live nulls at this boundary. Every exact null rejection probability elsewhere was within its allowance.
+
+\input{history-results}
+\input{confirmation-results}
+\input{replication}
+\input{channel}

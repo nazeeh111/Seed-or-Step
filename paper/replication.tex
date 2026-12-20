@@ -1,0 +1,31 @@
+\subsection{An attempt to remove the pilot}
+
+After seeing those results, a reviewer proposed two rules. The first uses the same fallback but always marks an early loss or tie for possible replacement. The second needs no screens. With probability $17/20$ use fast completion. Otherwise allow no raw losses. At $n=9$ permit one tie with probability $.9$ and none otherwise. At $n=4$ permit two with probability $.5$ and one otherwise. Draw the tolerance before sampling. The raw branch has certified size at most $.02429$ and $.02401$, respectively, by the ternary calculation in Appendix~\ref{app:checks}. Neither rule rejects without evidence.
+
+On the original observations both improved mean power and reduced expected work relative to the learned rule, even before costing its pilot. This comparison is post hoc. We \href{https://github.com/nazeeh111/Seed-or-Step/blob/bba4892cb572a590195a54d4eec7aa19442b5bef/docs/replication.md}{locked the two challenges} for a repeat with disjoint seeds on the same datasets and splits. We collected 16 new pilots of 32 pairs per dataset, \href{https://github.com/nazeeh111/Seed-or-Step/tree/c73c123458bbcbf8a100031929e63cc670899f51/results/raw/replication}{froze the 192 fits}, ran 1,920 interleaved decisions and enumerated another 160-pair test roster for each dataset. We averaged over pilots within each dataset before resampling datasets. The workload count remains twelve.
+
+\begin{table}[!htb]
+\centering
+\caption{New pilot blocks and new assessment seeds. Power in percent is integrated over the fresh rosters on alternatives. Hits are actual rejections on 80 and 192 alternative streams. Units average expected work on all twelve tasks. CPU in milliseconds charges a new pilot and its joint fit to each learned or priced decision.}
+\label{tab:repeat}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{$t=.65$, five alternatives} & \multicolumn{4}{c}{$t=.35$, twelve alternatives}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& Power & Hits & Units & CPU & Power & Hits & Units & CPU\\
+\midrule
+Fast complete & 59.41 & 46 & 8.13 & 12.50 & 38.60 & 73 & 4.99 & 7.98\\
+Learned & 59.51 & 47 & 8.23 & 124.82 & 39.13 & 71 & 5.23 & 120.46\\
+Priced & 59.53 & 47 & 8.19 & 124.00 & 39.18 & 71 & 5.17 & 119.98\\
+Fixed nonwin & 59.62 & 46 & 8.25 & 13.55 & 39.36 & 71 & 5.25 & 9.03\\
+Complete mixture & 59.77 & 44 & 8.23 & 13.02 & 39.21 & 73 & 5.13 & 8.11\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{replication-pairs}
+No method rejected any of its 112 upper null streams. There were again no lower nulls. The original advantage of both challengers on \emph{operating work} did not fully repeat. Fixed nonwin used $.026$ and $.019$ more units than learned. The mixture used $.009$ more and $.103$ fewer. The cost of a new pilot dominates all four differences.
+
+With only the pilots changed, the learned gains on the original rosters were $.088$ and $.572$ points. Changing just two pilot endpoints in one dataset, ArrowHead, from a loss and a tie to two wins in the early-loss bin would have changed the original upper gain from $+.114$ to $-.042$ points. This constructed perturbation leaves the evaluation outcomes untouched. The evidence supports the possibility of a gain in the binary model. It gives weak grounds to pay for learning the screen.

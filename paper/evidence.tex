@@ -1,0 +1,26 @@
+\section{From exact deadlines to repeated looks}
+\label{sec:valid}
+
+The preceding tests solve a directional problem at one cap. They do not report a confidence sequence and cannot simply be rerun at every checkpoint. For larger budgets, multiple comparisons and adaptive reporting we use a different objective with an anytime-valid certificate. This was the controller tested first. Its failure to optimize decision probability motivated the direct analysis above.
+Consider the upward null $m\le t$. Before seeing a new pair choose $\lambda\ge0$ with $\lambda<1/t$, set $L_y=1+\lambda(y-t)$ and register a probability $p_x$ and reserve $z_x$ for \emph{each} screen bin. Let $I$ be a Bernoulli coin of parameter $p_X$ independent of the endpoint given the screen and past. For $0<p_x<1$ require $0\le z_x\le L_0$. The factor at settlement is
+\begin{equation}
+ W=\begin{cases}
+ g_x=z_x/(1-p_x),& I=0,\\
+ f_{xy}=(L_y-z_x)/p_x,& I=1.
+ \end{cases}
+ \label{eq:split}
+\end{equation}
+At $p_x=1$ use $z_x=0$ and only the measured branch. At zero stake a cash action can skip deterministically with $W=1$. At positive propensities the identity $(1-p_x)g_x+p_x f_{xy}=L_y$ holds for every possible pair, including an unexpectedly bad completion. For $\lambda>0$ and $0<p_x<1$, putting $\widehat y_x=t+(g_x-1)/\lambda$ gives exactly the augmented inverse-probability factor
+\[
+ W=1+\lambda\bigl\{\widehat y_X-t+I(Y-\widehat y_X)/p_X\bigr\}.
+\]
+A wrong prediction can cost efficiency. The identity still holds.
+
+\begin{proposition}[Simultaneous coverage]\label{prop:cs}
+For a candidate mean $u$ multiply the factors $W/[1+\lambda(u-t)]$ over settled pairs of the comparison. Apply the same construction to $1-Y$ for the other direction with separate predictable targets, stakes and reserves but the same coin. Invert each running maximum at $2K/\alpha$. The resulting intervals contain all $K$ means at all settled looks with probability at least $1-\alpha$.
+\end{proposition}
+\begin{proof}
+Conditional on $(\cF,X,Y)$, averaging over the coin gives $L_Y$. Under $m\le u$ the normalized factor has conditional mean at most one given $\cF$. A step on another comparison contributes one. Each product is a nonnegative supermartingale starting at one in the settled filtration. The upward product is nonincreasing in $u$ even if $t$ and $\lambda$ change predictably. Apply Ville's inequality at the true means in both directions, then a union bound. No independence between directions is required.
+\end{proof}
+
+A declaration requires a point that strictly survives both directional tests and a running interval wholly inside one region. Outward-rounded limits alone cannot certify a surviving point. Otherwise it reports unresolved evidence. An unpurchased endpoint is absent, never coded as a loss. A screen is not a new independent outcome. Without-replacement depletion, selective timeouts or extra decisions based on undisclosed terminal metrics need a different argument.

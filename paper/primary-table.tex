@@ -1,0 +1,37 @@
+\begin{table}[tb]
+\centering
+\caption{Primary results. $R$ counts complete correct answers. $F$ counts questions with any false claim. $C$ is the percentage with joint coverage at all relevant looks. $W$ is mean work as a percentage of the cap, charging the full budget for any failed question. All attempts are retained. Repeated Atari streams are counted here but clustered for intervals.}
+\label{tab:primary-table}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Synthetic (960)} & \multicolumn{4}{c}{Atari (684)} & \multicolumn{4}{c}{Live (24)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Design & $R$ & $F$ & $C$ & $W$ & $R$ & $F$ & $C$ & $W$ & $R$ & $F$ & $C$ & $W$ \\
+\midrule
+Fixed & 288 & 1 & 99.7 & 100.0 & 433 & 1 & 99.0 & 100.0 & 11 & 0 & 100.0 & 100.0 \\
+Group sequential & 247 & 0 & 99.7 & 93.7 & 414 & 0 & 99.9 & 73.1 & 9 & 0 & 100.0 & 91.7 \\
+Full sequential & 396 & 2 & 99.3 & 83.2 & 510 & 0 & 99.6 & 53.0 & 8 & 0 & 100.0 & 81.4 \\
+Mixture & 397 & 4 & 98.0 & 81.7 & 509 & 0 & 99.3 & 49.8 & 9 & 0 & 100.0 & 80.1 \\
+Threshold race & 397 & 3 & 98.1 & 81.7 & 509 & 0 & 99.3 & 49.8 & 9 & 0 & 100.0 & 80.1 \\
+\midrule
+Constant & 437 & 1 & 99.4 & 81.2 & 492 & 1 & 99.7 & 53.3 & 10 & 0 & 100.0 & 79.0 \\
+Variance & 471 & 1 & 99.5 & 80.8 & 511 & 0 & 99.6 & 52.1 & 9 & 0 & 100.0 & 80.6 \\
+One-step price & 442 & 1 & 99.2 & 81.1 & 494 & 0 & 99.7 & 53.1 & 8 & 0 & 100.0 & 81.4 \\
+Stationary & 475 & 1 & 99.3 & 79.5 & 509 & 0 & 99.3 & 52.2 & 9 & 0 & 100.0 & 80.1 \\
+Last full & 476 & 1 & 99.3 & 79.5 & 509 & 0 & 99.3 & 52.2 & 9 & 0 & 100.0 & 80.1 \\
+\midrule
+Lookahead & 478 & 3 & 99.2 & 80.6 & 521 & 1 & 99.6 & 53.4 & 11 & 0 & 100.0 & 78.4 \\
+Challenger & 511 & 7 & 98.0 & 79.1 & 539 & 0 & 98.5 & 52.9 & 11 & 0 & 100.0 & 79.2 \\
+\midrule
+\textbf{Finite} & 472 & 1 & 99.3 & 79.6 & 502 & 0 & 99.6 & 52.4 & 10 & 0 & 100.0 & 80.4 \\
+\midrule
+Matched full & 396 & 2 & 99.3 & 83.2 & 510 & 0 & 99.6 & 53.0 & 8 & 0 & 100.0 & 81.4 \\
+Full at cap & 303 & 2 & 98.4 & 100.0 & 460 & 0 & 99.4 & 100.0 & 8 & 0 & 100.0 & 100.0 \\
+Finite at cap & 318 & 1 & 99.0 & 99.9 & 458 & 2 & 99.0 & 99.8 & 10 & 0 & 100.0 & 99.9 \\
+Separate caps & 366 & 2 & 99.3 & 81.5 & 463 & 0 & 99.4 & 53.4 & 10 & 0 & 100.0 & 80.4 \\
+Blocked & 476 & 0 & 99.4 & 79.6 & 504 & 0 & 99.6 & 52.3 & 10 & 0 & 100.0 & 80.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -107,12 +107,22 @@ class HistoryTest(unittest.TestCase):
 
     def test_no_information_control(self):
         eta = F(1, 2) ** 2 * F(3, 2)
-        data = solve([1, 3, 1, 3], 5, F(1, 2), eta)
-        _, lower, upper = verify(data)
         exact = F(3, 4) ** 2 + F(3, 4) * F(1, 2) * F(1, 4)
-        self.assertLessEqual(lower, exact)
-        self.assertGreaterEqual(upper, exact)
-        self.assertLess(upper - lower, F(1, 10000))
+        # A previous LP can leave a different HiGHS thread pool active.
+        # Check the default proposal, then refine to the original width target
+        # also when the search takes its interior-point fallback.
+        previous = F(1)
+        for rounds in (10, 32):
+            data = solve([1, 3, 1, 3], 5, F(1, 2), eta, rounds=rounds)
+            size, lower, upper = verify(data)
+            self.assertLessEqual(size, eta)
+            self.assertLessEqual(lower, exact)
+            self.assertGreaterEqual(upper, exact)
+            self.assertLessEqual(upper - lower, previous)
+            previous = upper - lower
+            if previous < F(1, 10000):
+                break
+        self.assertLess(previous, F(1, 10000))
 
     def test_observation_order(self):
         g = h.space(5)

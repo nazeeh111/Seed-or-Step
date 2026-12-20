@@ -1,0 +1,70 @@
+\section{Pricing a continuation with the whole history}
+\label{sec:history}
+
+Even one more use of a past screen changes what is possible. Take $n=2$, $t=r=1/2$, $q=3/4$, $\pi(L)=1/10$ and $\phi(L)=1$. Increase the replacement probability by $\delta=1/2$ when both the first hit and the final screen are low. If the first draw missed on a low screen, reduce its fallback coin to $(r-\delta)t$. Relative to~\eqref{eq:tv}, the change is
+\[
+ \delta m(1-m)z[(m-t)v-mz]\le0\qquad(m\le t).
+\]
+Under $Q$ power rises from $807/1280$ to $8091/12800$. This is why Theorem~\ref{th:fallback} restricts the role of earlier screens for $r<1$.
+
+We now let a policy use every screen it paid for and as many starts as it can afford, with only one pair open at a time. The observed channel is still $(X,J)$, and $\mathcal N$ denotes all i.i.d.\ laws with $\Prb(J=1)\le t$.
+
+\paragraph{Why a later decision can depend on old checkpoints.}
+Set $c=d=1$, $t=.35$, $n=4$ and $r=1$. Take
+\[
+   Q(X,J)=\frac{1}{100}
+   \begin{pmatrix}55&5\\5&35\end{pmatrix}.
+\]
+The rows denote low and high screens, the columns misses and hits. Here $q=.4$ and neither conditional hit probability is below $1/13$. The fast complete optimum is $.03904$ and the rule without fallback in~\eqref{eq:initial} has no gain.
+
+After three hits let $k\in\{1,2,3\}$ be the position of the first low screen, when present. Reject immediately with probability $t^k$ if such a screen exists. Otherwise, including on a failed coin, replace a low final run. On a high final screen reject immediately with probability $t$ and otherwise finish. After either purchase require a hit. Stop at any earlier miss. At the boundary put $z=P(X\text{ low}\mid J=1)$. The conditional probability of the early rejection is $w=tz\sum_{j=0}^{2}[t(1-z)]^j$. The last purchase would lead to rejection with probability $T=t+t(1-t)(1-z)$. Since $w\le tz/[1-t(1-z)]$, $T+(1-T)w\le t+t(1-t)$. For fixed screens and coins rejection is increasing in the latent hits, so upgrading misses covers all smaller null means. Under $Q$ the resulting power is $.04041864$, even larger than the universal upper bound $.04016$ at budget eight from~\eqref{eq:tighter}. On the same law the fallback in Theorem~\ref{th:fallback} improves further to $.04056$. A computation allowing the entire history raises this again to at least $.041279$.
+
+\subsection{An exact finite-budget formulation}
+
+Let $v=(N,S)$ count purchased cells $N_{xj}$ and discarded screens $S_x$. The cost is $C\sum_{x,j} N_{xj}+c\sum_x S_x$. Denote by $v+xj$ and $v+x*$ the states reached by incrementing the corresponding count. The likelihood of an ordered observation path, apart from policy randomization, is
+\begin{equation}
+ H_v(P)=\prod_{x,j}P(x,j)^{N_{xj}}\prod_x P_X(x)^{S_x}.
+ \label{eq:likelihood}
+\end{equation}
+The root has $H_0=1$. Let $\mathcal T$ be the leaves where another pair cannot be opened. We can pad any early decision by continuing with ignored draws. This preserves power and level by the cap, though it can waste resources.
+
+\begin{theorem}[Power with selectable completion]\label{th:history}
+Let $\Pi_b(Q,\eta)$ be the maximum probability of rejection by budget $b$ over all randomized policies in this channel with size at most $\eta>0$ throughout $\mathcal N$. For a nonnegative finite mixture of nulls, written as point masses $\nu=\sum_i w_i\delta_{P_i}$ without a normalization constraint, define
+\begin{align}
+ U_v(\nu)&=\left[ H_v(Q)-\sum_i w_i H_v(P_i)\right]_+,
+                    && v\in\mathcal T,\label{eq:terminal}\\
+ U_v(\nu)&=\sum_x\max\left\{U_{v+x*}(\nu),\,\sum_j U_{v+xj}(\nu)\right\},
+                    && v\notin\mathcal T.\label{eq:branch}
+\end{align}
+Then
+\begin{equation}
+ \Pi_b(Q,\eta)=\min_{\nu}\left\{\eta\sum_i w_i+U_0(\nu)\right\}.
+ \label{eq:duality}
+\end{equation}
+At most $|\mathcal T|+1$ nulls are needed. At an optimal mixture, a strictly larger second term in the maximum of~\eqref{eq:branch} requires finishing this run after $x$ at any reached state. A strictly larger first term requires discarding it. Ties may need randomization to maintain level. The flow formulation below recovers the probabilities. If a screen alone can still be acquired where completion is unaffordable, keep only the first action at that node.
+\end{theorem}
+
+\begin{proof}
+Introduce nonnegative reach coefficients $R_v$ with $R_0=1$. At $v$ and bin $x$ select $0\le A_{vx}\le R_v$. Add $A_{vx}$ to the reach coefficient of \emph{each} $v+xj$, and $R_v-A_{vx}$ to that of $v+x*$. Use zero continuation where unavailable. Each nonroot coefficient equals the sum of its incoming contributions. At a leaf choose $0\le D_v\le R_v$ for rejection. The resulting linear problem is
+\begin{equation}
+ \max\ \sum_{v\in\mathcal T}D_v H_v(Q)
+ \quad\text{subject to}\quad
+ \sum_{v\in\mathcal T}D_v H_v(P)\le\eta\quad(P\in\mathcal N)
+ \label{eq:flow}
+\end{equation}
+and the flow constraints.
+
+Indeed, each ordered prefix at $v$ has the same likelihood factor~\eqref{eq:likelihood} under \emph{every} law. Summing the probabilities of its policy choices, without the observation likelihood, gives $R_v$. Summing only paths making a purchase on bin $x$ gives $A_{vx}$. No factor of $P_X(x)$ belongs in the flow constraints. The probability of the purchased cell or discarded screen appears in the next monomial. Conversely the ratios $A_{vx}/R_v$ and $D_v/R_v$ implement these flows whenever $R_v>0$. Zero-reach nodes may act arbitrarily within budget. Thus the compression loses no rejection probabilities, even for policies using order or private memory.
+
+On any finite grid of nulls, give the size constraints nonnegative Lagrange multipliers $w_i$. Maximizing the remaining penalized objective over flows gives~\eqref{eq:terminal}--\eqref{eq:branch} by backward induction. A leaf can reject or abstain. At a screen the policy can retain just the screen or buy the endpoint and have both possible children. Equality with the finite dual follows from linear programming duality. With an optimal primal and dual, a strict loss on any positive flow would break this equality.
+
+Now use nested grids with dense union in the compact null set. The primal values decrease to the continuum optimum by compactness of the bounded flows and continuity of each monomial. Optimal dual masses are bounded by $1/\eta$ since the zero-rejection policy makes $U_0\ge0$ and power is at most one. Each normalized mixture of leaf likelihood vectors in $\mathbb R^{|\mathcal T|}$ can be reduced to $|\mathcal T|+1$ points by eliminating affine dependencies. Passing to a convergent subsequence of the weights and points proves attainment and~\eqref{eq:duality}. The argument also covers zero dual mass.
+\end{proof}
+
+The same flow proof works with a finite endpoint alphabet, replacing $j$ by a raw category and the null by the corresponding mean constraint. The numerical history solver here uses only the binary channel. The distinction matters for highly tied data.
+
+\subsection{A checkable numerical interval}
+
+The theorem separates the computational proposal from the statistical guarantee. A sparse linear program over a grid of nulls suggests action probabilities and a dual mixture. We quantize each proposed coin to a multiple of $2^{-28}$, propagate the resulting policy forward, and compute a certified size upper bound $M$ over the entire null. Multiply rejection by an independent probability $\min(1,\eta/M)$, taking one when $M=0$. The resulting power is a feasible lower bound. Independently, any nonnegative mixture supported on actual nulls gives an upper bound by~\eqref{eq:duality}. We recompute both bounds with integer or rational arithmetic after the floating-point search. A large gap is observable.
+
+For binary screens parameterize the full null by $m=tu$, $a=P(X=1\mid J=1)$ and $b'=P(X=1\mid J=0)$, with $(u,a,b')\in[0,1]^3$. Each purchased cell and screen marginal is affine in each coordinate separately. With $N$ possible starts, the rejection probability is a tensor Bernstein polynomial of degree at most $N$ in each coordinate. Products of the eight corner coefficients followed by degree elevation give its coefficients (Appendix~\ref{app:checks}). The largest coefficient bounds size because the basis is nonnegative and sums to one. Exact subdivision sharpens the bound. The number of count states grows rapidly with the horizon and alphabet. This is a small-budget solution and a way to test a scalable heuristic.

@@ -1,0 +1,49 @@
+\subsection{When the upper bound is attainable}
+\label{sec:attain}
+
+The following construction buys a string of checkpoints instead of one or more completions. It shows that~\eqref{eq:channel} is exact throughout both study settings. Keep $X=J$ under the alternative.
+
+\begin{proposition}[A matching policy]\label{prop:attain}
+Choose a minimizing index $k$ in~\eqref{eq:integer} and put $M=\lfloor kC/c\rfloor$, $L=\max(1,n-k)$. Write
+\[
+ s=\frac{(1-t)[M-(M+1)a]}{M(1-a)^2},
+ \qquad w=\frac{(1-t)t^k}{M a^{M-1}(1-a)^2}.
+\]
+The power $U$ is attainable if
+\begin{equation}
+ \frac{M-1}{M+1}\le a\le\frac{M}{M+1},
+ \qquad s+wt^{M-k}\le1,\qquad rw\le L .
+ \label{eq:conditions}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Require $n$ high hits. A high miss ends the test. On the first low after $i$ high hits, discard the low and allow only these exceptions.
+\begin{itemize}
+\item If $0\le i<L$, with probability $rw/L$ require $M$ new high screens in succession, discarding each, and then $n-k-i$ new high hits.
+\item If $i=n-1$, with probability $rs$ require one fresh high hit.
+\end{itemize}
+Reject on meeting the chosen requirement. Abstain otherwise. Here an empty final requirement when $k=n$ is satisfied automatically. The cases are disjoint and the probabilities are feasible by~\eqref{eq:conditions}. The first branch costs $(n-k)C+(M+1)c\le nC+c$. At least one complete draw follows the discards unless $k=n$, which is possible only without reservation. The second costs $nC+c$.
+
+With $x=P(X=1)$ and $p=P(X=J=1)$, the rejection probability is
+\begin{equation}
+ p^n+r(1-x)\{s p^n+w x^M p^{n-k}\}.
+ \label{eq:match}
+\end{equation}
+Put $H(x)=(1-x)(s+w x^M/t^k)$. We have $H(a)=1-t$, $H'(a)=0$, and
+\[
+ H'(x)=-s+(w/t^k)x^{M-1}[M-(M+1)x].
+\]
+The second term peaks at $(M-1)/(M+1)\le a$. Thus on $[t,1]$ the maximum of $H$ occurs at $t$ or $a$, and $H(t)\le1-t$. Taking $p=t$ in~\eqref{eq:match} bounds size for $x\ge t$. Below $t$, take $p=x$. The term $x^n[1+rs(1-x)]$ is increasing since $rs\le1$. So is $(1-x)x^{n-k+M}$ up to $t\le M/(M+1)$. This proves uniform validity. Finally take $x=p=q$ and use $a^M=t^kq^{M-k}$ to obtain $U$.
+\end{proof}
+
+\paragraph{Both study levels.}
+For $c=d=1$ we have $\beta=1/2$, $a=\sqrt{tq}$ and $M=2k$. When $n=4,t=.35$ take $k=1$ for $.35\le a\le .60$. When $n=9,t=.65$ use $k=2$ for $.65\le a\le .80$ and $k=3$ for $.80<a\le .81$. These intervals cover the possible $a$. In each, $w$ is increasing and $s+wt^{M-k}$ is decreasing, since the derivative of the latter is
+\[
+ \frac{(1-t)[(M-1)-(M+1)a]}{M(1-a)^3}
+ \left[1-(t/a)^M\right].
+\]
+At the left endpoints the sums are $1,1,30835973/33554432$, respectively. At the right endpoints $w$ is below $1.185,1.806,1.273$, respectively. Thus~\eqref{eq:conditions} holds even for $r=1$. This is an optimum over binary laws with a given mean. It need not be attainable if raw tie frequencies and a hidden coin are also fixed.
+
+\paragraph{Why reserve the completion cost?}
+Take $n=2,c=2,d=1,t=1/2,q=108/125,r=1$. The cap is eight. With reservation, $\beta=1$ and optimal power is $.848019456$. Without it $\beta=2/3$. The matching policy with $k=2,M=3,a=3/5$ reaches $.87340032$. On one branch it spends all eight units on four screens without a single completion. The reserve forbids this last start. Both tests attain the same maximum null rejection probability $3/8$.

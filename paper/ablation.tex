@@ -1,0 +1,28 @@
+\subsection{Separating purchases, stopping and switching}
+
+Table~\ref{tab:decompose} holds the inference engine fixed. Deferred declaration retains the running evidence but keeps serving both comparisons. Thus the effect of early declaration includes reallocating unused budget to a harder comparison. In simulation, selective purchasing changed resolution little under deferred declaration. Its interaction with early declaration was $6.35$ points ($[4.06,8.65]$). In replay the interaction was $-.88$ points ($[-2.92,1.32]$). Changing only the purchase rule at the horizon saved 3.40 actual units per replay. Allowing finite to stop and reallocate saved 484.29. On the single-comparison live panel, stopping saved 100.21 units with no change in resolution.
+
+\begin{table}[tb]
+\centering
+\caption{Paired differences in complete resolution in percentage points, with pointwise 95\% intervals. The first two rows change full sampling to selective purchasing. The next two change deferred to immediate declaration. The last two rows hold the selective rule and early declaration fixed.}
+\label{tab:decompose}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Change & Synthetic & Atari & Live\\
+\midrule
+Purchasing, deferred & $1.56\,[-.10,3.33]$ & $-.29\,[-1.46,.88]$ & $8.33\,[0,20.83]$\\
+Purchasing, immediate & $7.92\,[6.04,9.90]$ & $-1.17\,[-2.92,.58]$ & $8.33\,[0,20.83]$\\
+Stopping, full & $9.69\,[7.92,11.56]$ & $7.31\,[4.24,10.82]$ & $0\,[0,0]$\\
+Stopping, selective & $16.04\,[13.96,18.23]$ & $6.43\,[3.36,9.94]$ & $0\,[0,0]$\\
+\midrule
+Pooled versus separate & $11.04\,[9.17,13.02]$ & $5.70\,[3.07,8.63]$ & ---\\
+Cyclic versus blocked & $-.42\,[-1.04,.10]$ & $-.29\,[-1.02,.44]$ & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under separate caps a global balance can be unusable. Only 32 Atari failures had less than $C$ left globally, but 189 more could not pay for another pair on the pending comparison. Thus 221, versus 182 under pooling, failed by exhaustion. Counting global shortfalls alone reverses this contrast. On synthetic questions the same correction raises the separate-cap count from 257 to 594 versus 488 pooled.
+
+Pooling increased actual replay work by 87.89 units per attempt over separate caps. It \emph{reduced} failure-charged work by 9.77 units. Charging only successful paths could conceal this trade-off. Blocked service averaged $.93$ switches against $42.50$ for cycling, at similar resolution. Holding actions fixed and charging one quarter unit per switch left 501 cyclic and 504 blocked replay successes within budget. Charging one extra unit per new seed instead left 489 for finite and 491 for full sequential sampling. These are accounting sensitivities. A controller given different prices could replan.

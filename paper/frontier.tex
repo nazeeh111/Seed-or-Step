@@ -1,0 +1,50 @@
+\subsection{Exactly when a spare start can help}
+\label{sec:frontier}
+
+Assume $t<q<1$. Here and below the binary channel reveals a finite screen $X$ and, only on purchase, the binary observation $J$. A scalar drawn independently with conditional success probability $Y$ implements $J$. The raw tie category and the coin producing $J$ stay hidden. Write $\pi=Q_{X\mid J=1}$, $\phi=Q_{X\mid J=0}$, $u_x=Q(J=1\mid X=x)$ and
+\[
+  V_X=\operatorname{TV}(\pi,\phi)=\max_L\{\phi(L)-\pi(L)\}.
+\]
+The low bins $L=\{x:u_x<q\}$ attain the maximum. A screen is informative when $V_X>0$. All results using $u_x$ ignore bins of zero alternative probability.
+
+Write $S_j$ for the number of hits in $j$ full pairs and $H_k=\Prb_t(S_n\ge k)$, where the subscript denotes a Bernoulli parameter. Given only $n$ complete draws, the most powerful test takes the upper tail and randomizes at its boundary. To see this, compare $Q$ with the null of parameter $t$ having the same screen distributions given $J$. The likelihood ratio increases with $S_n$. By the Neyman--Pearson lemma~\cite{np} the upper-tail test is optimal in that submodel. It is valid for every null since its rejection probability increases in the mean. Ignored draws can pad any early stop. Denote its power at level $\eta$ by $B_n(q,\eta)$.
+
+\begin{theorem}[One additional start]\label{th:frontier}
+Allow at most $n$ purchased endpoints and $n+1$ starts, with budget $nC+c$. The following conditions characterize strict improvement over $B_n(q,\eta)$.
+\begin{enumerate}
+\item At $\eta=H_k$, or $\eta\le t^n$, no improvement is possible.
+\item If $H_{k+1}<\eta<H_k$ with $1\le k<n$, strict improvement is possible exactly when $V_X>0$.
+\item If $H_1<\eta<1$, strict improvement is possible exactly when some $u_x<(q-t)/(1-t)$.
+\end{enumerate}
+The limitation on the number of starts matters in the first statement at binomial tail probabilities. The remaining impossibility statements allow arbitrarily many screens with the same endpoint cap.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{th:mask} covers the smallest levels. At $H_k$, even revealing all $n+1$ outcomes cannot help. Ignoring the extra observation rejects for sure on at least $k+1$ hits, never on fewer than $k$, and uses the right fraction of paths with exactly $k$ hits. This already attains the simple-null likelihood-ratio bound with $n+1$ observations. This argument can be understood by first generating every potential draw and simulating the adaptive purchases.
+
+If the screen is independent of the hit under $Q$, take the same independent screen law under the boundary null. All observations are then reproducible from $n$ complete binary outcomes and independent randomness. For the converse in part 2 write $\eta=H_{k+1}+a\Prb_t(S_n=k)$ with $0<a<1$. Take an extra screen first, discard its endpoint, and complete $n$ fresh pairs. On $S_n=k$ replace the usual rejection probability $a$ by
+\begin{equation}
+ a+\epsilon\{t I_+ +(1-t) I_- - I_*\},\qquad 0<\epsilon\le\min(a,1-a).
+ \label{eq:interior}
+\end{equation}
+The indicators refer to membership in $L$ of the first hit's screen, the first miss's screen, and the extra screen, respectively. Both label types are present. At mean $m$ the expected adjustment on this stratum is
+$\epsilon(m-t)[P(L\mid J=0)-P(L\mid J=1)]$, where $P$ denotes the generating law. Under the null it is at most $\epsilon(t-m)$. The binomial upper-tail probability with randomization $a_m=a+\epsilon(t-m)$ has derivative
+\[
+ \Prb_m(S_n=k)\left\{(1-a_m)\frac{n-k}{1-m}+a_m\frac{k}{m}-\epsilon\right\}\ge0
+\]
+on $0<m<t$. Thus size is at most $\eta$. At $Q$ the gain is
+$\epsilon\Prb_q(S_n=k)(q-t)V_X$.
+
+For part 3 the complete rule rejects on any hit and also with probability $a$ on all misses. Put $\beta=(1-q)/(1-t)$. If $u_x\ge 1-\beta$ throughout, a null can preserve the screen marginal and increase each mass $Q(x,0)$ to $Q(x,0)/\beta$, taking the difference from $Q(x,1)$. Cellwise $Q(x,j)\ge\beta P(x,j)$, including cells with zero null mass. Multiplying along the observed paths incurs a factor $\beta$ per paid endpoint and one for each discarded screen. Thus the alternative probability of no rejection is at least $\beta^n(1-\eta)$, attained by complete sampling.
+
+Otherwise first take $a\le t$. After $n-1$ misses, inspect the last screen. In a bin below the stated cutoff replace with probability $a/t$ and otherwise finish. Else reject immediately with probability $a$ and otherwise finish. Require a hit on any purchase. Reject on any earlier hit. At null mean $m$, conditional on a latent last miss, rejection has probability at most $a$ since $(a/t)m\le a$. At $Q$, the gain after reaching this slot is
+$(a/t)\E_Q[(q-t-(1-t)u_X)_+]>0$.
+For $a>t$ mix the $a=t$ rule with certain rejection to attain the required level. This preserves strict gain since the complete power is linear in $a$.
+\end{proof}
+
+The extra screen in~\eqref{eq:interior} need never be completed. It estimates how often a bin occurs without conditioning on a hit or a miss. The argument gives a sign for a wide range of levels. The next result exploits the freedom to choose \emph{which} endpoint to leave unseen.
+
+\paragraph{Why the start restriction matters.}
+Take $n=2$, $c=d=1$, $t=1/2$ and $\eta=H_1=3/4$. On a high first screen buy its endpoint and require a hit. On low discard it and screen two fresh pairs in turn. If their screens agree, buy the latter endpoint and require a hit. If they differ, discard both and reject on a fourth high screen. This uses at most five units. Write $x=P(X=1)$, $p=P(X=1,J=1)$, $e=P(X=0,J=1)$ and $y=x(1-x)$. Null rejection is
+$p(1+y)+e(1-x)^2+2y^2\le(1+y)/2+2y^2\le3/4$.
+Under $X=J$ with $q=.9$ the power is $.9972$ against $.99$ with at most three starts.

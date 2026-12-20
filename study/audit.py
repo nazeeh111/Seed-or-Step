@@ -9,7 +9,7 @@ from seedstep.session import canonical
 
 from .benchmark import stream
 from .common import SPEC, seed
-from .gates import fixed_cut, mixture_peak
+from .gates import fixed_interval, mixture_peak
 from .training import REG, score_bin
 from .trial import parameters, replay
 from .tune import lineup
@@ -96,8 +96,15 @@ def inspect_inputs(record, until=None, show=None, check_census=True):
 
 
 def confidence(arm):
+    """Reconstruct the intersection over exactly the registered looks."""
     e = arm.evidence
-    if arm.kind not in ("fixed", "group", "mixture"):
+    if arm.kind in ("fixed", "group"):
+        lo, hi = 0.0, 1.0
+        for n, total in arm.looks:
+            a, b = fixed_interval(n, total, arm.error)
+            lo, hi = max(lo, a), min(hi, b)
+        return lo, hi
+    if arm.kind != "mixture":
         return e.interval()
 
     def lower(reverse):
@@ -105,14 +112,7 @@ def confidence(arm):
         path = [2 - y if reverse else y for y in arm.history]
         for _ in range(30):
             t = (left + right) / 2
-            if arm.kind == "mixture":
-                hit = mixture_peak(path, t) >= e.cut
-            else:
-                hit = any(
-                    (2 * n - s if reverse else s) >= fixed_cut(n, t, arm.error)
-                    for n, s in arm.looks
-                )
-            if hit:
+            if mixture_peak(path, t) >= e.cut:
                 left = t
             else:
                 right = t

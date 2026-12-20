@@ -1,0 +1,14 @@
+\paragraph{Stress tests.}
+With known synthetic laws, finite gained 7.92 points over full sequential sampling ($[6.04,9.90]$), but only $.10$ over variance allocation ($[-1.25,1.46]$). The stationary policy answered three more questions than finite ($-.31$ points for finite, $[-.83,.21]$). The challenger answered 39 more ($-4.06$ points, $[-5.94,-2.19]$) and made seven false claims versus one. All of these errors were in the boundary stratum.
+
+The direction of a checkpoint mattered less than its information. Of 160 questions with late reversals, finite resolved 134, against 88 for full sampling and 127 for the challenger. For informative early leaders the three counts were 126, 105 and 134. For persistent reports they were 104, 93 and 112. Finite lost to both controls on noisy early leaders (99, 104 and 126). Near the thresholds all struggled (9, 6 and 12). The repeated reports in the persistent cases supplied one observation per start. Treating correlated reports as separate seeds can invalidate a test even with no selection (Appendix~\ref{app:checks}).
+
+\paragraph{Exhaustion.}
+The register specifies resolution by the cap and counts exhaustion as failure. It leaves room for ambiguity about successful last-pair decisions. The locked scoring code counts them as successes. Finite had fewer than $C$ units left without complete success on 488 of 960 synthetic, 182 of 684 replay and 14 of 24 live attempts. Of these, 184 and 147 had only partial declarations on the two multi-comparison panels. By half the cap it had answered 178, 426 and five correctly, respectively. At three quarters the counts were 369, 471 and seven. The fixed design makes its declarations at the cap. Requiring a spare full pair after success removes all fixed successes and one synthetic finite success. Under this convention finite still trails all three primary sequential controls by $1.02$ points on Atari. The broad conclusion is unchanged.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/deadlines.pdf}
+\caption{Fraction of questions answered correctly in full as the budget is spent. Each curve follows the actual policy at its original cap, observed at 64 equal increments. A declaration contributes only once all required comparisons have resolved correctly. No future outcomes are credited to earlier points.}
+\label{fig:deadlines}
+\end{figure}

@@ -1,0 +1,78 @@
+\subsection{A replacement decision and its operating cost}
+\label{sec:band}
+
+Focus on the first band above the no-gain range,
+\begin{equation}
+ \eta=t^n[1+r(1-t)],\qquad 0<r\le1,\quad n\ge2 .
+ \label{eq:band}
+\end{equation}
+The complete test rejects on $n$ hits and randomizes at $n-1$ with probability $rt/n$. It has power $B=q^{n-1}[q+rt(1-q)]$. A faster implementation stops for futility on a miss among the first $n-1$ pairs. After $n-1$ hits it rejects immediately with probability $rt$ and otherwise requires the final hit. It has the same power and expected cost
+\begin{equation}
+ W_0=C\left(\sum_{j=0}^{n-1}q^j-rtq^{n-1}\right).
+ \label{eq:fast}
+\end{equation}
+This is minimal among complete-only tests attaining $B$ in the binary channel. In the simple submodel above, optimality requires rejection on all hits and abstention on two or more misses. After fewer than $n-1$ consecutive hits both paths are possible. At $n-1$ hits, rejection without a final draw spends the allowance for a miss on the last trial. Its probability averaged over these prefixes cannot exceed $rt$.
+
+\paragraph{The decision.}
+Fix a low set $L$ before the experiment. Take $n-1$ complete pairs. After $n-1$ hits, screen the last pair. In $L$, discard it with probability $r$ and buy a fresh pair, otherwise finish. Outside $L$, reject immediately with probability $rt$ and otherwise finish. After either purchase require a hit. If any earlier miss ends the test, this rule gains
+\begin{equation}
+  r q^{n-1}\E_Q\big[\ind_{\{X\in L\}}\{q-t-(1-t)u_X\}\big]
+ \label{eq:initial}
+\end{equation}
+over $B$. Thus a below-average screen can still be worth finishing.
+
+One fallback changes that cutoff. On a miss at position $n-1$ following $n-2$ hits, reject if the remaining direct draw hits, a designated hit's screen lies in $L$, and an independent coin of probability $rt$ succeeds. Use the first hit for the designation. For $n=2$ the designated hit would be the last draw. All other misses before the last slot end the test. Only buy what is still needed. If $L$ is empty use the fast complete rule.
+
+\begin{theorem}[Optimal use of one last choice]\label{th:fallback}
+At mean $m$ write $v=P(L\mid J=0)$ and $z=P(L\mid J=1)$. This rule has rejection probability
+\begin{equation}
+  m^{n-1}\left[m+r(1-m)\{t+(m-t)(v-z)\}\right].
+ \label{eq:tv}
+\end{equation}
+It has size at most $\eta$. Choosing $L=\{u_x<q\}$ achieves power
+\begin{equation}
+ B+r q^{n-1}(1-q)(q-t)V_X .
+ \label{eq:tvopt}
+\end{equation}
+This is optimal in the following class. Take $n-1$ direct pairs. After all hits, actions depend only on the final original screen. They may reject, abstain, replace or complete with arbitrary probabilities. On buying an endpoint require a hit, ignoring the replacement screen. With exactly one earlier miss one may use all $n$ direct observations, including their screens, to randomize rejection if the other $n-1$ endpoints are hits. Otherwise abstain. When $r=1$, the optimum still holds if the all-hit actions also use the preceding screens.
+\end{theorem}
+
+\begin{proof}
+After the all-hit prefix, conditional rejection is
+$m+r(1-m)[m(v-z)+t(1-v)]$. The fallback adds $rt(1-m)m^{n-1}z$ to unconditional power. This gives~\eqref{eq:tv}, with endpoint cases by continuity. For $m\le t$ the result is at most
+\[
+ (1-r)m^n+r m^{n-2}\{m^3+2tm(1-m)\}.
+\]
+The expression in braces is increasing since $3m^2+2t-4tm>0$ on $[0,t]$. This proves validity. Optimizing $v-z$ gives~\eqref{eq:tvopt}.
+
+For sharpness let $\ell_x,s_x,e_x$ denote probabilities of immediate rejection, replacement and completion after the all-hit prefix. If they depend on earlier screens, average over $n-1$ i.i.d.\ draws from $\pi$. Put $A_x=\ell_x+t s_x$, $B_x=A_x+e_x$, $Z_x=(1-B_x)/(1-t)\ge s_x$, $Z=\E_\pi Z_X$. Let $h_x$ sum the probabilities of rejection on paths with a single earlier miss having screen $x$ and all other draws hits with screens sampled from $\pi$. The null of mean $t$ with hit-screen law $\pi$ and all misses in bin $x$ requires
+\[
+ (1-t)(A_x+h_x)+t\E_\pi B_X\le t[1+r(1-t)],
+ \quad\text{so}\quad A_x+h_x\le t(r+Z).
+\]
+Power divided by $q^{n-1}$ is
+\begin{align*}
+ &q\E_\pi B_X+(1-q)\E_\phi(A_X+h_X)+(q-t)\E_Q s_X\\
+ &\hspace{1em}\le q+rt(1-q)+(q-t)(\E_Q s_X-Z).
+\end{align*}
+For $r=1$, use $Z\ge\E_\pi s_X$ and $0\le s_X\le1$. Otherwise the terminal actions do not depend on earlier screens. Applying the null constraint with hits concentrated at a minimizer of $Z_x$ gives $s_x\le r+\min Z_x$. Thus with $f_x=\min\{Z_x-\min Z_x,r\}$,
+\[
+  \E_Q s_X-Z\le\E_Q f_X-\E_\pi f_X
+   =(1-q)(\E_\phi f_X-\E_\pi f_X)\le r(1-q)V_X .
+\]
+\end{proof}
+
+\paragraph{When is the gain worth buying?}
+For $n\ge3$, put $p=Q(X\in L)$ and $z=\pi(L)$. When $L$ is used, the extra expected work relative to~\eqref{eq:fast} is
+\begin{equation}
+ r q^{n-1}\{ct+(c+dt)p+Ct(1-q)z/q\}.
+ \label{eq:cost}
+\end{equation}
+In the last slot an immediate declaration saves $d$ relative to a completed pair, a replacement adds $c$, and the fast comparator sometimes saves $C$. The final term pays for the fallback purchase after a penultimate miss, made only if the first hit's screen qualifies and its coin succeeds. Thus a strict power improvement in this implementation costs additional work on average.
+
+Price a unit at $\kappa\ge0$ units of rejection probability. To maximize power minus $\kappa$ times expected work over the displayed implementation and fast completion, compute
+\begin{equation}
+ G_x=(q-t)(1-u_x/q)-\kappa\{c+dt+Ct(1-q)u_x/q^2\}.
+ \label{eq:surplus}
+\end{equation}
+Use bins with $G_x>0$ only when $\E_Q[(G_X)_+]>\kappa ct$. Otherwise take the fast complete rule. This follows by subtracting~\eqref{eq:cost} times $\kappa$ from~\eqref{eq:tv} minus $B$, then dividing by $rq^{n-1}$. For $n=2$ the extra fallback cost in~\eqref{eq:cost} becomes $rt(1-q)(c+dp)$ because its screen is still unknown. Estimating $G_x$ from a small pilot can choose the wrong action. Validity holds for each fixed pilot output when the test draws are independent of that pilot.

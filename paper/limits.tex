@@ -1,0 +1,50 @@
+\section{What the optimization does and does not buy}
+\label{sec:limits}
+
+\paragraph{A check by information projection.}
+For any null law $P$, the relative entropy of the observable transition is
+\[
+ \KL(Q_X\Vert P_X)+\sum_x Q(X=x)\,p_x\,\KL(Q_{Y|x}\Vert P_{Y|x}).
+\]
+The coin has the same conditional distribution under both laws. The variational inequality $\E_Q\log W\le\KL(Q_{\rm obs}\Vert P_{\rm obs})$ follows by Jensen's inequality and $\E_P W\le1$. Subtract $h\E p_X$ and maximize over $p$. Each null law therefore gives an independent upper bound
+\begin{equation}
+ G(h)\le \KL(Q_X\Vert P_X)+\sum_x Q(X=x)
+                 [\KL(Q_{Y|x}\Vert P_{Y|x})-h]_+ .
+ \label{eq:dual}
+\end{equation}
+At full purchase $P^*(x,y)=Q(x,y)/L_y(\lambda_F)$ is normalized with mean $t$. Its conditional relative entropy in bin $x$ is precisely $H_x(\lambda_F)$. This puts the comparison with active label allocation on a common scale. We checked~\eqref{eq:dual} by reconstructing a null law from the optimized factors and also solved~\eqref{eq:objective} directly in the original probability and reserve coordinates (Appendix~\ref{app:checks}).
+
+\paragraph{A comparison with variance allocation.}
+With $q_x=\E_xY$ and $\sigma_x^2=\Var_x(Y)$, the conditional-mean augmented estimator has variance times expected cost
+\begin{equation}
+ \bigl(c+d\E p_X\bigr)
+ \left\{\Var(q_X)+\E\left(\sigma_X^2/p_X\right)\right\}.
+ \label{eq:variance}
+\end{equation}
+Its optimizer is proportional to $\sigma_x$ with clipping at one and a scale accounting for the saturated bins~\cite{cost}. Away from zero stake the log criterion can distinguish distributions with identical variances. For $t=.65$, $c=d=1$ and budget three, take bin masses $(.9,.1)$ and conditional rows $(.01,.19,.80)$ and $(.80,.19,.01)$ in loss, tie, win order. Both variances are $.046475$. The exact continuation probabilities are $.52437$ and $.27466$. Optimizing a \emph{common} probability, stake and reserves gives $.109649$ expected log wealth versus $.110385$ with distinct probabilities. Most of the improvement over the full-only value $.092265$ remains under the simpler rule.
+
+\subsection{Deadline power}
+
+Figure~\ref{fig:price} supplies a separation even at the optimum. Take level $1/80$ and budgets 16 and 17 in that example. The best expected log wealth increases from $1.388226$ to $1.410309$ nats. Since $1/80<.65^8$, Theorem~\ref{th:mask} fixes the best power at $(.90/.65)^8/80=.168866$ for \emph{both} budgets. This difference is a property of the objectives, independent of how well a particular optimization algorithm performs.
+
+There is a quantitative link between growth and crossing. It is an upper bound, and it can be loose. Let $M$ denote the wealth process for one direction, tested at threshold $1/\eta$. Stop at first crossing or exhaustion. If the probability $r$ of crossing under $Q$ exceeds $\eta$, then
+\begin{equation}
+ \kl(r,\eta) = r\log(r/\eta)+(1-r)\log((1-r)/(1-\eta)) \ \le\ V(b).
+ \label{eq:power}
+\end{equation}
+Indeed the strategy investing fraction $\gamma$ in this stopped process and holding the rest as cash is admissible. On crossing its terminal wealth is at least $1-\gamma+\gamma/\eta$, and otherwise at least $1-\gamma$. The expected log of these two bounds at $\gamma=(r-\eta)/(1-\eta)$ gives~\eqref{eq:power}. The same argument with the rate bound gives a lower bound $\kl(r,\eta)/\rho$ on expected cost under a known law.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/limits.pdf}
+\caption{Two ways that the decision can disappoint. Left, the planner is frozen while the early signal is corrupted, with all endpoint probabilities unchanged. Right, exact path enumeration under a correctly specified law. The vertical line is the cutoff $40$ for a two-sided 5\% test of one comparison. The full-run rule lies just above that cutoff after ten wins. Colors and line styles agree across panels.}
+\label{fig:limits}
+\end{figure}
+
+\paragraph{Counterexample under a correct forecast.}
+Let $c=d=1$, $b=21$, $t=.65$ and $\eta=.025$. Equally likely bins have conditional rows $(.05,.005,.945)$ and $(.068,.005,.927)$. The true $m$ is $.9385$. Use the same log-optimal full-data stake for the full comparator at every pair. The finite rule starts with probabilities $(.96729,1)$. It raises uncensored expected log wealth from $2.401866$ to $2.404202$ while lowering crossing probability from $0.516129$ to $0.345933$ (Figure~\ref{fig:limits}). Bound~\eqref{eq:power} permits $0.789725$. The crossing probabilities sum over all possible paths with unreachable subtrees removed. The downward process is held in cash. This example was selected to challenge the implication, and cannot estimate its prevalence.
+
+Even with an uninformative screen there is a stake choice to make. At $b=20$ and row $(.09,.02,.89)$, ten consecutive wins at the log-optimal full stake still fall short of 40. The more aggressive safe stake $1.4$ succeeds on this path, giving power $.89^{10}=.311817$ in place of zero. This is why we include agents that aim for timely crossing.
+
+\paragraph{Counterexample under shift.}
+With equally likely rows $(.01,.01,.98)$ and $(.40,.01,.59)$, $t=.65$ and three unit-cost steps, the finite rule raises expected log wealth from $.047444$ to $.055619$. Swapping the two rows after fitting, without changing $m=.79$, reduces the frozen rule to $-.028546$. Independent shuffling gives $.013537$. The conditional identity used for safety still holds. Neither safety nor the finite-horizon theorem promises robust efficiency under a changed forecast.

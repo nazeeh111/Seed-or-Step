@@ -1,0 +1,30 @@
+\section{What one more checkpoint can buy by a deadline}
+\label{sec:power}
+
+Consider one direction with $0<t<1$, a level $\eta$, and a fixed i.i.d.\ alternative $Q$ with $q=\E_Q Y>t$. For this section $0\le Y\le1$ is enough. A screen may summarize an entire preterminal trajectory. The null allows \emph{every} joint law of the trajectory and endpoint with mean at most $t$. In particular, no calibration of the trajectory is guaranteed under the null. All coins used by a policy are independent of the potential draws. We ask about the probability of any rejection by the deadline, with no reward for rejecting early.
+
+\subsection{A regime in which independent endpoints are indispensable}
+
+\begin{theorem}[A sharp power bound]\label{th:mask}
+Suppose at most $n\ge1$ different endpoints can be bought. Let $D$ be rejection by a test of level $\eta$, and $R$ the number of strictly positive endpoints purchased. Then
+\begin{equation}
+ \E_Q\!\left[\ind_D(t/q)^R\right]\le\eta,
+ \qquad Q(D)\le \min\{1,\eta(q/t)^n\}.
+ \label{eq:mask}
+\end{equation}
+The first bound permits adaptive allocation, storage, additional screens and arbitrary stopping, provided the test observes no other information about the purchased endpoint beyond the preterminal data and the value bought. If $n$ independent completions fit and $\eta\le t^n$, the power bound is attainable without screening.
+\end{theorem}
+\begin{proof}
+Generate potential draws from $Q$. Independently for each draw, keep its endpoint with probability $t/q$ and otherwise replace it by zero, leaving the entire preterminal history unchanged. This defines an i.i.d.\ null of mean $t$. Run the same policy with the same coins in both worlds. Conditional on the original draws and coins, with probability $(t/q)^R$ every positive endpoint purchased along the original path survives. On this event the observed transcripts agree, by induction over decisions. Thus the null rejection probability dominates the left side of~\eqref{eq:mask}. Since $R\le n$, the power bound follows.
+
+For attainability, on purchase generate an independent binary observation $J$ with probability $Y$ of success. Thus $J$ is Bernoulli with parameter $m=\E Y$. Reject on $n$ successes with an additional independent probability $\eta/t^n$. Its rejection probability is $\eta(m/t)^n$.
+\end{proof}
+
+For $nC\le b<(n+1)C$, even a screen perfectly predictive under $Q$ cannot raise the best power in this regime. A more accurate forecast can still save work at fixed power. Requiring the screen to remain perfectly predictive under \emph{every null} would invalidate the construction. So would a free side channel that identifies the modified endpoint. The result is conditional on the design information. If a pilot supplies evidence, its measurements count toward the cap. A pilot used only for design must leave a level-$\eta$ test for every fixed pilot output, and its cost must still be reported.
+
+A sharper bound applies with no spare unit, no stored runs and positive opening cost. At $b=nC$, purchasing $n$ positive endpoints requires the first $n$ draws to have positive outcomes, since a discard would exceed the cap. Put $v=Q(Y>0)$. Splitting~\eqref{eq:mask} on $R=n$ yields
+\begin{equation}
+ Q(D)\le\eta(q/t)^{n-1}+(1-t/q)v^n .
+ \label{eq:tighter}
+\end{equation}
+For example, on $R<n$ the weight in~\eqref{eq:mask} is at least $(t/q)^{n-1}$ and the exceptional event has probability at most $v^n$.

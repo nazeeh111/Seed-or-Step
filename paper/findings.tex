@@ -1,0 +1,41 @@
+\section{What resolved by the deadline}
+\label{sec:results}
+
+\paragraph{Primary decision.}
+We reject a general advantage for the finite log planner. We call this implementation \emph{finite}. On the archive it improved on the tuned fixed rule by 10.09 percentage points (simultaneous interval $[3.22,18.53]$). Against full sequential sampling the difference was $-1.17$ points ($[-3.65,1.32]$), and against variance allocation it was $-1.32$ ($[-3.07,0.15]$). The strongest decision-directed challenger answered 539 of 684 streams, versus 502 for finite, a paired difference of $-5.41$ points ($95\%$ interval $[-8.77,-2.49]$). The two designs had no false claims on this panel. Neither the 684 streams nor the number of individual seeds is the effective sample size for these comparisons.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/paired.pdf}
+\caption{Complete correct resolution by the cap. Each point is the finite log planner minus the indicated comparator. Bars are paired pointwise 95\% intervals resampling the 57 games or 24 datasets. Negative values favor the comparator.}
+\label{fig:paired}
+\end{figure}
+
+On the live tasks the tuned fixed design, lookahead agent and challenger each answered 11 of 24 questions. Finite answered 10, the stationary and variance designs 9 each, and full sequential sampling 8. Relative to full sampling the observed improvement of 8.33 points has a pointwise interval $[0,20.83]$. Against fixed sampling the difference is $-4.17$ points ($[-12.50,0]$). No method's live result provides precise evidence of a small error probability. For instance, under independent Bernoulli question errors, zero errors on 24 questions gives a one-sided 95\% upper endpoint of $1-.05^{1/24}=.117$. The statistical protection rests on the sampling and testing argument.
+
+\input{primary-table}
+\input{stress-results}
+
+\subsection{The price of an answer}
+
+On Atari, finite used 536.7 failure-charged units per stream, against 542.6 for full sampling and 534.0 for variance allocation. The corresponding serial occupancy estimates were 483.2, 488.8 and 480.0 device-days per stream. These large values count replayed jobs at their recorded speeds. They are not hardware actually consumed in this study. The challenger used 541.8 charged units. With failures included, the challenger used 620.33 modeled days per correct answer compared with 658.35 for finite.
+
+On live jobs the mean training-plus-controller CPU cost rose from $.1219$ seconds under full sequential sampling to $.1424$ under finite, a paired increase of $.0204$ seconds ($[.0132,.0293]$). Even the comparison against fixed sampling depends on whether the latter pays for unused checkpoints. The original checkpointed fixed sampling cost was $.1537$ seconds. In a separate randomized-order comparison of the same 1,536 draws, resuming added $.0123$ CPU seconds per task relative to direct training ($[.0094,.0160]$). Its wall-time increase was $.027$ seconds ($[-.258,.311]$). Combining the direct timings with the fixed controller gave $.1264$ CPU seconds, for an excess of $.0159$ seconds for finite ($[-.0136,.0406]$). Only the paired timing pass isolates the effect of training through the checkpoint. A post hoc requirement that each answer also arrive within the direct fixed CPU bill leaves seven of 24 correct answers for finite and seven for full sequential sampling. The fixed benchmark has an advantage in this diagnostic because its own time determines the cutoff. The nominal training cap was the prespecified deadline.
+
+\input{cost-table}
+\input{ablation}
+
+\subsection{Did the one-sided prediction transfer?}
+
+We also fitted the one-sided law using only the first two seeds per Atari recipe or the first 32 pairs per live dataset. We chose direction, target, stakes and acquisition table on these observations. We then integrated the frozen rule over the remaining $3\times3$ or 128 pairs. Each comparison contributes one contrast. These data were held out from the corresponding fits, and also used for the primary benchmark. They add no new workloads. The first spare screen was predicted to help in all 114 archival contrasts and 24 live contrasts. It helped in 94 and 15, respectively. This always-positive prediction cannot discriminate opportunities. In 93 of the 114 archival pilots the early bin was constant, and in 109 the empirical joint table factorized. Adding half-counts to unseen bins can itself induce forecast dependence. Of the 94 positive test effects, 81 followed a constant early bin in the pilot. The mean gains in log evidence were $.00561$ nats ($[.00419,.00701]$) and $.00084$ ($[-.00003,.00177]$).
+
+At $64C$ the archival forecast predicted a positive gain in 86 cases. Of these 72 improved and 14 declined. On the live tasks only four of 13 predicted improvements held. Mean log gain over the fitted full rule was $.177$ on the archive and $-.014$ on the live tasks. When both designs pay for the pilot from the cap, those figures become $.166$ and $-.011$. Charging the pilot to selection alone while granting the fitted full rule its model for free gives $-.491$ and $-2.813$. That is an asymmetric stress test. The calculation charges four full pairs for the four Cartesian combinations on Atari. Counting each distinct trajectory once costs two pair equivalents, as in the later power study. The matched gain then becomes $.171$ nats and the asymmetric gain becomes $-.157$. Relative to a fitted variance rule the archival gain was $-.075$ ($[-.196,.006]$). Model-based growth advantages neither transfer uniformly nor suffice for timely resolution.
+
+\paragraph{An audit at the stopping time.}
+On the live lymph task the 28th pair had early correct counts 18 versus 20, then 25 versus 22 on the same 37 validation examples. Upward wealth was $31.146728$, below 40. On start 29 a screen of 19 versus 10 selected probability $45536/65536$. Ticket 24961 purchased the endpoint, 24 versus 20. The updated wealth was
+\[
+ 31.146728\,
+ \frac{1+0.832669207(1-.65)-0.334356557}{45536/65536}
+ =42.902704\quad\text{up to rounding}.
+\]
+A tie instead would give $24.239767$. The observed win supported superiority at a lower confidence limit of $.65343$. The decision cost 176 of 512 units, with 21 purchased endpoints and eight left unseen. The standalone verifier can stop at observation 28 with the 29th event and the final result physically absent.

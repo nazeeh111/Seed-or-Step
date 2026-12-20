@@ -1,0 +1,43 @@
+\subsection{An exact value for the same number of affordable endpoints}
+\label{sec:perfect}
+
+Here the number of starts can be as large as the budget allows. A successful prediction under the alternative can be worthless under a null. The following calculation quantifies the difference between a complete pair, an extra screen and an extra endpoint in this setting.
+
+\begin{theorem}[Unit costs and a perfect screen under $Q$]\label{th:perfect}
+Let $c=d=1$, $n\ge2$, $X=J$ under $Q$, $1/2\le q<1$, $0<t<q$,
+$a=\sqrt{tq}\le1/2$ and $t+2a\ge1$. At level~\eqref{eq:band}, with no limit beyond the serial budget,
+\begin{align}
+ \Pi_{2n}&=q^n[1+4rt(1-t)(1-q)],\\
+ \Pi_{2n+1}&=q^n\left[1+\frac{r(1-t)(1-q)}{1-a}\right].
+ \label{eq:closed}
+\end{align}
+These optima also hold if a last screen alone is allowed. The second is strictly larger when $r>0$.
+\end{theorem}
+
+\begin{proof}
+Write $x=P(X=1)$ and $p=P(X=J=1)$. Call a high screen followed by a hit a high hit. For the smaller cap require $n-2$ high hits first.
+
+At $2n$, on a high screen require its hit and another high hit. On a low screen, with probability $\alpha_*=4rt(1-t)$ discard it, require a new high screen, discard that too and require a fresh high hit. Abstain on all failed requirements. Rejection probability is $p^n+\alpha_*(1-x)x p^{n-1}$, at most $\eta$ when $p\le t$. Under $Q$ use $x=p=q$.
+
+At $2n+1$, take $k=1$ in Proposition~\ref{prop:attain}. We have $1/3\le a\le1/2$ since $t\le a$ and $t+2a\ge1$. Also
+\[
+ w=\frac{t(1-t)}{2a(1-a)^2}\le \frac{1}{2(1-a)}\le1,\qquad
+ 1-s-tw=\frac{(a-t)^2(2a+t-1)}{2a(1-a)^2}\ge0.
+\]
+Thus the second optimum follows from~\eqref{eq:channel} and the matching policy.
+
+To bound the smaller budget, set $\rho=q/t$. Use the single null with masses $t,x-t,1-x$ on high hit, high miss and low miss. The respective likelihood ratios for a high hit, discarded high and low are $\rho$, $h=q/x$ and $\ell=(1-q)/(1-x)$. A high miss has zero alternative probability. Fix the policy coins and pad as in Theorem~\ref{th:history}.
+
+At $2n$ take $x=1/2$ and multiplier $\lambda=\rho^{n-1}h\ell$. Here $h\ge1$ and $h^2\le\rho$. With at least one low, the remaining cost is at most $2n-1$ and the path ratio is at most $\lambda$. The only possibly profitable path under $Q$ sees all high screens and all purchased endpoints hit. It costs $2n-1$ or $2n$, has at least $n$ starts, and ratio at most $\rho^n$. Its contribution to $Q(D)-\lambda P(D)$ is at most $q^n(1-\lambda/\rho^n)$. Adding $\lambda\eta$ matches the first construction.
+
+The second optimum strictly exceeds the first because $4t(1-a)<4t(1-t)\le1$.
+\end{proof}
+
+For $t=.35$, $q=.55$, $n=4$, $r=1$, the exact powers are $.1289780594$ and $.1391953248$ after rounding. The extra unit buys 1.022 percentage points of power, with only four affordable endpoints in either case. The constructions can sacrifice an endpoint to inspect multiple additional screens. This is why optimality in the more restricted last-slot class leaves room for improvement.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/frontier.pdf}
+\caption{One more step with four affordable endpoints. Left, optimal power minus the best complete-only binary power. At and below $t^4$ the gain is zero. Right, the computed nine-step policy at level $.0247603125$ is frozen while each screen is independently reversed. The endpoint law stays fixed. Dots give exact integrations and lines join the calculated points. A $5\%$ flip probability already removes the advantage over complete sampling.}
+\label{fig:frontier}
+\end{figure}

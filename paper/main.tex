@@ -1,0 +1,61 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.03in,top=0.93in,bottom=0.97in,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\definecolor{ink}{RGB}{20,65,80}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={When to Finish a Training Run and When to Start a Fresh Seed},
+ pdfauthor={Nazeeh Abdul-Hadi},pdfdisplaydoctitle=true}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\GM}{\operatorname{GM}}
+\newcommand{\HM}{\operatorname{HM}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\kl}{\operatorname{kl}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cF}{\mathcal{F}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{13pt plus 2pt minus 2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When to Finish a Training Run\\[3pt]and When to Start a Fresh Seed\par}
+\vspace{9pt}
+{\large Nazeeh Abdul-Hadi\par}
+\end{center}
+\vspace{1pt}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\input{question}
+\input{power}
+\input{frontier}
+\input{band}
+\input{ceiling}
+\input{attain}
+\input{history}
+\input{perfect}
+\input{evidence}
+\input{rule}
+\input{limits}
+\input{experiments}
+\input{findings}
+\input{followup}
+\input{discussion}
+\input{appendix}
+\input{references}
+\end{document}

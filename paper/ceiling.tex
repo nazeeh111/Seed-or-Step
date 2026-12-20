@@ -1,0 +1,48 @@
+\subsection{How much can any binary policy gain?}
+\label{sec:ceiling}
+
+A failed forecast leaves open the possibility that another policy could buy much better evidence. We can compare a complete-data test with a ceiling for the \emph{entire} binary channel. We give the policy the true alternative and allow it to change the joint binary law while preserving the hit rate $q$. This last relaxation is important. With a hidden independent tie coin, even a checkpoint that predicts every raw tie cannot anticipate the coin. The binary ceiling is therefore conservative for the actual workloads.
+
+\begin{theorem}[Value of a spare screen]\label{th:ceiling}
+Fix the level in~\eqref{eq:band}, $t<q<1$, costs $c,d>0$ and cap $nC+c$. Require validity against the unrestricted i.i.d.\ null.
+\begin{enumerate}
+ \item Allow at most $n+1$ starts. Over all policies and joint laws of a finite screen and a binary hit at rate $q$, the largest power is
+ \[
+   A=q^n[1+r(1-q)].
+ \]
+ On a specified screen law the fallback of Theorem~\ref{th:fallback} recovers exactly the fraction $V_X$ of $A-B$.
+ \item Allow as many starts as fit. Let $N=n-1$ if starting requires enough funds to finish, and $N=n$ if even a final screen alone may be bought. Put
+ \begin{equation}
+  \beta=\min_{1\le j\le N}\frac{j}{\lfloor jC/c\rfloor},\qquad a=q(t/q)^\beta .
+ \label{eq:integer}
+ \end{equation}
+ Every policy has power at most
+ \begin{equation}
+ U=q^n\left[1+\frac{r(1-t)(1-q)}{1-a}\right].
+ \label{eq:channel}
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First reveal $n+1$ full pairs in the simple submodel with common conditional screen laws given the label. The optimal test rejects on all hits and with probability $(1+r)/(n+1)$ on one miss. Its size is $\eta$ and power is $A$. The fallback attains $B+(A-B)V_X$ by~\eqref{eq:tvopt}. A perfect screen has $V_X=1$.
+
+For part 2 it suffices to take $X=J$ under the alternative. This is a comparison by randomization~\cite{blackwell}. Given such a screen simulate any other by sampling independently from $\pi$ on high and $\phi$ on low. Reveal just the simulated bin. This reproduces the specified alternative. Under every null it induces an allowed joint law with the same endpoint mean. A valid policy on the simulated data is therefore valid in the perfect-screen problem.
+
+Take a null with masses $t,a-t,1-a$ on high hit, high miss and low miss. Write
+\[
+ \rho=q/t,\quad h=q/a=\rho^\beta,\quad
+ \ell=(1-q)/(1-a),\quad \lambda=\ell\rho^n .
+\]
+Fix the policy coins. An alternative path multiplies the likelihood ratio by $\rho$ per high hit, $h$ per discarded high and $\ell$ per low, purchased or discarded. On a path with $i$ high hits and at least one low, at most $\lfloor(n-i)C/c\rfloor$ discarded highs fit. If $1\le n-i\le N$, the definition of $\beta$ makes the high factors at most $\rho^n$ in product. For $i=n$ the budget allows no high discards.
+
+The remaining case has $i=0$ and a reservation. Starting the last pair requires $d$ units beyond all screen charges, so there are at most $1+\lfloor(n-1)C/c\rfloor$ discarded highs after counting one low. Their product is at most $\rho^{\beta+n-1}\le\rho^n$. Null-only paths have nonpositive contribution, and a high miss with zero mass under both laws can be omitted. Thus paths with a low cannot contribute positively to $Q(D)-\lambda P(D)$.
+
+Pad any stopped path with ignored full pairs until less than $C$ remains. On the unique all-high path under $Q$ let $j$ count starts. Then $j\ge n$ since otherwise one more full pair would fit. The same counting argument, now with room for one more discarded high, gives ratio at most $\rho^n h$. For $j=n$ the sharper bound $\rho^n$ follows simply from $h\le\rho$. The all-high path has probability $q^j$. Its contribution is bounded by $q^n(1-\ell)$ for $j=n$ and by
+\[
+ q^{n+1}(1-\ell/h)=q^n(1-\ell)
+\]
+for $j\ge n+1$. Average over the coins and add $\lambda\eta$ to obtain~\eqref{eq:channel}.
+\end{proof}
+
+One can always cap $U$ at one. The integer price $\beta$ is the smallest ratio of forgone endpoints to additional screens they can fund. It is at least $c/C$. Substitution of $c/C$ in~\eqref{eq:integer} gives a weaker continuous bound. When no trade can buy more than one screen per endpoint, $\beta=1$ and $U=A$. At $q=1$ both bounds are one. A test retaining raw ties can exceed both. We check this in Section~\ref{sec:channel-results}.

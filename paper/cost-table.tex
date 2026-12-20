@@ -1,0 +1,37 @@
+\begin{table}[tb]
+\centering
+\caption{Per-question resources including unsuccessful attempts. Atari days model serial device occupancy. Plan is controller CPU in milliseconds. Start and paid count pairs. The live columns show training CPU in milliseconds, controller CPU in milliseconds, elapsed seconds and total CPU in milliseconds allowing eligible controls to run directly. Measured wall times include machine contention.}
+\label{tab:cost-table}
+\footnotesize
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Replay} & \multicolumn{4}{c}{Live training}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Design & Days & Plan & Start & Paid & Train & Plan & Elapsed & Direct \\
+\midrule
+Fixed & 958.6 & 1.04 & 128.0 & 128.0 & 149.8 & 3.89 & 4.16 & 126.4 \\
+Group sequential & 682.4 & 0.81 & 93.6 & 93.6 & 137.1 & 3.64 & 4.06 & 113.4 \\
+Full sequential & 488.8 & 1.83 & 67.8 & 67.8 & 116.9 & 5.06 & 2.98 & 121.9 \\
+Mixture & 457.7 & 2.21 & 63.8 & 63.8 & 115.7 & 5.24 & 3.31 & 98.8 \\
+Threshold race & 457.6 & 2.30 & 63.8 & 63.8 & 116.4 & 5.55 & 3.24 & 99.1 \\
+\midrule
+Constant & 489.5 & 5.00 & 114.3 & 61.4 & 132.5 & 9.47 & 3.72 & 142.0 \\
+Variance & 480.0 & 2.48 & 75.6 & 65.4 & 121.4 & 6.15 & 3.49 & 127.5 \\
+One-step price & 489.9 & 3.16 & 84.2 & 65.7 & 118.9 & 5.13 & 3.15 & 124.1 \\
+Stationary & 481.0 & 2.82 & 72.9 & 65.9 & 117.3 & 6.38 & 3.38 & 123.6 \\
+Last full & 481.1 & 2.84 & 72.9 & 65.9 & 116.0 & 6.28 & 3.58 & 122.3 \\
+\midrule
+Lookahead & 498.3 & 10.88 & 76.2 & 67.1 & 115.0 & 11.89 & 3.29 & 126.9 \\
+Challenger & 488.8 & 2.24 & 69.1 & 67.4 & 114.0 & 5.55 & 3.17 & 119.5 \\
+\midrule
+\textbf{Finite} & 483.2 & 30.49 & 75.2 & 65.9 & 121.6 & 20.72 & 3.69 & 142.4 \\
+\midrule
+Matched full & 488.8 & 1.81 & 67.8 & 67.8 & 120.0 & 5.38 & 3.35 & 125.4 \\
+Full at cap & 958.6 & 3.13 & 128.0 & 128.0 & 152.5 & 6.44 & 4.27 & 159.0 \\
+Finite at cap & 957.1 & 39.11 & 143.9 & 125.2 & 154.9 & 24.53 & 4.39 & 179.4 \\
+Separate caps & 408.3 & 21.47 & 61.5 & 55.3 & 117.6 & 20.44 & 3.74 & 138.0 \\
+Blocked & 488.8 & 34.90 & 74.1 & 65.8 & 118.4 & 20.54 & 3.79 & 138.9 \\
+\bottomrule
+\end{tabular}
+\end{table}

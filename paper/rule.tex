@@ -1,0 +1,102 @@
+\section{The price of a continuation}
+\label{sec:rule}
+
+Fix one comparison, one upward null and a full-support forecasting law $Q$ on a finite set of bins and $\{0,1/2,1\}$. Write $\E_x$ for conditional expectation under $Q$ given $X=x$. For a positive random variable $A$, set
+$\GM_x(A)=\exp(\E_x\log A)$ and $\HM_x(A)=1/\E_x(1/A)$.
+Expectations in this section use $Q$. Safety must hold for \emph{every} joint law under the null.
+
+Let $V(b)$ be the largest expected terminal log wealth starting at wealth one with $b$ units left. The controller can idle or stop. It neither caps wealth at a threshold nor receives a bonus for crossing. Admissible moves use a nonnegative, conditionally safe factor at settlement and a single screen followed by a randomized continuation. No model of the unseen endpoint is assumed correct for safety.
+
+\begin{theorem}[Continuation rule]\label{th:price}
+Set $V(b)=0$ for $b<C$. Otherwise let
+\begin{equation}
+ h_b=V(b-c)-V(b-C),\qquad
+ B_x(z,\lambda,h)=z+e^{-h}\GM_x(L_Y-z).
+ \label{eq:price}
+\end{equation}
+Then
+\begin{equation}
+ V(b)=V(b-c)+G(h_b),\qquad
+ G(h)=\max_{0\le\lambda\le1/t}
+ \sum_x Q(X=x)\log\!\left[\max_{0\le z\le L_0} B_x(z,\lambda,h)\right].
+ \label{eq:dp}
+\end{equation}
+Use boundary limits, with zero stake permitting cash. For a positive optimal stake the rule extends with certainty in bin $x$ exactly when
+\begin{equation}
+ h_b\le H_x(\lambda)
+ :=\log\frac{\GM_x(L_Y)}{\HM_x(L_Y)}.
+ \label{eq:trigger}
+\end{equation}
+Otherwise choose $z_x$ so that the ratio in~\eqref{eq:trigger} with $L_Y-z_x$ in place of $L_Y$ equals $e^{h_b}$. Pay for the endpoint with probability
+\begin{equation}
+ p_x=\frac{e^{-h_b}\GM_x(L_Y-z_x)}{B_x(z_x,\lambda,h_b)}.
+ \label{eq:coin}
+\end{equation}
+If the coin rejects, settle using $g_x$ and return to the decision with $b-c$ units. If it accepts, use $f_{xY}$ and return with $b-C$ units.
+\end{theorem}
+
+The price $h_b$ is the log evidence available from the additional budget if the pair is dropped. When $h_b$ is low, finish. When it exceeds the conditional threshold, it pays to leave some pairs unfinished. The answer is a probability because deterministic rejection of a whole bin can remove all information about the outcomes in that bin.
+
+\begin{proof}
+First consider any one-pair safe factor. Average it over internal randomness at each possible $(x,y)$ to obtain $m_{xy}$. Maximizing $\sum r_{xy}m_{xy}$ over probability vectors $r$ with $\sum r_{xy}y\le t$ gives at most one. Finite linear programming duality supplies an intercept $a$ and slope $\lambda\ge0$ with $a+\lambda t\le1$ and $m_{xy}\le a+\lambda y$. Raising $a$ to $1-\lambda t$ gives the affine envelope $L_y$, with $\lambda\le1/t$ by nonnegativity at zero. This is the elementary finite version of the constraint argument in~\cite{constraints}. Averaging any extra randomness conditional on the branch improves expected log wealth by concavity. At positive continuation probabilities increasing the measured branch to saturate the envelope cannot hurt. At zero continuation a skip pays at most $L_0$ and is covered by the limiting split. Under full support a positive-growth optimum has $\lambda<1/t$.
+
+The log of a product is additive. Subtract the future value $V(b-c)$ and fix $\lambda$. The remaining objective in bin $x$ is
+\begin{equation}
+ (1-p)\log\frac{z}{1-p}
+   +p\,\E_x\log\frac{L_Y-z}{p}-hp .
+ \label{eq:objective}
+\end{equation}
+Maximizing in $p$ gives~\eqref{eq:coin} and $\log B_x$. The geometric mean is concave in its positive arguments, so $B_x$ is jointly concave in $z,\lambda$. Its derivative in $z$ is
+\[
+ 1-e^{-h}\GM_x(L_Y-z)/\HM_x(L_Y-z).
+\]
+The log ratio increases strictly with $z$ for a nonconstant $L_Y$, since its derivative is $\Var_x(1/(L_Y-z))/\E_x[1/(L_Y-z)]$. The ratio diverges at $L_0$ under full support. This proves the boundary and interior rules. Maximizing over the common stake yields the recursion by backward induction. The cash option includes the value of discarding one screen without betting. Stopping pays zero on the log scale.
+\end{proof}
+
+\paragraph{A scalar implementation.}
+For $h>0$, solve $\log(\GM_x(u+Y)/\HM_x(u+Y))=h$ once per bin for $u>0$. The reserve is $z_x=\max\{0,1-\lambda(t+u)\}$. For an interior split put $v=\HM_x(u+Y)-u$. The optimized term is $\log(1+\lambda(v-t))$ and the probability is $\lambda(u+v)/(1+\lambda(v-t))$. When $z_x=0$ the term is $\E_x\log L_Y-h$. Their derivatives agree at the transition. A single concave search in the common stake now suffices. A finite table through budget $B$ costs $O(B|\mathcal X|)$ scalar root computations at fixed precision. When $h=0$ a full measurement is optimal.
+
+\subsection{When no selective rule can do better}
+
+Let $\lambda_F$ maximize $\E\log L_Y$ and $R$ denote this maximum. Assume $m_Q=\E_Q Y>t$, so $R>0$. Set $H_{\min}=\min_x H_x(\lambda_F)$. Let $\rho$ be the maximum of $\E\log W/(c+d\,\E p_X)$ over stationary one-pair rules. Optimal choices may tie.
+
+\begin{theorem}[Budget and information]\label{th:phase}
+For an optimal future policy, buying the current endpoint in every bin is optimal if and only if $h_b\le H_{\min}$. The following implications hold.
+\begin{enumerate}
+\item At the first budget that allows a spare screen, $b=C+c$, selective continuation strictly improves on one full pair if and only if $X$ and $Y$ are dependent under $Q$.
+\item Always finishing is optimal in stationary rate if and only if
+\begin{equation}
+ H_{\min}\ \ge\ \frac{d}{C}R.
+ \label{eq:rate}
+\end{equation}
+In this regime $V(nC)=nR$ for every positive integer $n$. With an informative screen $V(nC+c)>nR$. Thus one extra screen can create a strict advantage that vanishes again at the next whole-pair budget.
+\item Write $S(b)$ for the expected log wealth of repeating the stationary optimum while $C$ units fit. Then
+\begin{equation}
+ 0\le V(b)-S(b)<\rho C,\qquad V(b)\le\rho b .
+ \label{eq:ceiling}
+\end{equation}
+Whenever~\eqref{eq:rate} fails, $V(nC)>nR$ for all sufficiently large $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $z_x=0$ for all bins, the best common stake is $\lambda_F$. Its derivative in the stake vanishes. The joint objective in the stake and reserves is concave. Its derivatives into the feasible reserve directions are all nonpositive exactly when $h_b\le H_{\min}$. A positive derivative in one bin gives strict improvement.
+
+At $b=C+c$, $h_b=R$. The full-pair first-order condition implies $\E(1/L_Y)=1$ at $\lambda_F$. Jensen's inequality gives
+\[
+ \sum_x Q(X=x) H_x(\lambda_F)
+  =R+\E\log \E_X(1/L_Y)\le R ,
+\]
+where the inner expectation conditions on $X$. If every threshold is at least $R$, equality forces $\E_x(1/L_Y)=1$ and $\E_x\log L_Y=R$ in every bin. Together with total mass one these moments determine the three conditional probabilities. Indeed the points $(s,-\log s)$ at the three distinct values $s=1/L_y$ are noncollinear by strict convexity. Thus the conditional laws coincide. Conversely independence gives $H_x=R$ in every bin. In that case induction in~\eqref{eq:dp} gives $V(b)=R\lfloor b/C\rfloor$ for every budget, since the price is either zero or $R$.
+
+To beat the full-only rate $R/C$ a rule must have $\E\log W-(dR/C)\E p_X>cR/C$. Apply the first assertion at price $dR/C$. At any history the expected log gain of the next action is bounded by $\rho$ times its expected cost, so summing over the bounded number of actions gives $V(b)\le\rho b$. Repeating the best stationary rule gives equality in the stepwise bound and leaves a random remainder strictly below $C$. This proves~\eqref{eq:ceiling}. For $\rho=R/C$ full pairs attain the upper bound at $nC$. At $nC+c$ append $n-1$ full pairs to the first spare-screen strategy, reserving their budgets. For $\rho>R/C$, the lower bound $\rho(nC-C)$ eventually exceeds $nR$.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/price.pdf}
+\caption{A hard-budget effect. Two equally likely bins have loss, tie and win probabilities $(.04,.02,.94)$ and $(.14,.02,.84)$. With $t=.65$ and $c=d=1$, $R/2=.0868$ and $H_{\min}=.0916$. The more predictable bin is the first to lose guaranteed continuation as the price rises. Every even budget admits an optimal full-only policy. Every odd budget from three onward benefits from a spare screen.}
+\label{fig:price}
+\end{figure}
+
+The distinction in Figure~\ref{fig:price} is exact for a specified law. The ceiling concerns the advantage of finite planning over a \emph{rate-optimal selective policy}. It does not bound the savings from selection itself relative to always training to completion.
